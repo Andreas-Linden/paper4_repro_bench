@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Large raw datasets, checkpoints, and temporary clones (reproduce via prepare_data.py / repo_pin.yaml)
+data_cache/
+raw_data/
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.parquet
+*.h5
+*.hdf5
+*.npz
+*.npy
+tmp_clones/

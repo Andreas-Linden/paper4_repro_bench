@@ -1,0 +1,5 @@
+schema_version: 1
+project: paper4_repro_bench
+description: Master machine-readable index of all audited papers, repositories, pipelines, and reproducibility verdicts.
+papers: []
+pipelines: []
