@@ -1,0 +1,18 @@
+model_id: seq2synth_eval
+role: "Evaluation-only secondary diagnostic library (NO generator training code)"
+source_paper: 01_seq2synth
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+git_url: "https://github.com/KiwanKwon/Seq2Synth"
+branch: main
+commit_sha: "8346a95d6d84876a9ddf9196eb2758082619bd9"
+license: "UNSPECIFIED (no root LICENSE; data/real/ptbxl/LICENSE.txt is CC BY 4.0)"
+python_requires: ">=3.10,<3.12"
+scope_warnings:
+  - "Contains ZERO generator training/sampling scripts for the 8-10 evaluated baselines."
+  - "Contains ZERO MLE-Temporal or LD-SR code."
+  - "Published Tables 3, 13-15, 16-18, 20 are BLACK_BOX_AVOID due to raw TTW aggregation bug, deleted 4th Coupon ST metric, Fig. 3 Fannie Mae swap, and PTB-XL real-parent verbatim copy."
+required_patches_for_diagnostic_use:
+  - "Patch configs.py:63-183 to load data/configs/*.json fields (supports_cross_sectional, time_representation, data_structure, table_time_cols)."
+  - "Fix ModuleNotFoundError typo `from seq2syn.utils` -> `seq2synth.utility.utils` in mld_ts.py:16 and mle_ts.py:19 and strip UTF-8 BOM."
+  - "Invert raw TTWassersteinDistance (`1 - TTW`) before any LG aggregation and exclude static parent columns from run_longitudinal.py:270-279."
+  - "Install omitted dependencies: POT, sdmetrics, xgboost, tsfresh, wfdb (do not use Linux-64-pinned environment.yml on macOS)."

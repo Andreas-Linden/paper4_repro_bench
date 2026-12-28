@@ -1,0 +1,25 @@
+Place,Method,Proprietary_zypl_ai,Family,Mean_rank_down,CI_95_interval,P_first_up,Top_tier,Datasets,Run,Profile,Hardware,Seeds
+1,zedge_quilting,yes,assembly,8.27,"[7.35, 9.20]",0.85,yes,9,main,min,NVIDIA H200,10
+2,zedge_zseries,yes,assembly,8.79,"[8.28, 9.47]",0.08,yes,9,main,min,NVIDIA H200,10
+3,zedge_greedy,yes,assembly,8.95,"[7.97, 10.00]",0.01,yes,9,main,min,NVIDIA H200,10
+4,zedge_pctsp,yes,assembly,9.18,"[8.13, 10.25]",0.00,yes,9,main,min,NVIDIA H200,10
+5,zedge_knn,yes,assembly,9.33,"[8.32, 10.48]",0.00,yes,9,main,min,NVIDIA H200,10
+6,zedge_atsp,yes,assembly,9.39,"[7.83, 11.10]",0.03,yes,9,main,min,NVIDIA H200,10
+7,zedge_ts_ar,yes,long-series,9.40,"[7.99, 10.91]",0.02,yes,9,main,min,NVIDIA H200,10
+8,zedge_ts_long,yes,long-series,9.50,"[8.25, 10.89]",0.00,yes,9,main,min,NVIDIA H200,10
+9,zedge_herding,yes,assembly,10.48,"[9.15, 11.88]",0.00,yes,9,main,min,NVIDIA H200,10
+10,zedge_mbb,yes,assembly,10.58,"[9.10, 12.25]",0.00,yes,9,main,min,NVIDIA H200,10
+11,zedge_rand,yes,assembly (random),10.75,"[9.12, 12.49]",0.00,yes,9,main,min,NVIDIA H200,10
+12,vae_herding,no,assembly,13.53,"[12.79, 14.30]",0.00,no,9,main,min,NVIDIA H200,10
+13,vae_zseries,yes,assembly,13.68,"[12.15, 15.24]",0.00,yes,9,main,min,NVIDIA H200,10
+14,diffusion_ts,no,long-series,13.78,"[11.98, 15.39]",0.00,no,9,main,min,NVIDIA H200,10
+15,timesfm,no,long-series,14.43,"[12.56, 16.23]",0.00,yes,6,main,min,NVIDIA H200,10
+16,vae_quilting,no,assembly,14.44,"[12.64, 16.20]",0.00,yes,9,main,min,NVIDIA H200,10
+17,vae_pctsp,no,assembly,15.27,"[13.80, 16.67]",0.00,no,9,main,min,NVIDIA H200,10
+18,vae_atsp,no,assembly,15.28,"[13.26, 17.10]",0.00,no,9,main,min,NVIDIA H200,10
+19,vae_greedy,no,assembly,15.57,"[13.90, 17.19]",0.00,no,9,main,min,NVIDIA H200,10
+20,chronos,no,long-series,15.78,"[14.04, 17.45]",0.00,yes,7,main,min,NVIDIA H200,10
+21,vae_knn,no,assembly,16.01,"[14.16, 17.70]",0.00,no,9,main,min,NVIDIA H200,10
+22,vae_mbb,no,assembly,16.30,"[14.24, 18.20]",0.00,no,9,main,min,NVIDIA H200,10
+23,vae_rand,no,assembly (random),16.47,"[14.43, 18.39]",0.00,no,9,main,min,NVIDIA H200,10
+24,timestral,no,long-series,16.77,"[15.53, 18.08]",0.00,no,9,main,min,NVIDIA H200,10

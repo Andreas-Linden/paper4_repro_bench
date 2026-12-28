@@ -1,0 +1,4 @@
+Dataset,Condition_Semantic,Tokenizer,Set,Average_Tokens,Median_Tokens,Max_Tokens,Std_Dev
+Weather,Conceptual (Expert Forecasts),Long-CLIP,Training,70.10,69.0,130,10.05
+Weather,Conceptual (Expert Forecasts),Long-CLIP,Validation,73.40,73.0,125,10.64
+Weather,Conceptual (Expert Forecasts),Long-CLIP,Test,72.87,73.0,112,10.58

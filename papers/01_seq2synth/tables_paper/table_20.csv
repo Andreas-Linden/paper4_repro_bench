@@ -1,0 +1,10 @@
+Method,Postprocessing,Metric,Direction,Rossmann,Walmart,PTB-XL,Bold_Best_Synthetic
+Original,Interpolation-fill,TT-Wasserstein Distance,↓,0.032,0.136,0.014,
+ClavaDDPM,Interpolation-fill,TT-Wasserstein Distance,↓,0.111,0.203,0.016,
+RCTGAN,Interpolation-fill,TT-Wasserstein Distance,↓,0.136,0.233,0.017,
+RTF,Interpolation-fill,TT-Wasserstein Distance,↓,0.050,0.240,0.018,
+SDV,Interpolation-fill,TT-Wasserstein Distance,↓,0.136,0.182,0.016,Walmart
+RDBDiff,Interpolation-fill,TT-Wasserstein Distance,↓,0.136,0.197,0.015,PTB-XL
+RGCLD,Interpolation-fill,TT-Wasserstein Distance,↓,0.096,0.200,0.016,
+RelDiff,Interpolation-fill,TT-Wasserstein Distance,↓,0.138,0.264,0.016,
+TabDiT,Interpolation-fill,TT-Wasserstein Distance,↓,0.045,--,--,Rossmann

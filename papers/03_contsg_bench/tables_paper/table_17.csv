@@ -1,0 +1,8 @@
+Dataset,Condition_Semantic,Attribute,Value_Options,Definition
+Weather,Conceptual (LLM Schema from Forecasts),humidity_level,"dry, extremely_high, high, low, medium, moderately_dry, saturated, somewhat_humid, unknown, very_high",A qualitative representation of the ambient moisture concentration in the atmosphere.
+Weather,Conceptual (LLM Schema from Forecasts),pressure_level,"average, high, low, unknown, very_high, very_low",Reflects the barometric status and atmospheric pressure fluctuations.
+Weather,Conceptual (LLM Schema from Forecasts),season,"autumn, spring, summer, unknown, winter",Identifies the specific climatological period of the year for the given data.
+Weather,Conceptual (LLM Schema from Forecasts),sky_condition,"broken_clouds, clear, cloudy, fog, other, partly_cloudy, passing_clouds, precipitation, scattered_clouds, sunny",Characterizes the visual appearance of the firmament and the density of cloud coverage.
+Weather,Conceptual (LLM Schema from Forecasts),temperature_level,"chilly, cool, high, low, medium, unknown, warm",Provides a non-numeric evaluation of the thermal state of the environment.
+Weather,Conceptual (LLM Schema from Forecasts),time_of_day,"afternoon, early_morning, evening, morning, night, unknown",Categorizes the observation into broad diurnal temporal segments.
+Weather,Conceptual (LLM Schema from Forecasts),wind_strength,"calm, fresh, gentle, light, moderate, strong, unknown",Describes the magnitude and kinetic energy of atmospheric air flow.

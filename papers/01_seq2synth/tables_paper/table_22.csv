@@ -1,0 +1,88 @@
+Dataset,Model,Temporal Order Consistency (↑),Timestamp Uniqueness (↑),Trajectory Duration Similarity (↑),Temporal Range Compliance (↑),Regularity Consistency (↑),Grid Completeness (↑),Time Interval Distribution Similarity (↑),Bold_Best,Underline_SecondBest
+Rossmann,ClavaDDPM,0.507,0.629,0.462,1.000,0.402,0.644,--,Temporal Range Compliance,
+Rossmann,RCTGAN,0.512,0.594,0.287,0.997,0.372,0.611,--,Temporal Order Consistency,
+Rossmann,RDBDiff,0.510,0.628,0.466,1.000,0.402,0.644,--,Temporal Range Compliance,Temporal Order Consistency
+Rossmann,RGCLD,0.507,0.619,0.435,1.000,0.392,0.636,--,Temporal Range Compliance,
+Rossmann,RelDiff,0.509,0.616,0.507,0.990,0.369,0.618,--,,
+Rossmann,SDV,0.508,0.594,0.350,0.978,0.364,0.596,--,,
+Rossmann,REaLTabFormer,0.001,0.999,0.942,1.000,0.997,0.999,--,Timestamp Uniqueness; Temporal Range Compliance; Regularity Consistency; Grid Completeness,Trajectory Duration Similarity
+Rossmann,TabDiT,0.023,0.978,1.000,1.000,0.959,0.983,--,Trajectory Duration Similarity; Temporal Range Compliance,Timestamp Uniqueness; Regularity Consistency; Grid Completeness
+Berka,ClavaDDPM,0.500,0.914,0.011,1.000,--,--,0.547,Timestamp Uniqueness; Temporal Range Compliance,
+Berka,RCTGAN,0.503,0.894,0.116,0.950,--,--,0.637,,Timestamp Uniqueness
+Berka,RDBDiff,0.513,0.553,0.944,1.000,--,--,0.785,Trajectory Duration Similarity; Temporal Range Compliance,
+Berka,RGCLD,0.511,0.686,0.563,0.988,--,--,0.909,,
+Berka,RelDiff,0.508,0.825,0.012,0.915,--,--,0.753,,
+Berka,SDV,0.553,0.392,0.274,0.989,--,--,0.469,,
+Berka,REaLTabFormer,0.960,0.716,0.913,0.999,--,--,0.947,Temporal Order Consistency,Trajectory Duration Similarity; Time Interval Distribution Similarity
+Berka,TabDiT,0.865,0.741,0.333,0.999,--,--,0.949,Time Interval Distribution Similarity,Temporal Order Consistency
+Airbnb,ClavaDDPM,0.502,0.962,0.947,0.981,--,--,0.982,Trajectory Duration Similarity; Time Interval Distribution Similarity,
+Airbnb,RCTGAN,0.510,0.900,0.880,0.991,--,--,0.921,,Temporal Order Consistency
+Airbnb,RDBDiff,0.506,0.978,0.811,0.951,--,--,0.876,Timestamp Uniqueness,
+Airbnb,RGCLD,0.506,0.960,0.796,0.986,--,--,0.966,,Time Interval Distribution Similarity
+Airbnb,RelDiff,0.506,0.924,0.932,0.996,--,--,0.944,,Trajectory Duration Similarity; Temporal Range Compliance
+Airbnb,SDV,0.541,0.826,0.905,0.949,--,--,0.834,Temporal Order Consistency,
+Airbnb,REaLTabFormer,0.497,0.972,0.561,0.996,--,--,0.861,,Timestamp Uniqueness; Temporal Range Compliance
+Airbnb,TabDiT,0.502,0.953,0.884,0.998,--,--,0.963,Temporal Range Compliance,
+Fannie Mae,ClavaDDPM,0.531,0.636,0.773,1.000,0.235,0.225,--,Trajectory Duration Similarity; Temporal Range Compliance; Regularity Consistency,
+Fannie Mae,RCTGAN,0.509,0.891,0.635,0.950,0.011,0.302,--,,
+Fannie Mae,RDBDiff,0.533,0.608,0.560,1.000,0.233,0.492,--,Temporal Range Compliance; Grid Completeness,Temporal Order Consistency; Regularity Consistency
+Fannie Mae,RGCLD,0.535,0.604,0.638,0.999,0.223,0.021,--,Temporal Order Consistency,
+Fannie Mae,RelDiff,0.514,0.804,0.712,0.958,0.143,0.458,--,,Trajectory Duration Similarity; Grid Completeness
+Fannie Mae,SDV,0.451,0.978,0.094,1.000,0.012,0.352,--,Temporal Range Compliance,Timestamp Uniqueness
+Fannie Mae,REaLTabFormer,0.511,0.999,0.053,0.978,0.026,0.279,--,Timestamp Uniqueness,
+Walmart,ClavaDDPM,0.594,0.578,0.422,1.000,0.406,0.662,--,Temporal Range Compliance,Trajectory Duration Similarity; Regularity Consistency
+Walmart,RCTGAN,0.467,0.939,0.200,0.818,0.078,0.658,--,Timestamp Uniqueness,
+Walmart,RDBDiff,0.589,0.578,0.400,1.000,0.417,0.662,--,Temporal Range Compliance; Regularity Consistency,
+Walmart,RGCLD,0.550,0.667,0.400,1.000,0.311,0.671,--,Temporal Range Compliance,Grid Completeness
+Walmart,RelDiff,0.611,0.622,0.622,1.000,0.139,0.596,--,Trajectory Duration Similarity; Temporal Range Compliance,Temporal Order Consistency
+Walmart,SDV,0.483,0.856,0.000,1.000,0.061,0.733,--,Temporal Range Compliance; Grid Completeness,Timestamp Uniqueness
+Walmart,REaLTabFormer,0.662,0.338,0.000,1.000,0.331,0.400,--,Temporal Order Consistency; Temporal Range Compliance,
+Freddie Mac,ClavaDDPM,1.000,0.659,0.704,1.000,0.227,0.691,--,Temporal Order Consistency; Temporal Range Compliance; Grid Completeness,
+Freddie Mac,RCTGAN,1.000,0.757,0.836,0.971,0.027,0.538,--,Temporal Order Consistency,
+Freddie Mac,RDBDiff,0.543,0.619,0.903,1.000,0.242,0.653,--,Temporal Range Compliance; Regularity Consistency,Trajectory Duration Similarity
+Freddie Mac,RGCLD,1.000,0.619,0.903,0.999,0.240,0.654,--,Temporal Order Consistency,Trajectory Duration Similarity; Regularity Consistency
+Freddie Mac,RelDiff,1.000,0.673,0.918,1.000,0.234,0.688,--,Temporal Order Consistency; Trajectory Duration Similarity; Temporal Range Compliance,Grid Completeness
+Freddie Mac,SDV,1.000,0.975,0.851,1.000,0.011,0.644,--,Temporal Order Consistency; Temporal Range Compliance,Timestamp Uniqueness
+Freddie Mac,REaLTabFormer,0.485,0.996,0.456,0.850,0.103,0.597,--,Timestamp Uniqueness,
+PTB-XL,ClavaDDPM,0.506,0.629,0.402,0.996,0.400,0.633,--,,Grid Completeness
+PTB-XL,RCTGAN,0.624,0.112,0.076,0.991,0.055,0.121,--,,Temporal Order Consistency
+PTB-XL,RDBDiff,0.505,0.618,0.330,0.996,0.393,0.622,--,,
+PTB-XL,RGCLD,0.509,0.561,0.204,0.995,0.370,0.565,--,,
+PTB-XL,RelDiff,0.505,0.630,0.378,0.996,0.401,0.633,--,,Timestamp Uniqueness; Regularity Consistency; Grid Completeness
+PTB-XL,SDV,0.507,0.591,0.995,1.000,0.364,0.596,--,Temporal Range Compliance,Trajectory Duration Similarity
+PTB-XL,REaLTabFormer,1.000,1.000,0.999,1.000,0.999,0.999,--,Temporal Order Consistency; Timestamp Uniqueness; Trajectory Duration Similarity; Temporal Range Compliance; Regularity Consistency; Grid Completeness,
+Citi Bike,ClavaDDPM,0.500,1.000,0.589,1.000,--,--,0.759,Timestamp Uniqueness; Temporal Range Compliance,Time Interval Distribution Similarity
+Citi Bike,RCTGAN,0.500,1.000,0.628,0.995,--,--,0.703,Timestamp Uniqueness,Trajectory Duration Similarity
+Citi Bike,SDV,0.500,1.000,0.727,1.000,--,--,0.682,Timestamp Uniqueness; Trajectory Duration Similarity; Temporal Range Compliance,
+Citi Bike,CPAR,0.789,1.000,0.583,0.622,--,--,0.612,Timestamp Uniqueness,Temporal Order Consistency
+Citi Bike,REaLTabFormer,0.500,1.000,0.096,0.883,--,--,0.912,Timestamp Uniqueness; Time Interval Distribution Similarity,
+Citi Bike,TabularARGN,0.997,0.003,0.002,0.003,--,--,0.000,Temporal Order Consistency,
+C-MAPSS,ClavaDDPM,0.502,0.648,0.307,0.996,0.352,0.645,--,,Temporal Range Compliance
+C-MAPSS,RCTGAN,0.724,0.072,0.330,0.996,0.026,0.069,--,,Temporal Order Consistency; Trajectory Duration Similarity; Temporal Range Compliance
+C-MAPSS,SDV,0.502,0.671,0.087,0.996,0.354,0.660,--,,Timestamp Uniqueness; Temporal Range Compliance; Grid Completeness
+C-MAPSS,CPAR,1.000,1.000,0.836,0.996,1.000,0.981,--,Temporal Order Consistency; Timestamp Uniqueness; Trajectory Duration Similarity; Regularity Consistency; Grid Completeness,Temporal Range Compliance
+C-MAPSS,REaLTabFormer,0.501,0.125,0.064,1.000,0.123,0.122,--,Temporal Range Compliance,
+C-MAPSS,TabularARGN,0.502,0.646,0.310,0.996,0.369,0.647,--,,Temporal Range Compliance; Regularity Consistency
+Coupon,ClavaDDPM,0.501,0.967,0.859,1.000,--,--,0.815,Temporal Range Compliance,
+Coupon,RCTGAN,0.501,0.979,0.851,0.961,--,--,0.792,Timestamp Uniqueness,
+Coupon,RDBDiff,0.819,0.968,0.881,1.000,--,--,0.810,Temporal Range Compliance,Temporal Order Consistency; Timestamp Uniqueness; Trajectory Duration Similarity
+Coupon,RGCLD,0.821,0.306,0.740,0.644,--,--,0.517,Temporal Order Consistency,
+Coupon,RelDiff,0.512,0.960,0.947,1.000,--,--,0.822,Trajectory Duration Similarity; Temporal Range Compliance,Time Interval Distribution Similarity
+Coupon,SDV,0.496,0.946,0.750,1.000,--,--,0.833,Temporal Range Compliance; Time Interval Distribution Similarity,
+Google Cluster,ClavaDDPM,0.565,0.674,0.452,0.931,--,--,0.398,,
+Google Cluster,RCTGAN,0.510,0.894,0.281,0.886,--,--,0.301,,Timestamp Uniqueness
+Google Cluster,RDBDiff,0.566,0.667,0.550,0.938,--,--,0.412,Temporal Range Compliance,
+Google Cluster,RGCLD,0.753,0.397,0.566,0.849,--,--,0.683,Temporal Order Consistency; Time Interval Distribution Similarity,Trajectory Duration Similarity
+Google Cluster,RelDiff,0.597,0.595,0.631,0.932,--,--,0.468,Trajectory Duration Similarity,Temporal Order Consistency; Temporal Range Compliance; Time Interval Distribution Similarity
+Google Cluster,SDV,0.484,0.949,0.523,0.873,--,--,0.319,Timestamp Uniqueness,
+H&M,ClavaDDPM,0.500,0.928,0.644,1.000,--,--,0.325,Timestamp Uniqueness; Temporal Range Compliance,
+H&M,RCTGAN,0.802,0.118,0.817,0.996,--,--,0.813,Temporal Order Consistency; Trajectory Duration Similarity; Time Interval Distribution Similarity,
+H&M,RDBDiff,0.505,0.918,0.650,1.000,--,--,0.335,Temporal Range Compliance,
+H&M,RGCLD,0.502,0.926,0.776,0.985,--,--,0.332,,Timestamp Uniqueness; Trajectory Duration Similarity
+H&M,RelDiff,0.501,0.903,0.684,1.000,--,--,0.350,Temporal Range Compliance,
+H&M,SDV,0.791,0.030,0.309,1.000,--,--,0.777,Temporal Range Compliance,Temporal Order Consistency; Time Interval Distribution Similarity
+Home Credit,ClavaDDPM,0.505,0.875,0.561,1.000,0.293,0.502,0.661,Timestamp Uniqueness; Temporal Range Compliance,
+Home Credit,RCTGAN,0.513,0.807,0.598,1.000,0.289,0.354,0.720,Temporal Range Compliance,Temporal Order Consistency; Time Interval Distribution Similarity
+Home Credit,RDBDiff,0.525,0.806,0.802,1.000,0.359,0.636,0.702,Temporal Order Consistency; Temporal Range Compliance,Trajectory Duration Similarity; Regularity Consistency; Grid Completeness
+Home Credit,RGCLD,0.506,0.810,0.950,1.000,0.399,0.655,0.714,Trajectory Duration Similarity; Temporal Range Compliance; Regularity Consistency; Grid Completeness,
+Home Credit,RelDiff,0.505,0.873,0.717,1.000,0.307,0.546,0.747,Temporal Range Compliance; Time Interval Distribution Similarity,Timestamp Uniqueness

@@ -1,0 +1,7 @@
+Metric,Chance_level
+ROC AUC (binary; macro for three classes),0.5
+PR AUC,p
+Log-loss,the entropy -p ln p - (1-p) ln(1-p) for a binary task; ln K for K classes
+Brier score,p(1-p)
+"F1, ECE, lift at 10%, macro F1",none: the worst value of the block
+"Losses of regression, quantile, volatility and multi-step tasks","none: the worst value of the block (not needed in the published runs, in which no such cell failed)"

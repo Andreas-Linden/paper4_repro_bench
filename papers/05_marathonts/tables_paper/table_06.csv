@@ -1,0 +1,10 @@
+Dataset,Source,Licence,Reference,Derived_artifacts_published
+ETTh1,"GitHub, ETDataset",CC BY-ND 4.0,Zhou et al. (2021) [zhou2021informer],no (withheld; CC BY-ND 4.0)
+Electricity,UCI #321,CC BY 4.0,Trindade (2015) [trindade2015electricity],yes
+Household,UCI #235,CC BY 4.0,Hébrail & Bérard (2012) [hebrail2012household],yes
+PJME,"Kaggle, Hourly Energy Consumption",CC0 1.0,Mulla (2018) [pjm2018kaggle],no (withheld; PJM primary source restriction)
+PM2.5,UCI #381,CC BY 4.0,Liang et al. (2015) [liang2015pm25],yes
+Jena,MPI-BGC weather station (Keras mirror),CC BY 4.0,Max Planck Institute for Biogeochemistry (2016) [jena2016climate],yes
+Metro,UCI #492,CC BY 4.0,Hogue (2019) [hogue2019metro],yes
+Bike,UCI #275,CC BY 4.0,Fanaee-T & Gama (2014) [fanaee2014bike],yes
+Bitcoin,"Kaggle, Bitcoin Historical Data",CC BY-SA 4.0,Zielinski (2026) [zielinski2026bitcoin],yes

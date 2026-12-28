@@ -1,0 +1,7 @@
+Dataset_Scope,Attribute_Category,Attribute_Tier,Value_Options,Notes
+"Synth-U, Synth-M",Trend Types,Primary Attribute,"[Linear, Quadratic, Exponential, Logistic]",
+"Synth-U, Synth-M",Trend Directions,Primary Attribute,"[Up, Down]",
+"Synth-U, Synth-M",Season Cycles,Primary Attribute,"[0, 1, 2, 4]",
+"Synth-U, Synth-M",Local Shapelets,Secondary Attribute,"[None, Single Peak, Sag, Double Peaks]",
+"Synth-U, Synth-M",High Freq. Components,Secondary Attribute,"[0, 16, 32, 64]",
+Synth-M,Multivariable,Dataset-specific,"[X/Y-axis Flip, Shift Forward/Backward]",Only applicable to Synth-M

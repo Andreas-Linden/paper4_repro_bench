@@ -1,0 +1,4 @@
+Dataset,Condition_Semantic,Tokenizer,Set,Average_Tokens,Median_Tokens,Max_Tokens,Std_Dev
+Istanbul Traffic,Morphological (LLM),Long-CLIP,Training,45.64,44.0,288,11.60
+Istanbul Traffic,Morphological (LLM),Long-CLIP,Validation,45.40,43.0,188,11.73
+Istanbul Traffic,Morphological (LLM),Long-CLIP,Test,44.41,43.0,122,11.22

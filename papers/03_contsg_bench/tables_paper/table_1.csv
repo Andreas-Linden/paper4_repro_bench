@@ -1,0 +1,13 @@
+Category,Method,Citation_Key,Modality_Text,Modality_Attr,Modality_Label,Semantic_Morph,Semantic_Concept,Eval_Adh,Eval_Fine_gr,Eval_Comp_Gen,Eval_Down_Util
+Existing Benchmark,TSGBench,ang2023tsgbench,✗,✗,✓,✗,✗,✗,✗,✗,✓
+Label-conditioned,TimeVQVAE,lee2023vector,✗,✗,✓,✗,✗,✗,✗,✗,✓
+Label-conditioned,TTS-CGAN,ttscgan,✗,✗,✓,✗,✗,✗,✗,✗,✓
+Attribute-conditioned,TimeWeaver,narasimhan2024time,✗,✓,✗,✗,✗,✓,✗,✗,✓
+Attribute-conditioned,TEdit,TEdit,✗,✓,✗,✗,✗,✓,✗,✓,✗
+Attribute-conditioned,WaveStitch,WaveStitch,✗,✓,✗,✗,✗,✗,✗,✗,✗
+Text-conditioned,Text2Motion,text2motion,✓,✗,✗,✓,✗,✓,✗,✗,✗
+Text-conditioned,DiffuSETS,diffusets,✓,✗,✗,✗,✓,✗,✗,✗,✗
+Text-conditioned,BRIDGE,bridge,✓,✗,✗,✗,✓,✓,✗,✗,✓
+Text-conditioned,T2S,t2s,✓,✗,✗,✓,✗,✓,✗,✗,✗
+Text-conditioned,VerbalTS,guverbalts,✓,✓,✓,✓,✗,✓,✗,✗,✗
+Unified Benchmark,ConTSG-Bench (Ours),,✓,✓,✓,✓,✓,✓,✓,✓,✓

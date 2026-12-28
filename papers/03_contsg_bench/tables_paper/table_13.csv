@@ -1,0 +1,9 @@
+Dataset,Condition_Semantic,Attribute,Value_Options,Definition
+PTB-XL,Morphological (NeuroKit2),rhythm,"SR, AFIB, AFLT, STACH, SBRAD, SARRH, PACE, SVARR, BIGU, TRIGU, SVTAC, PSVT, unknown",Primary rhythm code (highest confidence)
+PTB-XL,Morphological (NeuroKit2),hr_cat,"bradycardia, normal, tachycardia",HR < 60 / 60-100 / > 100 bpm
+PTB-XL,Morphological (NeuroKit2),rr_regularity,"regular, mild_irregular, irregular",RR CV < 0.05 / 0.05-0.12 / > 0.12
+PTB-XL,Morphological (NeuroKit2),qrs_cat,"normal, borderline, wide",QRS < 100 / 100-120 / > 120 ms
+PTB-XL,Morphological (NeuroKit2),qtc_cat,"normal, borderline, prolonged",QTc < 450 / 450-480 / > 480 ms
+PTB-XL,Morphological (NeuroKit2),st_anterior,"normal, mild_elevation, high_elevation, mild_depression, high_depression",ST deviation in V1-V4
+PTB-XL,Morphological (NeuroKit2),st_lateral,"normal, mild_elevation, high_elevation, mild_depression, high_depression","ST deviation in I, aVL, V5-V6"
+PTB-XL,Morphological (NeuroKit2),st_inferior,"normal, mild_elevation, high_elevation, mild_depression, high_depression","ST deviation in II, III, aVF"

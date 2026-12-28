@@ -1,5 +1,312 @@
 schema_version: 1
 project: paper4_repro_bench
 description: Master machine-readable index of all audited papers, repositories, pipelines, and reproducibility verdicts.
-papers: []
-pipelines: []
+roster_total: 43
+audited_count: 5
+completed_categories:
+  - A
+
+papers:
+  - paper_id: 01_seq2synth
+    roster_index: 1
+    category: A
+    short_name: Seq2Synth
+    title: "Seq2Synth: Benchmarking Temporal Fidelity in Synthetic Sequential Tabular Data"
+    authors:
+      - Kiwan Kwon
+      - Kangmin Kim
+      - Hojin Lee
+      - Yeseong Jung
+      - Hyeongwoo Kong
+      - Vamsi K. Potluru
+      - Saerom Park
+      - Yongjae Lee
+    year: 2026
+    venue: "CIKM 2026 (extended arXiv v3)"
+    arxiv_id: "2607.15606"
+    arxiv_version: "v3"
+    bibtex_key: kwon2026seq2synth
+    project_url: "https://seq2synth.github.io/"
+    repo_url: "https://github.com/KiwanKwon/Seq2Synth"
+    repo_branch: main
+    repo_commit_sha: "8346a95d6d84876a9ddf9196eb2758082619bd9"
+    license: "UNSPECIFIED (no root LICENSE; data/real/ptbxl/LICENSE.txt is CC BY 4.0)"
+    tables_extracted: 25
+    figures_extracted: 10
+    audit_path: papers/01_seq2synth/audit.md
+    figures_path: papers/01_seq2synth/figures_paper.md
+    tables_dir: papers/01_seq2synth/tables_paper
+    split_topologies:
+      - ENTITY_HOLDOUT (upstream TabDiT test splits reused on Rossmann/Berka/Airbnb)
+      - NO_HOLDOUT_POPULATION
+      - RELATIONAL_RDB
+      - CHRONOLOGICAL_SPLIT (MLE-Temporal, unimplemented in repo)
+    experiments:
+      - dataset: "All 13 datasets (Tables 3, 13-15 aggregates & 8-10 baseline training)"
+        task: "End-to-end benchmark reproduction from Seq2Synth repo"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+      - dataset: "Rossmann, Fannie Mae, Walmart, Freddie Mac (Table 17)"
+        task: "MLE-Temporal prospective utility"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+      - dataset: "Rossmann, Walmart, PTB-XL (Table 20)"
+        task: "Published TT-Wasserstein"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+      - dataset: "All 13 datasets (Tables 16, 18)"
+        task: "Published MLD-TS / MLE-TS reproduction"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+      - dataset: "Fannie Mae, Freddie Mac, Home Credit, Google Cluster, Coupon, H&M"
+        task: "Dataset preparation and evaluation"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+      - dataset: "PTB-XL, Walmart (shipped) & P02/P03 external synthetic banks"
+        task: "Patched standalone seq2synth diagnostic metrics"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: "P02 / P03 (secondary diagnostic wrapper only)"
+
+  - paper_id: 02_tsgbench
+    roster_index: 2
+    category: A
+    short_name: TSGBench
+    title: "TSGBench: Time Series Generation Benchmark"
+    authors:
+      - Yihao Ang
+      - Qiang Huang
+      - Yifan Bao
+      - Anthony K. H. Tung
+      - Zhiyong Huang
+    year: 2023
+    venue: "PVLDB 17(3) / VLDB 2024"
+    arxiv_id: "2309.03755"
+    arxiv_version: "v2"
+    bibtex_key: ang2023tsgbench
+    repo_url: "https://github.com/YihaoAng/TSGBench"
+    repo_branch: main
+    repo_commit_sha: "3d090e5636882c412acc692af8b6f9c149c141d9"
+    license: "UNSPECIFIED (no LICENSE file in repo)"
+    tables_extracted: 4
+    figures_extracted: 8
+    audit_path: papers/02_tsgbench/audit.md
+    figures_path: papers/02_tsgbench/figures_paper.md
+    tables_dir: papers/02_tsgbench/tables_paper
+    split_topologies:
+      - NO_HOLDOUT_POPULATION (stride-1 overlapping windows randomly split 9:1; valid_data discarded in evaluation.py)
+      - ENTITY_HOLDOUT (Domain Adaptation Fig. 7, unimplemented in repo)
+    experiments:
+      - dataset: "All 10 datasets D1-D10 (Fig. 5, Fig. 1, Fig. 8)"
+        task: "10-model TSG benchmark reproduction"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: "Superseded by P01 for Stock/Energy W=24"
+      - dataset: "HAPT, Air, Boiler (Fig. 7)"
+        task: "Domain Adaptation generalization test"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+      - dataset: "Synthetic Sine (Table 4)"
+        task: "Measure robustness test"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+      - dataset: "External synthetic banks (src/ model-based & distance-based)"
+        task: "DS, PS, C-FID, ED, DTW evaluation"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+      - dataset: "External synthetic banks (src/ feature-based & visualization)"
+        task: "MDD, ACD, SD, KD, t-SNE, Distribution diagnostics"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: "Auxiliary diagnostics only (after patches)"
+
+  - paper_id: 03_contsg_bench
+    roster_index: 3
+    category: A
+    short_name: ConTSG-Bench
+    title: "ConTSG-Bench: A Unified Benchmark for Conditional Time Series Generation"
+    authors:
+      - Shaocheng Lan
+      - Shuqi Gu
+      - Zhangzhi Xiong
+      - Kan Ren
+    year: 2026
+    venue: "ICML 2026"
+    arxiv_id: "2603.04767"
+    arxiv_version: "v1"
+    bibtex_key: lan2026contsgbench
+    repo_url: "https://github.com/seqml/ConTSG-Bench"
+    repo_branch: main
+    repo_commit_sha: "6c74409a6bc24825d8f08d878229485c68d41d67"
+    license: MIT
+    tables_extracted: 32
+    figures_extracted: 25
+    audit_path: papers/03_contsg_bench/audit.md
+    figures_path: papers/03_contsg_bench/figures_paper.md
+    tables_dir: papers/03_contsg_bench/tables_paper
+    split_topologies:
+      - RANDOM_SYNTHETIC_SPLIT (Synth-U / Synth-M 24k/4k/4k, L=128)
+      - CHRONOLOGICAL_SPLIT (AirQuality Beijing, ETTm1, Istanbul Traffic, Weather — datasets withheld)
+      - UNSPECIFIED_SPLIT (PTB-XL, TelecomTS — datasets withheld)
+    experiments:
+      - dataset: "Synth-U, Synth-M (Tables 22-23, 10 models, 60 HF checkpoints)"
+        task: "RQ1 Conditional Time Series Generation (attribute & text)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: P06_contsg_synth
+      - dataset: "AirQuality Beijing, ETTm1, Istanbul Traffic, TelecomTS, Weather (Morph/Conc), PTB-XL (Morph/Conc) (Tables 24-31)"
+        task: "RQ1 & RQ2 Real-world conditional TSG"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+      - dataset: "Synth-U, TelecomTS-Segment, All 10 datasets"
+        task: "RQ3 downstream, RQ4 memorization d_knn, RQ5 Drop Rate (Table 32)"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+      - dataset: "All 10 datasets (Figure 2)"
+        task: "Paper Figure 2 aggregate model ranking"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 04_synthcity
+    roster_index: 4
+    category: A
+    short_name: SynthCity
+    title: "Synthcity: facilitating innovative use cases of synthetic data in different data modalities"
+    authors:
+      - Zhaozhi Qian
+      - Bogdan-Constantin Cebere
+      - Mihaela van der Schaar
+    year: 2023
+    venue: "arXiv preprint (TMLR style)"
+    arxiv_id: "2301.07573"
+    arxiv_version: "v1"
+    bibtex_key: qian2023synthcity
+    repo_url: "https://github.com/vanderschaarlab/synthcity"
+    repo_branch: main
+    repo_commit_sha: "23f322fe381326ed01c41b13d469a06e38cce545"
+    license: Apache-2.0
+    tables_extracted: 6
+    figures_extracted: 2
+    audit_path: papers/04_synthcity/audit.md
+    figures_path: papers/04_synthcity/figures_paper.md
+    tables_dir: papers/04_synthcity/tables_paper
+    split_topologies:
+      - SOFTWARE_LIBRARY_PAPER_NO_EXPERIMENTS
+    experiments:
+      - dataset: "Paper 2301.07573v1 (0 empirical datasets)"
+        task: "Paper empirical benchmarks"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+      - dataset: "GoogleStocksDataloader (v0.2.12 repo)"
+        task: "Time-series generation & evaluation tutorial"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+      - dataset: "PBCDataloader (v0.2.12 repo)"
+        task: "Time-series survival tutorial (excluded from Paper 4)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: null
+      - dataset: "SineDataloader (v0.2.12 repo)"
+        task: "Toy time-series demo (excluded from Paper 4)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: null
+
+  - paper_id: 05_marathonts
+    roster_index: 5
+    category: A
+    short_name: MarathonTS
+    title: "MarathonTS: A Benchmark of Long Synthetic Time Series from Window Assembly and Long-Series Generators"
+    authors:
+      - Ilyas Varshavskiy
+      - Sergey Shulgin
+      - Shuhrat Khalilbekov
+      - Bonu Boboeva
+      - Azizjon Azimi
+    year: 2026
+    venue: "arXiv preprint (zypl.ai Release v1.0.0)"
+    arxiv_id: "2611.18190"
+    arxiv_version: "v1"
+    bibtex_key: varshavskiy2026marathonts
+    repo_url: "https://github.com/zypl-ai/MarathonTS"
+    repo_branch: main
+    repo_commit_sha: "d4424d9eb7c1e563ea4aa68030f97f24430c943d"
+    license: "Apache-2.0 (code only; non-commercial restrictions on TimesFM 3.0 & elkai; CC BY-ND on ETTh1; PJM restrictions)"
+    tables_extracted: 22
+    figures_extracted: 17
+    audit_path: papers/05_marathonts/audit.md
+    figures_path: papers/05_marathonts/figures_paper.md
+    tables_dir: papers/05_marathonts/tables_paper
+    split_topologies:
+      - CHRONOLOGICAL_SPLIT (5000 train [4332 core / 168 embargo / 500 holdout] / 168 embargo / 2332 val / 168 embargo / 2332 OOT)
+    experiments:
+      - dataset: "Published run_h200 & run_l4 tables (artifacts/)"
+        task: "Statistical re-analysis & published table verification"
+        verdict: FULLY_REPRODUCIBLE
+        shared_pipeline: P07_marathonts_open12
+      - dataset: "7 direct-HTTP hourly datasets (ett, electricity, household, beijing_pm25, jena, metro, bike)"
+        task: "Open 12-method track (min profile, T=168 -> L=5040, Linux CUDA)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: P07_marathonts_open12
+      - dataset: "2 Kaggle hourly datasets (pjm, bitcoin)"
+        task: "Open 12-method track (min profile, T=168 -> L=5040, Linux CUDA + Kaggle auth)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: P07_marathonts_open12
+      - dataset: "All 9 hourly datasets (18 proprietary methods: zedge_*, zedge_ts*, vae_zseries*)"
+        task: "Proprietary zypl.ai track (ranks 1-11 & confirmatory C4)"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+      - dataset: "All 9 hourly datasets (native macOS Darwin execution)"
+        task: "Native macOS end-to-end reproduction without Linux/Docker"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+pipelines:
+  - pipeline_id: P06_contsg_synth
+    status: PACKAGED_CATEGORY_A
+    tier: ALMOST_SURELY_REPRODUCIBLE
+    datasets:
+      - Synth-U
+      - Synth-M
+    task: "Conditional time series generation (L=128, Track A discrete attrs_idx & Track B frozen 1024-dim Qwen3 cap_emb)"
+    split_topology: RANDOM_SYNTHETIC_SPLIT
+    source_papers:
+      - 03_contsg_bench
+    models_comparable_to_1_disb_run:
+      - VerbalTS
+      - TEdit
+      - Text2Motion
+      - TimeWeaver (ConTSG-Bench reimpl)
+      - DiffuSETS
+      - WaveStitch
+      - BridgeTS
+      - TimeVQVAE
+      - TTS-CGAN
+      - T2S
+    path: pipelines/P06_contsg_synth
+
+  - pipeline_id: P07_marathonts_open12
+    status: PACKAGED_CATEGORY_A
+    tier: ALMOST_SURELY_REPRODUCIBLE
+    datasets:
+      - ett
+      - electricity
+      - household
+      - beijing_pm25
+      - jena
+      - metro
+      - bike
+      - pjm
+      - bitcoin
+    task: "Long univariate hourly time series generation (min profile: T=168 -> K=30, L=5040; Linux CUDA required)"
+    split_topology: CHRONOLOGICAL_SPLIT
+    source_papers:
+      - 05_marathonts
+    models_comparable_to_1_disb_run:
+      - vae_random
+      - vae_shuffle
+      - vae_greedy
+      - vae_tsp
+      - vae_beam
+      - vae_quilting
+      - vae_herding
+      - vae_dp
+      - diffusion_ts
+      - chronos
+      - timesfm
+      - timestral
+    path: pipelines/P07_marathonts_open12

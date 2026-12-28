@@ -1,0 +1,16 @@
+model_id: tsgbench_eval
+role: "Excluded benchmark harness (0/10 models; auxiliary feature-based diagnostics only)"
+source_paper: 02_tsgbench
+reproducibility_tier: BLACK_BOX_AVOID
+auxiliary_feature_metrics_tier: ALMOST_SURELY_REPRODUCIBLE
+git_url: "https://github.com/YihaoAng/TSGBench"
+branch: main
+commit_sha: "3d090e5636882c412acc692af8b6f9c149c141d9"
+license: "UNSPECIFIED (no LICENSE file in repo)"
+exclusion_summary:
+  - "0 of 10 TSG models implemented (26-line BaseModel stub; ModuleNotFoundError: model.timevae_model on import)."
+  - "valid_data discarded in src/evaluation.py:81-83 (ori_data = train_data)."
+  - "DS/PS hardcode 1-layer 'gru' on obsolete TF 1.x (tf.contrib) ignoring config rnn_name='lstm'."
+  - "C-FID transposes (R, l, N) -> (R, N, l) into TS2Vec (src/evaluation.py:112-114)."
+  - "ED/DTW pair arbitrary unpaired unconditional samples; zero DA/Robustness/CD scripts."
+  - "Superseded on Stock/Energy W=24 by Paper 4 canonical pipeline P01."

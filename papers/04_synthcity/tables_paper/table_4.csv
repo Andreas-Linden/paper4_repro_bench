@@ -1,0 +1,12 @@
+Category,Setting \ Software,Synthcity,YData,Gretel,SDV,DataSynthesizer,SmartNoise,nbsynthetic
+Data modalities,Static data,√,√,√,√,√,√,√
+Data modalities,Regular time series,√,√,√,√,,,
+Data modalities,Irregular time series,√,,,,,,
+Data modalities,Censored features,√,,,,,,
+Data modalities,Composite data,√,,,√,,,
+Use cases,Generation,√,√,√,√,√,√,√
+Use cases,Fairness (balance),√,√,√,√,,,√
+Use cases,Fairness (causal),√,,,,,,
+Use cases,Privacy (DP),√,,√,,,√,
+Use cases,Privacy (TM),√,,,,,,
+Use cases,Cross domain aug.,√,,,,,,

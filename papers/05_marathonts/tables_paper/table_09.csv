@@ -1,0 +1,67 @@
+Group,ID,n_outputs,Direction,How_it_is_computed
+F1. Marginal distribution of values,F1.1,1,↓,Kolmogorov–Smirnov statistic
+F1. Marginal distribution of values,F1.2,1,↓,Wasserstein-1 distance divided by the standard deviation of the reference
+F1. Marginal distribution of values,F1.3,1,↓,Anderson–Darling k-sample statistic
+F1. Marginal distribution of values,F1.4,1,↑,correlation of the quantiles 0.01–0.99 (higher is better)
+F1. Marginal distribution of values,F1.5,3,↓,"quantile errors in reference standard deviations: mean over p ∈ {0.01, 0.05, 0.25, 0.5, 0.75, 0.95, 0.99}, and at 0.01 and 0.99"
+F1. Marginal distribution of values,F1.6,4,↓,"errors of the mean, standard deviation (|log ratio|), skewness and excess kurtosis"
+F1. Marginal distribution of values,F1.7,1,↓,share of points outside the range of the reference
+F1. Marginal distribution of values,F1.8,1,↑,share of the 50 quantile bins of the reference hit by the synthetic series (higher is better)
+F1. Marginal distribution of values,F1.9,1,↓,Jensen–Shannon distance of the histograms on the same bins
+F1. Marginal distribution of values,F1.10,1,↓,error of the Hill tail index on the upper 5%
+F2. Increments,F2.1,5,↓,"KS of Δ_k, k ∈ {1, 6, 24, 168}; Wasserstein-1 of Δ_24"
+F2. Increments,F2.2,2,↓,|log ratio| of the standard deviations of Δ_1 and Δ_24
+F2. Increments,F2.3,1,↓,error of the share of positive Δ_1
+F2. Increments,F2.4,1,↓,error of the share of |Δ_1| above the reference 99th percentile
+F3. Temporal dependence,F3.1,1,↓,"mean absolute error of the autocorrelation, lags 1 … T-1"
+F3. Temporal dependence,F3.2,1,↓,"the same, lags T … 3T, beyond one window"
+F3. Temporal dependence,F3.3,1,↓,"mean absolute error of the partial autocorrelation, lags 1–48"
+F3. Temporal dependence,F3.4,2,↓,"mean absolute error of the autocorrelation of |Δ_1| and of Δ_1^2, lags 1–48 (volatility clustering)"
+F3. Temporal dependence,F3.5,1,↓,mean |log_10 ratio| of the normalised Welch power spectra
+F3. Temporal dependence,F3.6,2,↓,error of the share of spectral power at the daily and the weekly frequency
+F3. Temporal dependence,F3.7,1,↓,"error of the exponent of detrended fluctuation analysis, scales 16–256"
+F3. Temporal dependence,F3.8,1,↓,error of the correlation of the value with the sine and cosine of the hour of the week
+F4. Seasonality and calendar,F4.1,1,↓,mean absolute error of the mean profile over the 168 hours of the week (z)
+F4. Seasonality and calendar,F4.2,1,↓,the same for the standard deviation profile
+F4. Seasonality and calendar,F4.3,1,↓,the same for the mean profile over the 24 hours of the day
+F4. Seasonality and calendar,F4.4,1,↑,share of steps at which the hour of the week advances by exactly one (higher is better; excluded from rankings)
+F4. Seasonality and calendar,F4.5,1,↓,share of seams at which it does not (excluded from rankings)
+"F5. Seams (undefined for a series without seams, except F5.5)",F5.1,1,↓,KS between Δ_1 at the seams and Δ_1 of the reference
+"F5. Seams (undefined for a series without seams, except F5.5)",F5.2,1,↓,KS between Δ_1 at the seams and Δ_1 elsewhere in the same series
+"F5. Seams (undefined for a series without seams, except F5.5)",F5.3,2,↓,|Δ_1| at a seam in standard deviations of the reference Δ_1: mean and 95th percentile
+"F5. Seams (undefined for a series without seams, except F5.5)",F5.4,1,↓,difference of the lag-1 autocorrelation within ±24 points of the seams and of random positions
+"F5. Seams (undefined for a series without seams, except F5.5)",F5.5,1,↓,"error of the rate of change points (PELT, on 2-hour means)"
+"F5. Seams (undefined for a series without seams, except F5.5)",F5.6,1,↓,share of the detected change points within ±3 points of a seam
+"F5. Seams (undefined for a series without seams, except F5.5)",F5.7,1,↓,|AUC - 0.5| of a logistic regression telling a snippet around a seam from one elsewhere
+F6. Distribution of windows,F6.1,1,↓,"discriminative score: |accuracy - 0.5| of a GRU classifier, real against synthetic windows, split in time [yoon2019timegan]"
+F6. Distribution of windows,F6.2,1,↓,"|AUC - 0.5| of a gradient-boosting classifier on window features (C2ST, [lopezpaz2017c2st])"
+F6. Distribution of windows,F6.3,1,↓,predictive score: error of a one-step ridge forecast trained on the synthetic series against one trained on real data
+F6. Distribution of windows,F6.4,2,↓,unbiased MMD^2 with an RBF kernel [gretton2012mmd] between windows of length T and 2T
+F6. Distribution of windows,F6.6,1,↓,Fréchet distance between the window features [heusel2017fid]
+F6. Distribution of windows,F6.8,1,↓,|log ratio| of the median nearest-neighbour distance synthetic → real to real → real
+F7. Long-range structure,F7.1,1,↓,"KS of the rolling mean (z), windows of 168 and 720 hours"
+F7. Long-range structure,F7.2,1,↓,"KS of the rolling standard deviation (z), same windows"
+F7. Long-range structure,F7.3,1,↓,"|log ratio| of the rates of crossing the reference 0.1, 0.5 and 0.9 quantiles"
+F7. Long-range structure,F7.4,1,↓,KS of the lengths of excursions above the 0.9 and below the 0.1 quantile
+F7. Long-range structure,F7.5,1,↓,KS of the drawdown from the rolling weekly maximum (z)
+F7. Long-range structure,F7.6,2,↓,error of the linear trend per week; |log ratio| of the standard deviation of the weekly means
+F7. Long-range structure,F7.7,1,↓,|log ratio| of the mean duration of the high-volatility regime of a two-state Gaussian HMM on Δ_1
+F8. Tail events of task U2.1 (24-hour increase above the 0.90 quantile of train),F8.1,1,↓,error of the share of events
+F8. Tail events of task U2.1 (24-hour increase above the 0.90 quantile of train),F8.2,1,↓,KS of the durations of events
+F8. Tail events of task U2.1 (24-hour increase above the 0.90 quantile of train),F8.3,1,↓,KS of the times between the starts of events
+F8. Tail events of task U2.1 (24-hour increase above the 0.90 quantile of train),F8.4,1,↓,mean absolute error of the event rate by hour of the week
+F8. Tail events of task U2.1 (24-hour increase above the 0.90 quantile of train),F8.5,1,↓,"error of the event rate given the quintile of the past changes Δ_1, Δ_24, Δ_168"
+F8. Tail events of task U2.1 (24-hour increase above the 0.90 quantile of train),F8.6,1,↓,KS of the next 24-hour change given the quintile of the current value
+"F9. Diversity and coverage (on window features, k = 5; [naeem2020prdc])",F9.1,2,↑,precision and recall (higher is better)
+"F9. Diversity and coverage (on window features, k = 5; [naeem2020prdc])",F9.2,2,↓ (|log density|); ↑ (coverage),|log density|; coverage (higher is better)
+F10. Memorisation (against train only; ranked separately),F10.1,1,↓,"|log ratio| of the median distance to the closest training window, synthetic against val windows"
+F10. Memorisation (against train only; ranked separately),F10.2,1,↓,share of synthetic windows closer to train than the 5th percentile of the val windows' distances
+F11. Class balance (over every classification task),F11.1,1,↓,mean |log ratio| of the positive shares over binary tasks
+F11. Class balance (over every classification task),F11.2,1,↓,the same over rare-event tasks (q ≥ 0.95)
+F11. Class balance (over every classification task),F11.3,1,↓,total variation distance of the classes of the three-class task
+F11. Class balance (over every classification task),F11.4,1,↓,share of binary tasks in which the synthetic series has no positive example
+F12. Outliers and extremes,F12.1,1,↓,|log ratio| of the shares of points beyond the reference 0.5% and 99.5% quantiles
+F12. Outliers and extremes,F12.2,1,↓,error of the mean exceedance beyond these quantiles
+F12. Outliers and extremes,F12.3,1,↓,|log ratio| of the rates of local spikes (distance from the rolling median of 25 points)
+F12. Outliers and extremes,F12.4,1,↓,KS of the weekly maxima
+F12. Outliers and extremes,F12.5,1,↓,KS of the weekly minima

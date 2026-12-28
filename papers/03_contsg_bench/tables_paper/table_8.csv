@@ -1,0 +1,4 @@
+Dataset,Condition_Semantic,Tokenizer,Set,Average_Tokens,Median_Tokens,Max_Tokens,Std_Dev
+TelecomTS-Segment,Morphological (LLM Segment),Long-CLIP,Training,168.14,165.0,386,31.06
+TelecomTS-Segment,Morphological (LLM Segment),Long-CLIP,Validation,167.30,164.0,302,30.07
+TelecomTS-Segment,Morphological (LLM Segment),Long-CLIP,Test,168.67,165.0,323,31.27

@@ -1,0 +1,10 @@
+Dataset,Chronos,Chronos_excluded,TimesFM_3_0,TimesFM_3_0_excluded,Timestral,Timestral_excluded
+ETTh1,none (evaluation only),no,"none (a test set, not in pretraining)",no,unknown,no
+Electricity,"exact: Electricity at 15 min, hourly and weekly",yes,none (a test set),no,unknown,no
+Household,none,no,"exact: the same series under another name, 2007–2010",yes,unknown,no
+PJME,none,no,none found,no,unknown,no
+PM2.5,"related: KDD Cup 2018, Beijing stations, 2017–2018",yes,"related: Beijing Air Quality, 12 stations, 2013–2017",yes,unknown,no
+Jena,weak: gridded reanalysis only,no,weak: gridded reanalysis only,no,unknown,no
+Metro,none,no,none,no,unknown,no
+Bike,weak: bike rentals of another city,no,none,no,unknown,no
+Bitcoin,none,no,related: daily Bitcoin price to 2021,yes,unknown,no

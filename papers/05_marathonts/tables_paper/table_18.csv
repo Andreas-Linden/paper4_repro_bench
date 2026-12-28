@@ -1,0 +1,4 @@
+Method,Score_up,Noise_aware_rank_formula_e_eq_1,Noise_aware_rank_down,Ordinary_rank_down
+A,1.2,1 + 0 + 1/2 · 1 = 1.5,1.5,1
+B,0.6,1 + 0 + 1/2 · 2 = 2,2,2
+C,0.0,1 + 1 + 1/2 · 1 = 2.5,2.5,3

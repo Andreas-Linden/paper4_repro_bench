@@ -1,0 +1,10 @@
+Group,Type,n_tasks_in_group,Target,Primary_metric,Primary_metric_direction
+U2.1,binary,1,Δ_24 above the 0.90 quantile,ROC AUC,↑
+U2.2,binary,3,"Δ_h above the 0.90 quantile, h ∈ {1, 6, 168}",ROC AUC,↑
+U2.3,binary,2,Δ_24 above the 0.95 and the 0.99 quantile (rare events),ROC AUC,↑
+U2.4,binary,1,Δ_24 below the 0.10 quantile,ROC AUC,↑
+U2.5,3 classes,1,"Δ_24 below the 0.10, between, or above the 0.90 quantile",log-loss,↓
+U2.6,regression,3,"value x_{t+h}, h ∈ {1, 24, 168}",MASE,↓
+U2.7,quantiles,1,"quantiles 0.1, 0.5 and 0.9 of x_{t+24}",pinball loss,↓
+U2.8,multi-step,1,"the vector x_{t+1}, …, x_{t+24}",MASE,↓
+U2.9,regression,1,standard deviation of the changes over the next 24 hours,MASE,↓

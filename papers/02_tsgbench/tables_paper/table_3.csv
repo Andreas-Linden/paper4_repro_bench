@@ -1,0 +1,11 @@
+Dataset_ID,Datasets,Ref_Num,R,l,N,Domain
+D1,DLG,[32],"246",14,20,Traffic
+D2,Stock,[87],"3,294",24,6,Financial
+D3,Stock Long,[87],"3,204",125,6,Financial
+D4,Exchange,[46],"6,715",125,8,Financial
+D5,Energy,[9],"17,739",24,28,Appliances
+D6,Energy Long,[9],"17,649",125,28,Appliances
+D7,EEG,[72],"13,366",128,14,Medical
+D8,HAPT,[71],"1,514",128,6,Medical
+D9,Air,[88],"7,731",168,6,Sensor
+D10,Boiler,[7],"80,935",192,11,Industrial

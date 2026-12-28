@@ -1,0 +1,8 @@
+Symbol,Description
+"T, N","A time series T with N individual series"
+"s_i, L","An individual series s_i of length L"
+"l","The sequence length for partitioning"
+"R","The number of sub-matrices, where R=L-l+1"
+"T_r","A sub-matrix T_r with N individual series of length l"
+"T_s^{tr}, T_s^{te}","The training (or historical) data and the test data from a source time series"
+"T_t^{his}, T_t^{gen}, T_t^{gt}","The historical, generated, and ground truth data from a target time series"

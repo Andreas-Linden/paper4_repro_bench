@@ -1,0 +1,28 @@
+Perspective,Metric_Name,Provenance_Marker,Provenance_Type,Scope,Applicable_Features,Time_Repr,Periodicity,Traj_Indep,Data_Str
+Timestamp,TimeIntervalDistributionSimilarity,‡,Adapted,U,x^time,Both,Irregular,Both,All
+Timestamp,RegularityConsistency,,New,U,x^time,Both,Both,Both,All
+Timestamp,TemporalRangeCompliance,,New,U,x^time,Both,Both,Both,All
+Timestamp,GridCompleteness,,New,U,x^time,Both,Regular,Both,All
+Timestamp,TemporalOrderConsistency,,New,U,x^time,Both,Both,Both,All
+Timestamp,TimestampUniqueness,,New,U,x^time,Both,Both,Both,All
+Timestamp,TrajectoryDurationSimilarity,‡,Adapted,U,x^time,Both,Both,Both,All
+Cross-sectional,CS-KSComplement,‡,Adapted,U,Each x^num,Abs.,Both,Dep.,All*
+Cross-sectional,CS-StatisticSimilarity,‡,Adapted,U,Each x^num,Abs.,Both,Dep.,All*
+Cross-sectional,CS-RangeCoverage,‡,Adapted,U,Each x^num,Abs.,Both,Dep.,All*
+Cross-sectional,CS-TVComplement,‡,Adapted,U,Each x^cat,Abs.,Both,Dep.,All*
+Cross-sectional,CS-CategoryCoverage,‡,Adapted,U,Each x^cat,Abs.,Both,Dep.,All*
+Cross-sectional,CS-CorrelationSimilarity,‡,Adapted,B,"Each (x^num_a, x^num_b) pair",Abs.,Both,Dep.,All*
+Cross-sectional,CS-ContingencySimilarity,‡,Adapted,B,"Each (x^cat_a, x^cat_b) pair",Abs.,Both,Dep.,All*
+Longitudinal,FirstDifferenceKSComplement,‡,Adapted,U,Each x^num,Both,Regular,Both,All
+Longitudinal,TransitionMatrixTVDComplement,‡,Adapted,U,Each x^cat,Both,Regular,Both,All
+Longitudinal,AutocorrelationSimilarity,‡,Adapted,U,Each x^num,Both†,Regular,Both†,All
+Longitudinal,TT-WassersteinDistance,‡,Adapted,M,All x^num jointly,Both,Regular,Both,All
+Longitudinal,MLD-TS,§,Adopted,M,All features at time t,Both,Both,Both,All
+Structural,SequenceLengthSimilarity,§,Adopted,U,trajectory length L_k,Both,Both,Both,All
+Structural,TemporalCardinalityShapeSimilarity,‡,Adapted,U,Each parent–child relation,Abs.,Both,Both,M-Child
+Structural,DynamicKHopCorrelationSimilarity,‡,Adapted,B,"Cross-table (x_a, x_b) pair",Abs.,Regular,Dep.,M-Child
+Privacy,CS-DCR,‡,Adapted,M,All features at time t,Abs.,Both,Dep.,All
+Privacy,CS-NNDR,‡,Adapted,M,All features at time t,Abs.,Both,Dep.,All
+Privacy,n-gramPrivacy,,New,M,All features at time t,Both,Both,Both,All
+Utility,MLE-TS,§,Adopted,M,All features at time t,Abs.,Both,Both,All
+Utility,MLE-Temporal,,New,M,All features at time t,Abs.,Regular,Both,All

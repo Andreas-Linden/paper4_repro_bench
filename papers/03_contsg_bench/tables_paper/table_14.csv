@@ -1,0 +1,5 @@
+Dataset,Condition_Semantic,Attribute,Value_Options,Definition
+PTB-XL,Conceptual (Clinical Metadata),age_group,"young, middle_aged, elderly",Age < 40 / 40-65 / > 65
+PTB-XL,Conceptual (Clinical Metadata),sex,"male, female",From metadata
+PTB-XL,Conceptual (Clinical Metadata),diagnosis,"43 diagnostic codes (e.g., NORM, IMI, ASMI, LVH, ...)",Primary diagnosis (highest confidence)
+PTB-XL,Conceptual (Clinical Metadata),heart_axis,"normal, LAD, RAD, ALAD, ARAD, unknown",From metadata

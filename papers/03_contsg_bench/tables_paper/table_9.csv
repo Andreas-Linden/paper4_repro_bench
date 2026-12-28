@@ -1,0 +1,6 @@
+Dataset,Condition_Semantic,Attribute,Value_Options,Definition
+ETTm1,Morphological (LLM),level_shift_presence,"multiple_shifts, no_shifts, other, single_downward_shift, single_upward_shift",Indicates if there are abrupt changes in the average level of the series.
+ETTm1,Morphological (LLM),overall_trend,"downward_trend, fluctuating_trend, mixed_trend, no_clear_trend, other, stable_level, upward_trend",Captures the long-term trajectory and persistent directional movement of the signal.
+ETTm1,Morphological (LLM),periodicity,"absent, other, present, unclear",Assesses the existence of repetitive cycles or patterns occurring at fixed time intervals.
+ETTm1,Morphological (LLM),prominent_features,"minor_fluctuations, other, peaks_and_troughs, peaks_only, troughs_only",Characterizes the most distinct visual landmarks or morphological events within the data.
+ETTm1,Morphological (LLM),volatility_level,"decreasing_volatility, high_volatility, increasing_volatility, low_volatility, mixed_volatility, moderate_volatility, other",Evaluates the intensity and temporal evolution of variance and fluctuations in the series.

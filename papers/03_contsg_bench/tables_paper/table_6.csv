@@ -1,0 +1,5 @@
+Dataset,Condition_Semantic,Attribute,Value_Options,Definition
+AirQuality Beijing,Morphological (LLM),Particulate_Matter_Profile,"Consistently Low, Low with a Significant Spike, Moderate and Fluctuating, High and Worsening, Consistently High, High with Significant Improvement",The overall 24-hour trend and severity of PM2.5 and PM10.
+AirQuality Beijing,Morphological (LLM),Ozone_Peak_Intensity,"Suppressed or No Peak, Moderate Peak, Strong/Very High Peak",The strength of the afternoon ozone (O3) peak.
+AirQuality Beijing,Morphological (LLM),Inverse_Relationship_Strength,"No Clear Relationship, Weak Relationship, Strong and Clear Relationship","The clarity of the inverse relationship between O3 and primary pollutants (NO2, CO)."
+AirQuality Beijing,Morphological (LLM),Primary_Pollution_Event_Timing,"No Specific Event, Morning Peak, Midday/Afternoon Peak, Evening/Nighttime Peak","The main time of day when primary pollutants (PM, CO, NO2) are highest."

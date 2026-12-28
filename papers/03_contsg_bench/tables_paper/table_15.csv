@@ -1,0 +1,4 @@
+Dataset,Condition_Semantic,Tokenizer,Set,Average_Tokens,Median_Tokens,Max_Tokens,Std_Dev
+PTB-XL,Morphological (NeuroKit2 + Template),Long-CLIP,Training,25.94,24.0,51,5.07
+PTB-XL,Morphological (NeuroKit2 + Template),Long-CLIP,Validation,26.17,24.0,50,5.17
+PTB-XL,Morphological (NeuroKit2 + Template),Long-CLIP,Test,26.16,24.0,50,4.98

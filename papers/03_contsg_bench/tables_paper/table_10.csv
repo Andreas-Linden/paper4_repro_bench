@@ -1,0 +1,4 @@
+Dataset,Condition_Semantic,Tokenizer,Set,Average_Tokens,Median_Tokens,Max_Tokens,Std_Dev
+ETTm1,Morphological (LLM),Long-CLIP,Training,43.37,42.0,86,7.54
+ETTm1,Morphological (LLM),Long-CLIP,Validation,43.84,43.0,81,8.03
+ETTm1,Morphological (LLM),Long-CLIP,Test,44.24,43.0,74,7.71

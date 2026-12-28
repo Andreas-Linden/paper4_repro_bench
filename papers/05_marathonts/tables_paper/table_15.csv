@@ -1,0 +1,11 @@
+Task,Metric,Metric_direction,Model,Split,TRTR,TSTR_median,TSTR_best,Best_method,Best_method_proprietary_zypl_ai
+U2.1,ROC AUC,↑,linear,val,0.747,0.664,0.749,zedge_pctsp,yes
+U2.1,ROC AUC,↑,linear,OOT,0.743,0.657,0.742,zedge_ts_ar,yes
+U2.1,ROC AUC,↑,gbdt,val,0.739,0.644,0.703,diffusion_ts,no
+U2.1,ROC AUC,↑,gbdt,OOT,0.764,0.651,0.758,zedge_ts_ar,yes
+U2.1,ROC AUC,↑,mlp,val,0.757,0.652,0.727,zedge_quilting,yes
+U2.1,ROC AUC,↑,mlp,OOT,0.789,0.672,0.757,zedge_quilting,yes
+U2.6 (h=24),MASE,↓,linear,val,0.581,0.957,0.573,timestral,no
+U2.6 (h=24),MASE,↓,linear,OOT,0.832,0.888,0.841,zedge_quilting,yes
+U2.6 (h=24),MASE,↓,gbdt,val,0.793,1.387,0.810,timesfm,no
+U2.6 (h=24),MASE,↓,gbdt,OOT,0.796,1.101,0.796,timesfm,no

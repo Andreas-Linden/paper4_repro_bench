@@ -1,0 +1,17 @@
+model_id: synthcity_ref
+role: "Excluded software harness (Category A reference only)"
+source_paper: 04_synthcity
+reproducibility_tier: BLACK_BOX_AVOID
+tutorial_pbc_sine_tier: ALMOST_SURELY_REPRODUCIBLE
+git_url: "https://github.com/vanderschaarlab/synthcity"
+branch: main
+commit_sha: "23f322fe381326ed01c41b13d469a06e38cce545"
+version: "0.2.12"
+license: Apache-2.0
+python_requires: ">=3.9,<3.12 (legacy torch<2.3, numpy<2.0, transformers<4.33, xgboost<3.0)"
+exclusion_summary:
+  - "Paper 2301.07573v1 contains zero empirical experiments; claimed Probabilistic AR, CAP, and 3 survival models do not exist."
+  - "GoogleStocksDataloader uses a 61-row reversed PacktPublishing excerpt and never permutes outcome (`Open_next`) with idx."
+  - "TimeSeriesDataLoader.unpack(as_numpy=True) hardcodes D=5; default synthetic_size=None over-generates T*x sequences; double 80/20 split; 2D flattening leaks seq_id."
+  - "IdentifiabilityScore overwrites entropy weights with ones; FourierFlows double-unscales timestamps."
+  - "Canonical TimeGAN and TimeVAE are audited directly via Papers #28/#29 on P01."

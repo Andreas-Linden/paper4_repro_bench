@@ -1,0 +1,19 @@
+Group,Method,Pools_or_instances,Idea,Settings
+A. Window selection and order,<pool>_zseries,"vae, zedge (proprietary)","proprietary (zypl.ai), evaluated as a black box",not released
+A. Window selection and order,<pool>_rand,"vae, zedge",K random windows in random order; control,—
+A. Window selection and order,<pool>_greedy,"vae, zedge","nearest neighbour by the jump at the seam, from a random window",—
+A. Window selection and order,<pool>_atsp,"vae, zedge","asymmetric TSP over the pool, Lin–Kernighan–Helsgaun [helsgaun2000lkh]; cheapest run of K consecutive windows of the tour",LKH via elkai
+A. Window selection and order,<pool>_pctsp,"vae, zedge",prize-collecting TSP [balas1989pctsp]: which K windows and their order at once,"OR-Tools; at most 2,000 solutions or 60 s per unit"
+A. Window selection and order,<pool>_mbb,"vae, zedge",matched-block bootstrap [carlstein1998matched]: P(i → j) ∝ exp(-1/2 (d_ij/h)^2),h = median jump
+A. Window selection and order,<pool>_knn,"vae, zedge","k-NN resampling [lall1996knn]: next window among the k nearest by first point, weight ∝ 1/rank",k = round(√N)
+A. Window selection and order,<pool>_quilting,"vae, zedge","image quilting [efros2001quilting]: random among near-best overlaps, cut at minimum error",overlap 12; tolerance 1.1× best
+A. Window selection and order,<pool>_herding,"vae, zedge","kernel herding [chen2010herding]: K windows minimising the MMD to the training windows, random order",every 4th point of a window as features
+B. Seam processing (on path of <pool>_zseries),<pool>_zseries_xfade,"vae, zedge (joiner open; path proprietary)",crossfade of the overlap with a Hann window [allen1977stft],overlap 12
+B. Seam processing (on path of <pool>_zseries),<pool>_zseries_wsola,"vae, zedge (joiner open; path proprietary)","WSOLA [verhelst1993wsola]: shift up to 12 points to the best correlation, then crossfade",overlap 12
+B. Seam processing (on path of <pool>_zseries),<pool>_zseries_quilt,"vae, zedge (joiner open; path proprietary)",switch to the next window at the point of smallest difference,overlap 12
+C. Long-series generators,diffusion_ts,open,"Diffusion-TS [yuan2024diffusionts], autoregressive infilling with context T/2; calendar given","official recipe, 18,000 steps, early stopping on holdout; 50 DDIM steps; one model per dataset"
+C. Long-series generators,chronos,open,"Chronos [ansari2024chronos], one sampled trajectory in chunks of 64","chronos-t5-small, context 512, default sampling"
+C. Long-series generators,timesfm,open,"TimesFM 3.0 [das2024timesfm], median forecast in one pass","google/timesfm-3.0-pytorch, context up to 15,360"
+C. Long-series generators,timestral,open,"Timestral-209M [petralia2026timestral], median forecast in blocks of 1,024","mistralai/Timestral-209M, context up to 32,768"
+C. Long-series generators,zedge_ts_long,proprietary (zypl.ai),"zEDGE_TS (zypl.ai, proprietary): inpainting in blocks of 12 latent vectors, conditioned on the last 3 of the previous block","not released; one model per dataset, shared with zedge_ts_ar"
+C. Long-series generators,zedge_ts_ar,proprietary (zypl.ai),"zEDGE_TS (zypl.ai, proprietary): autoregressive, one latent vector at a time, conditioned on the preceding 11",not released; the same model as zedge_ts_long

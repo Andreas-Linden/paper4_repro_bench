@@ -1,0 +1,66 @@
+Dataset,Dimension,Direction,ClavaDDPM,RCTGAN,RDBDiff,RelDiff,RGCLD,RTF,SDV,TabDiT,CPAR,TabARGN,Bold_Best,Underline_SecondBest
+Rossmann,SD,↑,0.850,0.810,0.858,0.799,0.821,0.809,0.734,0.932,--,--,TabDiT,RDBDiff
+Rossmann,TS,↑,0.607,0.562,0.608,0.602,0.598,0.823,0.565,0.824,--,--,TabDiT,RTF
+Rossmann,CS,↑,0.912,0.808,0.912,0.817,0.897,0.882,0.635,0.965,--,--,TabDiT,ClavaDDPM; RDBDiff
+Rossmann,LG,↑,0.917,0.872,0.915,0.882,0.902,0.948,0.789,0.975,--,--,TabDiT,RTF
+Rossmann,ST,↑,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,--,--,ClavaDDPM; RCTGAN; RDBDiff; RelDiff; RGCLD; RTF; SDV; TabDiT,
+Berka,SD,↑,0.948,0.865,0.992,0.898,0.922,0.951,0.695,0.909,--,--,RDBDiff,RTF
+Berka,TS,↑,0.594,0.620,0.759,0.603,0.731,0.907,0.535,0.777,--,--,RTF,TabDiT
+Berka,CS,↑,0.691,0.632,0.829,0.626,0.671,0.665,0.448,0.651,--,--,RDBDiff,ClavaDDPM
+Berka,LG,↑,0.877,0.858,0.949,0.868,0.885,0.896,0.686,0.890,--,--,RDBDiff,RTF
+Berka,ST,↑,0.993,0.952,1.000,1.000,0.993,0.952,0.814,0.958,--,--,RDBDiff; RelDiff,
+Fannie Mae,SD,↑,0.900,0.860,0.876,0.899,0.906,0.854,0.814,--,--,--,RGCLD,ClavaDDPM
+Fannie Mae,TS,↑,0.567,0.550,0.571,0.598,0.503,0.474,0.481,--,--,--,RelDiff,RDBDiff
+Fannie Mae,CS,↑,0.965,0.852,0.870,0.849,0.876,0.777,0.772,--,--,--,ClavaDDPM,RGCLD
+Fannie Mae,LG,↑,0.820,0.787,0.781,0.822,0.858,0.804,0.864,--,--,--,SDV,RGCLD
+Fannie Mae,ST,↑,0.998,0.953,0.822,0.750,0.990,0.817,0.848,--,--,--,ClavaDDPM,RGCLD
+Walmart,SD,↑,0.796,0.861,0.815,0.898,0.950,0.719,0.857,--,--,--,RGCLD,RelDiff
+Walmart,TS,↑,0.610,0.526,0.608,0.598,0.600,0.455,0.522,--,--,--,ClavaDDPM,RDBDiff
+Walmart,CS,↑,0.867,0.785,0.896,0.828,0.891,0.605,0.746,--,--,--,RDBDiff,RGCLD
+Walmart,LG,↑,0.887,0.844,0.868,0.852,0.872,0.690,0.814,--,--,--,ClavaDDPM,RGCLD
+Walmart,ST,↑,0.864,0.731,0.887,0.804,0.882,0.518,0.786,--,--,--,RDBDiff,RGCLD
+Airbnb,SD,↑,0.967,0.909,0.963,0.937,0.925,0.879,0.711,0.923,--,--,ClavaDDPM,RDBDiff
+Airbnb,TS,↑,0.875,0.840,0.824,0.860,0.843,0.777,0.811,0.860,--,--,ClavaDDPM,RelDiff; TabDiT
+Airbnb,CS,↑,--,--,--,--,--,--,--,--,--,--,,
+Airbnb,LG,↑,0.964,0.970,0.965,0.969,0.969,0.967,0.909,0.965,--,--,RCTGAN,RelDiff; RGCLD
+Airbnb,ST,↑,0.987,0.924,1.000,1.000,0.981,0.631,0.938,0.912,--,--,RDBDiff; RelDiff,
+PTB-XL,SD,↑,0.886,0.576,0.896,0.669,0.692,0.625,0.758,--,--,--,RDBDiff,ClavaDDPM
+PTB-XL,TS,↑,0.594,0.330,0.577,0.591,0.534,1.000,0.675,--,--,--,RTF,SDV
+PTB-XL,CS,↑,--,--,--,--,--,--,--,--,--,--,,
+PTB-XL,LG,↑,0.927,0.841,0.909,0.922,0.906,0.915,0.920,--,--,--,ClavaDDPM,RelDiff
+PTB-XL,ST,↑,1.000,1.000,1.000,1.000,1.000,0.999,1.000,--,--,--,ClavaDDPM; RCTGAN; RDBDiff; RelDiff; RGCLD; SDV,
+Freddie Mac,SD,↑,0.944,0.882,0.986,0.920,0.975,0.853,0.810,--,--,--,RDBDiff,RGCLD
+Freddie Mac,TS,↑,0.713,0.688,0.660,0.752,0.736,0.581,0.747,--,--,--,RelDiff,SDV
+Freddie Mac,CS,↑,0.924,0.843,0.982,0.847,0.930,0.777,0.740,--,--,--,RDBDiff,RGCLD
+Freddie Mac,LG,↑,0.842,0.797,0.915,0.841,0.875,0.784,0.780,--,--,--,RDBDiff,RGCLD
+Freddie Mac,ST,↑,0.995,0.972,1.000,1.000,0.993,0.695,0.965,--,--,--,RDBDiff; RelDiff,
+Coupon,SD,↑,0.895,0.894,0.976,0.881,0.863,--,0.827,--,--,--,RDBDiff,ClavaDDPM
+Coupon,TS,↑,0.828,0.817,0.896,0.848,0.606,--,0.805,--,--,--,RDBDiff,RelDiff
+Coupon,CS,↑,0.801,0.798,0.789,0.779,0.737,--,0.474,--,--,--,ClavaDDPM,RCTGAN
+Coupon,LG,↑,0.636,0.626,0.668,0.908,0.674,--,0.837,--,--,--,RelDiff,SDV
+Coupon,ST,↑,0.974,0.930,0.987,0.979,0.949,--,0.895,--,--,--,RDBDiff,RelDiff
+Google Cluster,SD,↑,0.863,0.715,0.935,0.781,0.706,--,0.599,--,--,--,RDBDiff,ClavaDDPM
+Google Cluster,TS,↑,0.604,0.574,0.627,0.645,0.650,--,0.630,--,--,--,RGCLD,RelDiff
+Google Cluster,CS,↑,--,--,--,--,--,--,--,--,--,--,,
+Google Cluster,LG,↑,0.481,0.457,0.507,0.455,0.516,--,0.486,--,--,--,RGCLD,RDBDiff
+Google Cluster,ST,↑,0.977,0.708,1.000,1.000,0.986,--,0.567,--,--,--,RDBDiff; RelDiff,
+H&M,SD,↑,0.933,0.626,0.891,0.871,0.871,--,0.641,--,--,--,ClavaDDPM,RDBDiff
+H&M,TS,↑,0.680,0.709,0.682,0.688,0.704,--,0.581,--,--,--,RCTGAN,RGCLD
+H&M,CS,↑,0.820,0.521,0.789,0.842,0.874,--,0.456,--,--,--,RGCLD,RelDiff
+H&M,LG,↑,0.873,0.715,0.756,0.772,0.876,--,0.680,--,--,--,RGCLD,ClavaDDPM
+H&M,ST,↑,0.640,0.555,0.638,0.640,0.640,--,0.648,--,--,--,SDV,ClavaDDPM; RelDiff; RGCLD
+Home Credit,SD,↑,0.671,0.850,0.896,0.826,0.860,--,--,--,--,--,RDBDiff,RGCLD
+Home Credit,TS,↑,0.628,0.611,0.690,0.671,0.719,--,--,--,--,--,RGCLD,RDBDiff
+Home Credit,CS,↑,--,--,--,--,--,--,--,--,--,--,,
+Home Credit,LG,↑,0.916,0.888,0.935,0.910,0.937,--,--,--,--,--,RGCLD,RDBDiff
+Home Credit,ST,↑,0.953,0.870,0.996,1.000,0.994,--,--,--,--,--,RelDiff,RDBDiff
+Citi Bike,SD,↑,0.990,0.943,--,--,--,0.870,0.883,--,0.706,0.890,ClavaDDPM,RCTGAN
+Citi Bike,TS,↑,0.769,0.765,--,--,--,0.678,0.782,--,0.721,0.201,SDV,ClavaDDPM
+Citi Bike,CS,↑,0.941,0.900,--,--,--,0.885,0.848,--,0.614,0.757,ClavaDDPM,RCTGAN
+Citi Bike,LG,↑,0.965,0.960,--,--,--,0.967,0.950,--,0.811,0.921,RTF,ClavaDDPM
+Citi Bike,ST,↑,0.908,0.979,--,--,--,0.676,0.979,--,0.271,0.154,RCTGAN; SDV,
+CMAPSS,SD,↑,0.963,0.813,--,--,--,0.972,0.916,--,0.811,0.983,TabARGN,RTF
+CMAPSS,TS,↑,0.575,0.369,--,--,--,0.322,0.545,--,0.969,0.578,CPAR,TabARGN
+CMAPSS,CS,↑,--,--,--,--,--,--,--,--,--,--,,
+CMAPSS,LG,↑,0.471,0.459,--,--,--,0.618,0.425,--,0.573,0.485,RTF,CPAR
+CMAPSS,ST,↑,0.709,0.330,--,--,--,0.000,0.961,--,0.836,0.917,SDV,TabARGN

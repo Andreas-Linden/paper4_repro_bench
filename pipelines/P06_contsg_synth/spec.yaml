@@ -1,0 +1,103 @@
+pipeline_id: P06_contsg_synth
+name: "ConTSG-Bench Synth-U & Synth-M Conditional TSG"
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+source_papers:
+  - 03_contsg_bench
+upstream_repo:
+  url: "https://github.com/seqml/ConTSG-Bench"
+  branch: main
+  commit_sha: "6c74409a6bc24825d8f08d878229485c68d41d67"
+  license: MIT
+
+datasets:
+  synth-u:
+    channels: 1
+    seq_length: 128
+    splits: {train: 24000, valid: 4000, test: 4000}
+    attrs_cardinality: [4, 2, 4]
+    cap_emb_dim: 1024
+    normalize: false
+    hf_repo: "mldi-lab/ConTSG-Bench-Datasets"
+    hf_subdir: "synth-u"
+  synth-m:
+    channels: 2
+    seq_length: 128
+    splits: {train: 24000, valid: 4000, test: 4000}
+    attrs_cardinality: [4, 2, 4, 4]
+    cap_emb_dim: 1024
+    normalize: false
+    hf_repo: "mldi-lab/ConTSG-Bench-Datasets"
+    hf_subdir: "synth-m"
+
+excluded_upstream_datasets:
+  reason: "Withheld in mldi-lab/ConTSG-Bench-Datasets release_manifest_public.json; zero raw-prep/LLM-captioning scripts; leaderboard swaps on Weather/PTB-XL; val/test scaler leakage when normalize=true."
+  list:
+    - airquality_beijing
+    - ettm1
+    - istanbul_traffic
+    - telecomts_segment
+    - weather_morphology
+    - weather_concept
+    - ptbxl_morphology
+    - ptbxl_concept
+
+split_topology: RANDOM_SYNTHETIC_SPLIT
+split_motivation: >
+  Controlled synthetic benchmark (24,000 train / 4,000 val / 4,000 test; L=128)
+  constructed with known morphological and compositional generative rules to test
+  conditional fidelity and condition adherence across 10 diverse generators
+  under identical splits without real-world data leakage or missingness confounds.
+
+disb_contract:
+  window_length_W: 128
+  continuous_dim_p: "1 (synth-u) or 2 (synth-m)"
+  categorical_dim_q: 0
+  active_mask_m: "all-ones (B, 128)"
+  supplied_design_D:
+    track_a_attribute: "one-hot encoded attrs_idx (dim 10 for synth-u, dim 14 for synth-m)"
+    track_b_text: "frozen 1024-dim Qwen3-Embedding-0.6B cap_emb"
+  encoder: "WindowAxial"
+  blockwise_recoupling: "single joint block (p <= 2)"
+  conditioning_mode: "direct paired conditional training (condition injected via D)"
+  sampling_draws_K: 10
+
+canonical_evaluator:
+  script: evaluate.py
+  dual_reporting: true
+  clean_metrics:
+    - per_sample_acd_l2_lags_1_50
+    - per_sample_sd
+    - per_sample_kd
+    - per_sample_mdd_test_ref
+    - empirical_crps_k10
+    - best_of_k_dtw
+    - best_of_k_ed
+    - cttp_l2_cosine_similarity
+  upstream_matched_diagnostics:
+    - upstream_median_collapse_acd_l1_lags_0_50
+    - upstream_median_collapse_sd
+    - upstream_median_collapse_kd
+    - upstream_median_collapse_mdd
+    - upstream_median_collapse_wape
+    - upstream_median_collapse_ed
+    - upstream_median_collapse_dtw
+    - upstream_cttp_unnormalized_dot
+  upstream_checkpoint_dependency:
+    cttp_repo: "mldi-lab/ConTSG-Bench-Checkpoints"
+    longclip_model: "zer0int/LongCLIP-GmP-ViT-L-14"
+    mandatory_fixes:
+      - "Download zer0int/LongCLIP-GmP-ViT-L-14 locally and substitute ${LONGCLIP_ROOT} in CTTP runtime YAML."
+      - "Drop unregistered 'sfd' metric from default eval config if present."
+      - "Omit pykeops on macOS; pure-PyTorch cauchy_slow handles WaveStitch."
+
+comparable_models_1_disb_run:
+  - VerbalTS
+  - TEdit
+  - Text2Motion
+  - TimeWeaver_ConTSG
+  - DiffuSETS
+  - WaveStitch
+  - BridgeTS
+  - TimeVQVAE
+  - TTS-CGAN
+  - T2S

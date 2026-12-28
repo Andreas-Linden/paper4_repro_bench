@@ -1,0 +1,11 @@
+Category,Metric_Type,Metric_Name,Full_Name_Or_Description,Direction
+Generation Fidelity,Statistical,MDD,Marginal Distribution Difference,↓
+Generation Fidelity,Statistical,ACD,Auto-Correlation Difference,↓
+Generation Fidelity,Statistical,SD / KD,Skewness / Kurtosis Difference,↓
+Generation Fidelity,Embedding-based,FID,Fréchet Inception Distance,↓
+Generation Fidelity,Embedding-based,Precision & Recall,"Precision & Recall (embedding manifold, k=5)",↑
+Condition Adherence,Statistical,DTW Score,Alignment Distance (best-of-K min DTW),↓
+Condition Adherence,Statistical,CRPS,Distribution Calibration and Sharpness (mean over K samples),↓
+Condition Adherence,Embedding-based,CTTP Score,Cosine Similarity,↑
+Condition Adherence,Embedding-based,J-FTSD,Joint-Space FID,↓
+Condition Adherence,Embedding-based,Joint Precision & Recall,"Joint-space Precision & Recall (embedding manifold, k=5)",↑

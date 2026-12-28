@@ -1,0 +1,30 @@
+Dataset,Metric,Direction,Model,Performance,Highlight
+Rossmann,R^2,↑,ClavaDDPM,0.577,Second-best (underline)
+Rossmann,R^2,↑,RCTGAN,0.422,
+Rossmann,R^2,↑,RDBDIFF,0.530,
+Rossmann,R^2,↑,RTF,0.285,
+Rossmann,R^2,↑,RelDiff,0.187,
+Rossmann,R^2,↑,RGCLD,0.571,
+Rossmann,R^2,↑,SDV,-64.945,
+Rossmann,R^2,↑,TabDiT,0.578,Best (bold)
+Fannie Mae,AUC,↑,ClavaDDPM,0.502,
+Fannie Mae,AUC,↑,RCTGAN,0.702,
+Fannie Mae,AUC,↑,RDBDIFF,0.781,
+Fannie Mae,AUC,↑,RTF,0.852,
+Fannie Mae,AUC,↑,RelDiff,0.924,Best (bold)
+Fannie Mae,AUC,↑,RGCLD,0.890,
+Fannie Mae,AUC,↑,SDV,0.913,Second-best (underline)
+Walmart,R^2,↑,ClavaDDPM,0.355,
+Walmart,R^2,↑,RCTGAN,0.247,
+Walmart,R^2,↑,RDBDIFF,0.475,Second-best (underline)
+Walmart,R^2,↑,RTF,0.104,
+Walmart,R^2,↑,RelDiff,-0.014,
+Walmart,R^2,↑,RGCLD,0.516,Best (bold)
+Walmart,R^2,↑,SDV,0.012,
+Freddie Mac,AUC,↑,ClavaDDPM,0.596,
+Freddie Mac,AUC,↑,RCTGAN,0.643,
+Freddie Mac,AUC,↑,RDBDIFF,0.686,
+Freddie Mac,AUC,↑,RTF,0.527,
+Freddie Mac,AUC,↑,RelDiff,0.848,Second-best (underline)
+Freddie Mac,AUC,↑,RGCLD,0.869,Best (bold)
+Freddie Mac,AUC,↑,SDV,0.500,

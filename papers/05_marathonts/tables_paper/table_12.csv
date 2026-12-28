@@ -1,0 +1,8 @@
+Component,What_is_fixed,Protocol_section
+Core metrics,one or two canonical fidelity metrics per criterion for the core rankings; the primary metric of every utility task,"RQ1, core rankings"
+Confirmatory family,"cells U2.1 and U2.6 at h = 24, linear model, OOT, primary metric; tests C1–C4; the long-series generators of C2 (Diffusion-TS, Chronos)",3.9
+Contrasts,"RQ2: each long-series generator against the random path and the assembly median of one pool; RQ3: each assembler against the random path, each joiner against the same path without seam processing, and the main effects","RQ2, RQ3"
+Multiplicity,"C1–C4: Holm over the ten tests; secondary questions (RQ0, RQ2–RQ6, RQ8, RQ9): Benjamini–Hochberg within a question; RQ7: exploratory, no conclusions","2, multiple comparisons"
+Noise and verdicts,"noise: the median difference between seeds of the random path, or the larger between-seed spread for independently trained methods; ""better"" or ""worse"": significant after correction and a median effect of more than one noise unit; ""same"": TOST with the margin of one noise unit","2, noise; 2, verdict"
+Exclusion rules,pairs of a pretrained model and a dataset in its training data; seam-processing variants not ranked; calendar-continuity metrics F4.4–F4.5 left out; a missing utility cell enters at the chance level or the worst value of its block,"2; RQ1, ranked methods"
+Ties and tiers,ties within the noise on the overall leaderboard; the top tier: the best method and every method not worse than it by a one-sided Wilcoxon test with Holm correction,RQ1

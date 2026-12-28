@@ -1,0 +1,92 @@
+pipeline_id: P07_marathonts_open12
+name: "MarathonTS Open-12 Long Univariate Hourly Time Series (min profile)"
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+platform_requirement: "Linux CUDA (Docker recommended). Native macOS Darwin is BLACK_BOX_AVOID due to silent GBDT fallback to sklearn HistGradientBoosting dropping task ms_h24 and lack of MPS."
+source_papers:
+  - 05_marathonts
+upstream_repo:
+  url: "https://github.com/zypl-ai/MarathonTS"
+  branch: main
+  commit_sha: "d4424d9eb7c1e563ea4aa68030f97f24430c943d"
+  version: "1.0.1"
+  license: "Apache-2.0 (code only)"
+
+upstream_data_hashes:
+  settings_key: "ae1e2dd1500e"
+  max_points: 10000
+  split_ratios: [0.5, 0.25, 0.25]
+  embargo_hours: 168
+  window_T: 168
+  target_K_min: 30
+  target_L_min: 5040
+  max_gap_interp: 6
+  bitcoin_start: "2017-01-01"
+  bitcoin_end: "2026-10-01"
+  datasets:
+    ett: {hash16: "a84f966b14c63b36", acquisition: direct_http, license_note: "CC BY-ND 4.0 (no derived redistribution)"}
+    electricity: {hash16: "1861f1de7e6045dd", acquisition: direct_http}
+    household: {hash16: "4d0851cee748b0f0", acquisition: direct_http}
+    beijing_pm25: {hash16: "d963f2d1ca4bd1ef", acquisition: direct_http}
+    jena: {hash16: "c87d602d45e4723e", acquisition: direct_http}
+    metro: {hash16: "ade3b8777c1c8916", acquisition: direct_http}
+    bike: {hash16: "510a79bba56e75f8", acquisition: direct_http}
+    pjm: {hash16: "95ab314ea32e64fa", acquisition: kaggle_api, license_note: "PJM Data Miner 2 non-redistribution"}
+    bitcoin: {hash16: "1958c198488ef857", acquisition: kaggle_api, license_note: "CC BY-SA 4.0 + Bitstamp DLA; capped at 2026-10-01"}
+
+split_topology: CHRONOLOGICAL_SPLIT
+split_indices_min_10000h:
+  train: [0, 5000]
+  core: [0, 4332]
+  internal_embargo: [4332, 4500]
+  holdout: [4500, 5000]
+  embargo_1: [5000, 5168]
+  val: [5168, 7500]
+  embargo_2: [7500, 7668]
+  oot: [7668, 10000]
+split_motivation: >
+  Strict chronological split with triple 168-hour embargoes (equal to both max
+  feature lag 168 h and max forecast label horizon 168 h) to prevent any lag,
+  label, or sliding-window leakage across splits and to measure both out-of-sample
+  generalisation (val) and temporal drift (OOT). All scalers and utility thresholds
+  are fitted strictly on train.
+
+disb_contract:
+  window_length_W: 168
+  continuous_dim_p: 1
+  categorical_dim_q: 0
+  active_mask_m: "all-ones (B, 168)"
+  supplied_design_D: "deterministic [sin(2*pi*how/168), cos(2*pi*how/168)] in R^{168 x 2} (NEVER synthesized)"
+  encoder: "WindowAxial"
+  blockwise_recoupling: "single scalar channel (p=1)"
+  modes:
+    pool_generator: "N=300 unconditional/calendar-conditioned windows of length 168 plugged into all 8 open assemblers"
+    long_generator: "overlap c=84 autoregressive SMC infilling (Algorithm 11) producing L=5,040 with seams=[168, 252, ..., 5040], unclipped affine decode"
+
+excluded_proprietary_methods:
+  count: 18
+  reason: "Unreleased proprietary zypl.ai code/weights (zseries NotImplementedError stub; zedge_ts* stripped in config.py; vae_zseries* frozen Parquet carryovers)."
+  groups:
+    - "12 zedge_* pool-assembly methods"
+    - "zedge_ts_long, zedge_ts_ar"
+    - "vae_zseries, vae_zseries_xfade, vae_zseries_wsola, vae_zseries_quilt"
+
+comparable_open_models_1_disb_run:
+  - vae_random
+  - vae_shuffle
+  - vae_greedy
+  - vae_tsp
+  - vae_beam
+  - vae_quilting
+  - vae_herding
+  - vae_dp
+  - diffusion_ts
+  - chronos
+  - timesfm   # Non-Commercial v1.0 license
+  - timestral # Modified MIT (> $20M/mo revenue exclusion)
+
+mandatory_upstream_fixes:
+  - "Use dual venvs / Docker: install tsgm==0.1.0 via two-step --no-deps workaround to resolve antropy->stochastic->numpy<2 vs tsgm->numpy>=2."
+  - "Pin pandas>=2.2,<3 and Diffusion-TS @ 566307e6cf2d8095e58de4c6e3a6ae965b69b5b5."
+  - "Pin Chronos revision explicitly (upstream omits revision= kwarg)."
+  - "Supply exact deterministic calendar channels to all methods in clean comparison."
+  - "Replace broken overall.py memorisation_flag with signed log DCR ratio & exact-copy count."

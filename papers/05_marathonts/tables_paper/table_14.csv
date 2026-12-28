@@ -1,0 +1,8 @@
+Run,Variant,Methods_x_datasets,Classification_p_chisq_down,Classification_p_perm_down,Regression_p_chisq_down,Regression_p_perm_down
+main,pre-specified,22 × 9,0.0014,0.0006,1.4e-8,≤ 1e-5
+main,"every method, incomplete (Skillings–Mack)",24 × 9,0.0025,0.0012,3.6e-9,≤ 2e-4
+main,"every method, complete datasets",24 × 5,0.0015,0.0002,0.0018,0.0003
+main,methods of the replication run,11 × 9,0.79,0.81,0.0002,3e-5
+replication,pre-specified,11 × 9,0.29,0.29,1.2e-4,4e-5
+replication,"every method, incomplete (Skillings–Mack)",13 × 9,0.45,0.47,3.0e-5,≤ 2e-4
+replication,"every method, complete datasets",13 × 5,0.88,0.90,0.0065,0.0015

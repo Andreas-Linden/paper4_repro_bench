@@ -1,0 +1,9 @@
+Dataset,Model,DCR (↑ raw dist),NNDR (↑),CS-DCR (↑ raw dist),CS-NNDR (↑),NGP(1) (↑),NGP(3) (↑),Bold_Best,Underline_SecondBest
+Rossmann,ClavaDDPM,8.06,0.707,49.46,0.653,0.002,0.912,,
+Rossmann,RCTGAN,9.22,0.709,73.48,0.695,0.074,0.998,,NGP(3)
+Rossmann,RDBDiff,6.08,0.662,16.24,0.489,0.000,0.833,,
+Rossmann,RTF,9.06,0.721,64.80,0.742,0.028,0.180,,NNDR; CS-NNDR
+Rossmann,RGCLD,8.06,0.707,54.72,0.697,0.014,0.907,,
+Rossmann,RelDiff,12.04,0.703,96.72,0.693,0.209,0.998,DCR; CS-DCR,NGP(1); NGP(3)
+Rossmann,SDV,9.85,0.707,86.76,0.661,0.221,0.999,NGP(1); NGP(3),DCR; CS-DCR
+Rossmann,TabDiT,11.00,0.766,62.84,0.753,0.008,0.267,NNDR; CS-NNDR,

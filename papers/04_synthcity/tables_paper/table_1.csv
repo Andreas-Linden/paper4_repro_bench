@@ -1,0 +1,4 @@
+Obs pattern \ feature type,Continuous,Categorical,Integer,Censored
+Static,√,√,√,√
+Regular time series,√,√,√,√
+Irregular time series,√,√,√,√

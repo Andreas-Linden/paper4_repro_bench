@@ -1,0 +1,14 @@
+Dataset,Benchmark_Subset,Domain,Time_Rep,Periodicity,Traj_Indep,Data_Struct,Citation_Key
+Rossmann,Core,Retail,Abs.,Reg.,Dep.,Linear,tabdit
+Berka,Core,Finance,Abs.,Irreg.,Dep.,Linear,tabdit
+Fannie Mae,Core,Finance,Abs.,Reg.,Dep.,Linear,fanniemae
+Walmart,Core,Retail,Abs.,Reg.,Dep.,M-Child,syntherela
+AirBnB,Core,Retail,Rel.,Irreg.,Dep.,Linear,tabdit
+PTB-XL,Core,Health,Rel.,Reg.,Indep.,Linear,ptbxl
+Freddie Mac,Core,Finance,Abs.,Reg.,Dep.,Linear,freddiemac
+Citi Bike,Additional,Transport,Abs.,Irreg.,Dep.,Single,citibike_nyc
+CMAPSS,Additional,Industry,Rel.,Reg.,Indep.,Single,cmapss
+Coupon,Additional,Retail,Abs.,Irreg.,Dep.,M-C&P,coupon
+Google Cluster,Additional,IT,Rel.,Both,Indep.,M-Child,googlecluster
+H&M,Additional,Retail,Abs.,Irreg.,Dep.,M-Parent,hm_kaggle
+Home Credit,Additional,Finance,Rel.,Reg.,Dep.,M-Child,homecredit

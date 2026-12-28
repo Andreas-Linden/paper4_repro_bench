@@ -1,0 +1,11 @@
+Domain,Criterion,Content,Notes
+Fidelity,distribution,"F1 values, F2 increments, F12 outliers and extremes",Averaged over references
+Fidelity,dependence,"F3 temporal dependence, F4 seasonality",Averaged over references; F4.4–F4.5 excluded
+Fidelity,windows,"F6 distribution of windows, F9 diversity and coverage",Averaged over references
+Fidelity,long structure,F7,Averaged over references
+Fidelity,target,"F8 tail events of U2.1, F11 class balance",Averaged over references
+Fidelity,seams,F5,Averaged over references; undefined for series without seams
+Utility,classification,"U2.1–U2.5, TSTR on val and OOT",Averaged over val and OOT
+Utility,regression,"U2.6–U2.9, TSTR on val and OOT",Averaged over val and OOT
+Separate,memorisation,"F10, against train",Ranked separately; does not enter overall fidelity/utility ranking
+Separate,cost,"total time, training, generation, memory",Ranked separately; also shown as Pareto front and optional third domain

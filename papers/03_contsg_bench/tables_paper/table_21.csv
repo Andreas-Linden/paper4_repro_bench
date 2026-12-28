@@ -1,0 +1,12 @@
+Dataset,Max_Val_Acc_Pct (↑),Batch_Size,Random_Baseline_Pct
+TelecomTS,37.19,256,0.39 (1/256)
+TelecomTS-Segment,16.09,256,0.39 (1/256)
+PTB-XL (Morph.),28.31,256,0.39 (1/256)
+PTB-XL (Concept),33.85,256,0.39 (1/256)
+Weather (Morph.),20.52,256,0.39 (1/256)
+Weather (Concept),20.90,256,0.39 (1/256)
+ETTm1,16.59,256,0.39 (1/256)
+Istanbul Traffic,17.45,256,0.39 (1/256)
+Synth-M,98.35,256,0.39 (1/256)
+Synth-U,92.52,256,0.39 (1/256)
+Air Quality,18.37,256,0.39 (1/256)

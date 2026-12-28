@@ -1,0 +1,4 @@
+Dataset,Condition_Semantic,Tokenizer,Set,Average_Tokens,Median_Tokens,Max_Tokens,Std_Dev
+AirQuality Beijing,Morphological (LLM),Long-CLIP,Training,220.00,212.0,611,54.85
+AirQuality Beijing,Morphological (LLM),Long-CLIP,Validation,221.61,213.0,508,55.64
+AirQuality Beijing,Morphological (LLM),Long-CLIP,Test,218.08,209.0,472,54.33

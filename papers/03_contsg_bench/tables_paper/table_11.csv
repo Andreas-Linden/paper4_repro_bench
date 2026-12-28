@@ -1,0 +1,7 @@
+Dataset,Condition_Semantic,Attribute,Value_Options,Definition
+Istanbul Traffic,Morphological (LLM),extreme_points,"absent, other, present",Denotes the existence of significant local maxima (peaks) or minima (troughs) within the signal.
+Istanbul Traffic,Morphological (LLM),level_shifts,"absent, other, present_distinct, present_gradual, step_wise",Specifies the occurrence and specific characteristics of sudden transitions in the series' baseline.
+Istanbul Traffic,Morphological (LLM),overall_trend,"downward, mixed, other, stable, upward",Represents the predominant long-term trajectory of the data over the entire observation window.
+Istanbul Traffic,Morphological (LLM),periodicity,"absent, other, present",Evaluates whether the sequence demonstrates rhythmic or recurring temporal structures.
+Istanbul Traffic,Morphological (LLM),volatility_change,"decreasing, increasing, other, stable_volatility","Tracks the evolution of fluctuation intensity, indicating if the variance expands or contracts over time."
+Istanbul Traffic,Morphological (LLM),volatility_level,"high, low, moderate, no_volatility, other",Quantifies the overall magnitude of oscillations and noise levels present in the time series.

@@ -1,0 +1,28 @@
+Perspective,Metric,Type,Basis,Novelty_Modification
+Timestamp,TemporalOrderConsistency,New,---,Fraction of consecutive timestamp pairs that are non-decreasing
+Timestamp,TimestampUniqueness,New,---,"Fraction of zero-length consecutive intervals, computed before deduplication"
+Timestamp,TemporalRangeCompliance,New,---,Violation rate w.r.t. the real temporal support Ω; under relative time the first timestamp must additionally be anchored at zero
+Timestamp,RegularityConsistency,New,---,Deviation from the canonical interval c within tolerance ε=0.01c
+Timestamp,GridCompleteness,New,---,"Compares canonical grid-point multiplicities, capping synthetic credit at the real multiplicity"
+Timestamp,TimeIntervalDistributionSimilarity,Adapted,KS complement [cite: sdvlibrary],Applied to the pooled inter-arrival distribution rather than to feature values
+Timestamp,TrajectoryDurationSimilarity,Adapted,KS complement [cite: sdvlibrary],Applied to the distribution of trajectory durations D_k
+Cross-sectional,CS-KSComplement,Adapted,KSComplement [cite: sdvlibrary],Evaluated within each temporal partition and averaged
+Cross-sectional,CS-StatisticSimilarity,Adapted,StatisticSimilarity [cite: sdvlibrary],"Time-local statistics, normalized by the range of the statistic across partitions"
+Cross-sectional,CS-RangeCoverage,Adapted,BoundaryAdherence [cite: sdvlibrary],Adherence to the per-partition real value range
+Cross-sectional,CS-TVComplement,Adapted,TVComplement [cite: sdvlibrary],Temporal lifting
+Cross-sectional,CS-CategoryCoverage,Adapted,CategoryCoverage [cite: sdvlibrary],Per-partition category sets; partitions empty in the real data are excluded from the average
+Cross-sectional,CS-CorrelationSimilarity,Adapted,CorrelationSimilarity [cite: sdvlibrary],Correlations compared within each partition
+Cross-sectional,CS-ContingencySimilarity,Adapted,ContingencySimilarity [cite: sdvlibrary],Joint category frequencies compared within each partition
+Longitudinal,FirstDifferenceKSComplement,Adapted,Two-sample KS complement [cite: sdvlibrary],Applied to pooled first differences Δ x rather than raw values
+Longitudinal,TransitionMatrixTVDComplement,Adapted,Total variation complement [cite: sdvlibrary],"Per-timestep conditional transition matrices, averaged over valid transition times"
+Longitudinal,AutoCorrelationSimilarity,Adapted,Autocorrelation function [cite: fints],"Computation mode branches on trajectory dependence: per-trajectory and averaged for independent trajectories, on the cross-sectional mean trajectory for dependent ones"
+Longitudinal,TT-WassersteinDistance,Adapted,Li et al. [cite: ttwasserstein],Trajectory embedding and optimal-transport cost used as defined; reported here as a raw distance and converted to 1-TT-W when aggregated into the longitudinal dimension
+Longitudinal,MLD-TS,Adopted,Garuti et al. [cite: tabdit],Used as defined
+Structural,SequenceLengthSimilarity,Adopted,SDMetrics [cite: sdvlibrary],Used as defined
+Structural,TemporalCardinalityShapeSimilarity,Adapted,CardinalityShapeSimilarity [cite: syntherela],Global child-count distribution extended to child counts within aligned temporal windows
+Structural,DynamicKHopCorrelationSimilarity,Adapted,k-hop correlation similarity [cite: syntherela],Static cross-table correlation extended to the time average of ρ(t)
+Privacy,CS-DCR,Adapted,"DCR [cite: syntheval,synmeter]",Nearest-neighbor search restricted to the same time slice; median over slices of within-slice medians
+Privacy,CS-NNDR,Adapted,"NNDR [cite: syntheval,synmeter]",First- and second-nearest neighbors taken within the same time slice
+Privacy,NGP(n),New,---,Exposure defined as the reproduction rate of real length-n token subsequences over discretized trajectories; NGP(n)=1-NgramExposure(n)
+Utility,MLE-TS,Adopted,Garuti et al. [cite: tabdit],Used as defined
+Utility,MLE-Temporal,New,MLE protocol [cite: tabdit],"Record-level rather than trajectory-level prediction, chronological split, embedding built only from history observed up to t"

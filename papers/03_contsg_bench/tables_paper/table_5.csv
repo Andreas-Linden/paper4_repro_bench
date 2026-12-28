@@ -1,0 +1,5 @@
+Dataset_Scope,Trend_Type,Function,Domain
+"Synth-U, Synth-M",Linear,x_trend = t,"t_i in [0, 1]"
+"Synth-U, Synth-M",Quadratic,x_trend = t^2,"t_i in [0, 1]"
+"Synth-U, Synth-M",Exponential,x_trend = 2^(t') / 1024,"t' in [-10, 10]"
+"Synth-U, Synth-M",Logistic,x_trend = 1 / (1 + exp(-t')),"t' in [-10, 10]"

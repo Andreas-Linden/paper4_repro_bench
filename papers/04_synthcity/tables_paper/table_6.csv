@@ -1,0 +1,18 @@
+Algorithm \ Software,Synthcity,YData,Gretel,SDV,DataSynthesizer,SmartNoise,nbsynthetic
+CTGAN,√,√,,√,,,√
+ACTGAN,,,√,,,,
+TVAE,√,,,√,,,
+Bayesian Network,√,,,,,,
+Normalizing Flows,√,,,,,,
+Survial GAN,√,,,,,,
+Survival VAE,√,,,,,,
+DoppelGANger,,,√,,,,
+TimeGAN,√,√,,,,,
+FourierFlows,√,,,,,,
+Probabilistic AR,√,,,√,,,
+DECAF,√,,,,,,
+RadialGAN,√,,,,,,
+ADSGAN,√,,,,,,
+DPGAN,√,,√,,,√,
+PATEGAN,√,,,,,√,
+PrivBayes,√,,,,√,,

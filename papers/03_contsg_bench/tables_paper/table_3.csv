@@ -1,0 +1,4 @@
+Dataset,Condition_Semantic,Tokenizer,Set,Average_Tokens,Median_Tokens,Max_Tokens,Std_Dev
+Synth-M,Morphological (Template),Long-CLIP,Training,62.23,63.0,83,8.97
+Synth-M,Morphological (Template),Long-CLIP,Validation,62.27,63.0,83,9.10
+Synth-M,Morphological (Template),Long-CLIP,Test,62.39,63.0,82,9.17

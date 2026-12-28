@@ -1,0 +1,4 @@
+Dataset,Condition_Semantic,Tokenizer,Set,Average_Tokens,Median_Tokens,Max_Tokens,Std_Dev
+Weather,Morphological (LLM),Long-CLIP,Training,142.49,140.0,276,28.91
+Weather,Morphological (LLM),Long-CLIP,Validation,146.09,143.0,251,31.04
+Weather,Morphological (LLM),Long-CLIP,Test,144.45,142.0,269,31.14

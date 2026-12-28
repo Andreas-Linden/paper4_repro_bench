@@ -1,0 +1,13 @@
+Static,Censored,Time Series
+Fully connected,Weibull AFT,LSTM
+Residual network,Cox PH,GRU
+,Random Survival Forest,RNN
+,Survival Xgboost,Transformer
+,Deephit,MLSTM_FCN
+,Tenn,TCN
+,Date,InceptionTime
+,,InceptionTimePlus
+,,XceptionTime
+,,ResCNN
+,,OmniScaleCNN
+,,XCM

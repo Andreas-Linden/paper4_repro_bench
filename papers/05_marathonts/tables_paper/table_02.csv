@@ -1,0 +1,13 @@
+Group,n_metrics,What_it_measures,Examples,References_evaluated,Ranking_role
+F1,15,Marginal distribution of values,"KS, Wasserstein-1, quantile errors, Hill tail index","val, train, OOT",Fidelity (distribution)
+F2,9,Increments,"KS of Δ_k, k ∈ {1, 6, 24, 168}; volatility ratio","val, train, OOT",Fidelity (distribution)
+F3,10,Temporal dependence,"ACF within and beyond a window, PACF, spectrum, DFA","val, train, OOT",Fidelity (dependence)
+F4,5,Seasonality and calendar,"weekly and daily profiles, calendar continuity","val, train, OOT",Fidelity (dependence; F4.4–F4.5 excluded from rankings)
+F5,8,Seams,"jumps at seams, change points at seams, seam detector","val, train, OOT",Fidelity (seams)
+F6,7,Distribution of windows,"discriminative score, C2ST, MMD, feature FID","val, train, OOT",Fidelity (windows)
+F7,8,Long-range structure,"rolling statistics, level crossings, drawdowns, regimes","val, train, OOT",Fidelity (long structure)
+F8,6,Tail events of task U2.1,"event share, durations, inter-arrival times","val, train, OOT",Fidelity (target)
+F9,4,Diversity and coverage,"precision, recall, density, coverage","val, train, OOT",Fidelity (windows)
+F10,2,Memorisation (ranked separately),"DCR ratio, share of near copies",train only,Separate (memorisation)
+F11,4,Class balance,class-share errors over all classification tasks,"val, train, OOT",Fidelity (target)
+F12,5,Outliers and extremes,"exceedance rates, spikes, weekly block maxima","val, train, OOT",Fidelity (distribution)

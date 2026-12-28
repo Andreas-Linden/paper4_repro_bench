@@ -1,0 +1,32 @@
+Time,Method,Ref_Num,Model,Specialty,Table_Group,TSGBench_Evaluated_ID
+2016,C-RNN-GAN,[58],GAN,Music,GAN,—
+2017,RGAN,[20],GAN,General (w/ Medical) TS,GAN,A1
+2018,T-CGAN,[68],GAN,Irregular TS,GAN,—
+2019,WaveGAN,[19],GAN,Audio,GAN,—
+2019,TimeGAN,[87],GAN,General TS,GAN,A2
+2020,TSGAN,[76],GAN,General TS,GAN,—
+2020,DoppelGANger,[53],GAN,General TS,GAN,—
+2020,SigCWGAN,[60],GAN,Long Financial TS,GAN,—
+2020,Quant GANs,[82],GAN,Long Financial TS,GAN,—
+2020,COT-GAN,[85],GAN,TS and Video,GAN,—
+2021,Sig-WGAN,[59],GAN,Financial TS,GAN,—
+2021,TimeGCI,[35],GAN,General TS,GAN,—
+2021,RTSGAN,[66],GAN,General (w/ Incomplete) TS,GAN,A3
+2022,PSA-GAN,[37],GAN,General (w/ Forecasting) TS,GAN,—
+2022,CEGEN,[70],GAN,General TS,GAN,—
+2022,TTS-GAN,[51],GAN,General TS,GAN,—
+2022,TsT-GAN,[77],GAN,General TS,GAN,—
+2022,COSCI-GAN,[74],GAN,General TS,GAN,A4
+2023,AEC-GAN,[81],GAN,Long TS,GAN,A5
+2023,TT-AAE,[54],GAN,General TS,GAN,—
+2021,TimeVAE,[15],VAE,General TS,VAE,A6
+2023,CRVAE,[50],VAE,Medical TS & Causal Discovery,VAE,—
+2023,TimeVQVAE,[48],VAE,General TS,VAE,A7
+2018,Neural ODE,[10],ODE + RNN,General TS,ODE_Flow_SGM,—
+2019,ODE-RNN,[73],ODE + RNN,Irregular TS,ODE_Flow_SGM,—
+2021,Neural SDE,[42],ODE + GAN,General TS,ODE_Flow_SGM,—
+2022,GT-GAN,[38],ODE + GAN,General (w/ Irregular) TS,ODE_Flow_SGM,A9
+2023,LS4,[89],ODE + VAE,General (w/ Forecasting) TS,ODE_Flow_SGM,A10
+2020,CTFP,[14],Flow,General TS,ODE_Flow_SGM,—
+2021,Fourier Flow,[2],Flow,General TS,ODE_Flow_SGM,A8
+2023,TSGM,[52],SGM,General TS,ODE_Flow_SGM,—

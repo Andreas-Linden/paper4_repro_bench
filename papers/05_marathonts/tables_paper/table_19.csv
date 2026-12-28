@@ -1,0 +1,9 @@
+Run,Method,Noise_aware_Place_down,Noise_aware_Top_tier,Ordinary_Place_down,Ordinary_Top_tier,Kendalls_tau_overall
+Main,zedge_knn,5,yes,8,yes,0.97
+Main,zedge_ts_ar,7,yes,5,yes,0.97
+Main,zedge_ts_long,8,yes,7,yes,0.97
+Main,zedge_rand,11,yes,11,no,0.97
+Replication,vae_mbb,8,yes,9,yes,0.95
+Replication,vae_pctsp,9,yes,8,yes,0.95
+Replication,vae_knn,11,yes,12,yes,0.95
+Replication,vae_greedy,12,no,11,no,0.95

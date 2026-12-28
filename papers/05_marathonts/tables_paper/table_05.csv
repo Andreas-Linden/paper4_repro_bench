@@ -1,0 +1,11 @@
+Cell,Task,Metric,Metric_direction,Model,Split,Test,Comparison,Effect_median_noise_units_up,CI_95_mean_prespecified,CI_95_median_supplementary,Better_datasets,Worse_datasets,p_Holm_down,Verdict
+"Classification, U2.1",U2.1,ROC AUC,↑,linear,OOT,C1,all methods (Friedman),,,,,,0.012,differ
+"Classification, U2.1",U2.1,ROC AUC,↑,linear,OOT,C2,Diffusion-TS vs assembly median,1.89,"[-0.63, 4.85]","[-0.62, 4.68]",5,2,0.49,inconclusive
+"Classification, U2.1",U2.1,ROC AUC,↑,linear,OOT,C2,Chronos vs assembly median,0.08,"[-4.96, 0.95]","[-2.34, 1.18]",2,2,1.00,inconclusive
+"Classification, U2.1",U2.1,ROC AUC,↑,linear,OOT,C3,assemblers vs random path,0.06,"[-0.31, 1.01]","[-0.60, 1.41]",2,0,1.00,inconclusive
+"Classification, U2.1",U2.1,ROC AUC,↑,linear,OOT,C4,seam processing vs none,-0.92,"[-3.47, -0.47]","[-4.44, -0.17]",0,4,0.14,inconclusive
+"Regression, U2.6, h = 24",U2.6 (h=24),MASE,↓,linear,OOT,C1,all methods (Friedman),,,,,,1.4e-7,differ
+"Regression, U2.6, h = 24",U2.6 (h=24),MASE,↓,linear,OOT,C2,Diffusion-TS vs assembly median,3.03,"[0.73, 8.59]","[-0.29, 13.40]",6,1,0.27,inconclusive
+"Regression, U2.6, h = 24",U2.6 (h=24),MASE,↓,linear,OOT,C2,Chronos vs assembly median,2.47,"[1.58, 5.53]","[1.28, 5.77]",5,0,0.19,inconclusive
+"Regression, U2.6, h = 24",U2.6 (h=24),MASE,↓,linear,OOT,C3,assemblers vs random path,0.61,"[0.02, 1.41]","[-0.27, 1.55]",3,1,0.39,inconclusive
+"Regression, U2.6, h = 24",U2.6 (h=24),MASE,↓,linear,OOT,C4,seam processing vs none,-0.77,"[-1.32, -0.27]","[-1.13, -0.11]",0,2,0.03,inconclusive

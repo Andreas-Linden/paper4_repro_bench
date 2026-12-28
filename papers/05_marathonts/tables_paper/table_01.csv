@@ -1,0 +1,10 @@
+Dataset,Target,Source_step,Hours,K_profile_max_60pct_train,K_profile_min_mid_last_10000h
+ETTh1,OT,1 h,"17,420",62,30
+Electricity Load Diagrams,sum over 370 clients,15 min,"35,065",125,30
+Household Electric Power,Global_active_power,1 min,"≈ 34,590",124,30
+PJM Hourly Energy (PJME),PJME_MW,1 h,"145,392",519,30
+Beijing PM2.5,pm2.5,1 h,"43,800",156,30
+Jena Climate 2009–2016,T (degC),10 min,"≈ 70,000",250,30
+Metro Interstate Traffic,traffic_volume,1 h,"≈ 29,000",103,30
+Bike Sharing (hourly),cnt,1 h,"17,544",63,30
+Bitcoin Historical Data,Close (log price),1 min,"≈ 85,000",305,30

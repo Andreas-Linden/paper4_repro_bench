@@ -1,0 +1,10 @@
+Dataset,SD_vs_TS_Spearman_rho,SD_vs_TS_Inversion_Rate,SD_vs_CS_Spearman_rho,SD_vs_CS_Inversion_Rate,SD_vs_LG_Spearman_rho,SD_vs_LG_Inversion_Rate,SD_vs_ST_Spearman_rho,SD_vs_ST_Inversion_Rate
+Airbnb,0.714,0.21,--,--,-0.071,0.57,0.755,0.22
+Berka,0.595,0.29,0.905,0.11,0.905,0.11,0.497,0.28
+Fannie Mae,0.500,0.33,0.857,0.14,0.071,0.48,0.429,0.38
+Freddie Mac,-0.107,0.52,1.000,0.00,1.000,0.00,0.775,0.20
+PTB-XL,0.143,0.48,--,--,0.393,0.33,0.408,0.17
+Rossmann,0.571,0.25,0.929,0.07,0.690,0.21,--,--
+Walmart,0.107,0.43,0.321,0.33,0.250,0.38,0.286,0.38
+Mean (per-ds),0.360,0.36,0.802,0.13,0.463,0.30,0.525,0.27
+Pooled,0.403,--,0.819,--,0.477,--,0.497,--

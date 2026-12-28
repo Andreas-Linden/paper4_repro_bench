@@ -1,0 +1,8 @@
+Attribute,Main_run,Replication_run
+GPU,1× NVIDIA H200 (143 GB),1× NVIDIA L4 (24 GB)
+CPU cores,192,12
+System,"Ubuntu 22.04.5, driver 580.173.02",Google Colab (Linux 6.6)
+Software,"Python 3.12.13, PyTorch 2.9.1, TensorFlow 2.20.0 (environment manifests published)",pinned requirements of the repository
+Code,internal commit 365232d6 (23 October 2026),completed before the freeze; results in commit 7fea7530 (21 October 2026)
+Methods,30 (24 ranked),16 of the VAE pool and the open generators (13 ranked)
+Role,every result of this paper unless stated,reproducibility check (Section 8.6)
