@@ -1,0 +1,19 @@
+model_id: 3msbm
+role: "Multi-Marginal Momentum Schrödinger Bridge Matching (NeurIPS 2025; unpaired cross-sectional snapshot interpolation — 0 overlap with P01-P07)"
+source_paper: 34_3msbm
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+published_bw_and_ablations_tier: BLACK_BOX_AVOID
+p01_to_p07_overlap: null
+git_url: "https://github.com/panostheo98/3MSBM"
+branch: master
+commit_sha: "8b2c57ea66c7afbef1f3d3c83a7cabe9c8667dc9"
+license: "UNSPECIFIED (no LICENSE file in repo; All Rights Reserved; unused dataset/spiral.py carries Apple Inc. All Rights Reserved)"
+python_requires: ">=3.10,<3.12"
+hardware_requirements:
+  training_and_sampling: "Pure PyTorch 2.4.1 + PL 1.8.5 + POT 0.9.3 (0 custom C++/CUDA ops); requires Linux CUDA GPU (5 hardcoded CUDA calls in train.py:79, mean_ODEs.py:11, multimarg_runner.py:137,190-192,371)."
+notes_and_discrepancies:
+  - "Zero overlap with P01-P07: all tasks are unpaired cross-sectional leave-out marginal interpolation (even BW collapses 1 Beijing station & 1 channel PM2.5 into 13 unordered point clouds, disjoint from P05)."
+  - "BW (Tables 4 & 11) is BLACK_BOX_AVOID: dataset/get_dataset.py:27-32 drops [2,5,8,11] leaving alternating physical gaps (1,2,1,2,...) pinned to uniform integer times s=0..8, misaligning 8/13 marginals; Table 11 violates 1D mathematical identity SWD == W_2 (3MSBM 9.78 vs 79.36)."
+  - "Unanchored coupling drift after Epoch 0 (multimarg_runner.py:304-343): ground-truth marginals used only in sanity validation; EB.yaml runs max_epochs=40 purely on self-distilled drift."
+  - "Broken inference Langevin velocity sign & dead EMA (multimarg_runner.py:287-298,405): passes un-negated [x, +v] to bwd_net (trained on -v), divides by sigma instead of sigma**2, updates EMA(0.999) without ever calling average_parameters()/copy_to()."
+  - "LV, GoM, and EB-100 are ALMOST_SURELY_REPRODUCIBLE after fixing 5 CUDA hardcodes, EMA/Langevin/5-seed wiring, and noting missing LICENSE and Table 2 vs Table 9a LV discrepancies."

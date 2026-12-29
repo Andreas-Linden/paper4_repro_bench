@@ -2,11 +2,12 @@ schema_version: 1
 project: paper4_repro_bench
 description: Master machine-readable index of all audited papers, repositories, pipelines, and reproducibility verdicts.
 roster_total: 43
-audited_count: 29
+audited_count: 39
 completed_categories:
   - A
   - B
   - C
+  - D
 
 papers:
   - paper_id: 01_seq2synth
@@ -1093,9 +1094,341 @@ papers:
         verdict: BLACK_BOX_AVOID
         shared_pipeline: null
 
+  - paper_id: 30_timebridge
+    roster_index: 30
+    category: D
+    short_name: TimeBridge
+    title: "TimeBridge: Better Diffusion Prior Design with Bridge Models for Time Series Generation"
+    authors: [Jinseong Park, Seungyun Lee, Woojin Jeong, Yujin Choi, Jaewook Lee]
+    year: 2026
+    venue: "KDD 2026"
+    arxiv_id: "2408.06672"
+    arxiv_version: "v3"
+    bibtex_key: park2026timebridge
+    repo_url: "https://github.com/JinseongP/TimeBridge"
+    repo_branch: main
+    repo_commit_sha: "023a0aa9f6dbd24f66bd84eb8983bb78affd4e27"
+    license: "MIT (LICENSE:1-21; Copyright (c) 2025 Jinseong Park)"
+    tables_extracted: 16
+    figures_extracted: 6
+    audit_path: papers/30_timebridge/audit.md
+    figures_path: papers/30_timebridge/figures_paper.md
+    tables_dir: papers/30_timebridge/tables_paper
+    split_topologies:
+      - NO_HOLDOUT_POPULATION (unconditional W=24 & long-term W in {64, 192, 360}; trend-conditioned Table 4 with memorized training priors)
+      - RANDOM_WINDOW_SPLIT (90/10 np.random.permutation AFTER stride-1 windowing in real_datasets.py:117 — 97.9% overlap leak on W=48 imputation)
+    experiments:
+      - dataset: "Sines, Stocks, ETTh1, Energy, fMRI, MuJoCo (W=24 & long W in {64, 192, 360} — Tables 2, 3, 7, 10)"
+        task: "Standalone TimeBridge & TimeBridge-GP unconditional bridge synthesis on P01_uncond_ts_w24"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: P01_uncond_ts_w24
+      - dataset: "CMAPSS (continuous 6-sensor fixed-W companion — adapted outside paper)"
+        task: "Continuous-only companion on P03_reference_cohorts (no categorical/parent/variable-length support)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: P03_reference_cohorts
+      - dataset: "ETTh & Energy W=48 Imputation (Tables 6, 11), Trend-Conditioned (Table 4), MuJoCo W=100 (Table 5), Tables 8/9/12 & External Baselines"
+        task: "Leaky 97.9% random stride-1 imputation + undisclosed d_model=192, zero-holdout trend leak & missing suites"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 31_robust_sbts
+    roster_index: 31
+    category: D
+    short_name: Robust_SBTS
+    title: "Robust time series generation via Schrödinger Bridge: a comprehensive evaluation"
+    authors: [Alexandre Alouadi, Baptiste Barreau, Laurent Carlier, Huyên Pham]
+    year: 2025
+    venue: "ICAIF 2025"
+    arxiv_id: "2503.02943"
+    arxiv_version: "v3"
+    bibtex_key: alouadi2025robustsbts
+    repo_url: "https://github.com/alexouadi/SBTS"
+    repo_branch: master
+    repo_commit_sha: "b42c0d7248cbec35ced25d9bdf184bbc1d742b84"
+    license: "UNSPECIFIED (no LICENSE or COPYING file in repository; All Rights Reserved by default)"
+    tables_extracted: 4
+    figures_extracted: 8
+    audit_path: papers/31_robust_sbts/audit.md
+    figures_path: papers/31_robust_sbts/figures_paper.md
+    tables_dir: papers/31_robust_sbts/tables_paper
+    split_topologies:
+      - NO_HOLDOUT_POPULATION (TimeGAN W=24 overlapping windows with blind [::-1] reversal in data_loading.py:64; synthetic AR/OU/Heston/fBM/Multi-Stocks)
+    experiments:
+      - dataset: "Standalone multivariate Markovian core on Stocks, Energy, Sines, ETTh1, MuJoCo, fMRI (P01 W=24)"
+        task: "Unconditional continuous TSG on P01_uncond_ts_w24 ([::-1] disabled, train-only Sec. 6 scaling, empirical X_{t0}, numba>=0.57)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: P01_uncond_ts_w24
+      - dataset: "Synthetic AR W=24 (Table 2), Multi-Stocks L=10 / fBM L=11 (Table 3), OU L=252 & Heston L=100/252 MLE (Figs. 4-5, 7-8, Table 4)"
+        task: "Synthetic SDE & financial demo benchmarks (after fixing sbts_uni_markovian.py:97, DataParallel, & evaluator leaks)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: null
+      - dataset: "Published Table 1 (Stocks/Energy/Air W=24), Table 2 Sine, Sec. 3 GARCH/Apple (Figs. 1-2), Sec. 6 Scaling (Fig. 6) & External Baselines"
+        task: "Missing scripts/data, 90.1% -200 Air, independent real/syn MinMax (impossible 0.072 Energy & 0.017 Stocks Pred) & deleted baselines"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 32_nonparametric_sbts
+    roster_index: 32
+    category: D
+    short_name: Nonparametric_SBTS
+    title: "Nonparametric generative modeling for time series via Schrödinger bridge"
+    authors: [Mohamed Hamdouche, Pierre Henry-Labordère, Huyên Pham]
+    year: 2026
+    venue: "JMLR Vol. 27, No. 58 (2026)"
+    arxiv_id: "2304.05093"
+    arxiv_version: "JMLR v27/23-1162 (preprint arXiv:2304.05093v1)"
+    bibtex_key: hamdouche2026nonparametric
+    repo_url: "https://github.com/hamdouchm/SBTimeSeries"
+    repo_branch: master
+    repo_commit_sha: "069cad255e333cd16f7aa158338ca6f89eaaa53f"
+    license: "UNSPECIFIED (no LICENSE file in repository; All Rights Reserved by default)"
+    tables_extracted: 4
+    figures_extracted: 14
+    audit_path: papers/32_nonparametric_sbts/audit.md
+    figures_path: papers/32_nonparametric_sbts/figures_paper.md
+    tables_dir: papers/32_nonparametric_sbts/tables_paper
+    split_topologies:
+      - NO_HOLDOUT_POPULATION (synthetic 1D Toy AR, ARCH(2), FBM; in-sample KS tests)
+      - CHRONOLOGICAL_SPLIT (AAPL Deep Hedging: Paper claims 2007-2017/2018/2019-2020; notebook runs 2010-2020/2020-2023 with 60-day seam overlap)
+    experiments:
+      - dataset: "Toy AR (N=3, Tables 1-2), GARCH/ARCH(2) (N=60, Figs. 3-5), FBM (H=0.1, N=60, Figs. 6-8)"
+        task: "Synthetic 1D C++/pybind11 kernel SBTS (requires Linux StdAfx.h/CMake build fixes; triggers ESS->1.0 memorization & float64 underflow at step 59)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: null
+      - dataset: "AR Gaussian vs TimeGAN (Table 3), AAPL Tails & Deep Hedging (Figs. 10-14, Table 4), Density-Ratio/LSTM Estimators & P01-P07 Reuse"
+        task: "Zero code / apples-to-oranges Table 3, contradictory AAPL splits & broken DeepHedging.py, unnormalized kernel collapse on d>1"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 33_msbm
+    roster_index: 33
+    category: D
+    short_name: MSBM
+    title: "Multi-Marginal Schrödinger Bridge Matching"
+    authors: [Byoungwoo Park, Juho Lee]
+    year: 2026
+    venue: "TMLR (10/2026)"
+    arxiv_id: "2510.16587"
+    arxiv_version: "v2"
+    bibtex_key: park2026msbm
+    repo_url: "https://github.com/bw-park/MSBM"
+    repo_branch: main
+    repo_commit_sha: "e4a30de245923d0172f2a8aa14709e1f9b5e22a4"
+    license: "MIT (LICENSE:1-21; copied from TianrongChen/DMSB, Copyright (c) 2023 Tianrong Chen)"
+    tables_extracted: 8
+    figures_extracted: 4
+    audit_path: papers/33_msbm/audit.md
+    figures_path: papers/33_msbm/figures_paper.md
+    tables_dir: papers/33_msbm/tables_paper
+    split_topologies:
+      - LEAVE_OUT_MARGINAL_INTERPOLATION (unpaired cross-sectional snapshots: Semicircle, Petal, hESC, EB 5D/100D, CITE, MULTI)
+    experiments:
+      - dataset: "Semicircle, Petal, hESC (5D), EB (5D & 100D Full/LOO), CITE/MULTI (5D/100D LOO) & External Baselines (Tables 1-4, 6-8, Figs. 1-4)"
+        task: "Multi-marginal unpaired population transport (critical sde.py independent-noise score cancellation, missing zero_grad/double step, 90% train-in-test leak, '...' paths, >6 SD Table 3 vs 6 contradiction)"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 34_3msbm
+    roster_index: 34
+    category: D
+    short_name: 3MSBM
+    title: "Momentum Multi-Marginal Schrödinger Bridge Matching"
+    authors: [Panagiotis Theodoropoulos, Augustinos D. Saravanos, Evangelos A. Theodorou, Guan-Horng Liu]
+    year: 2025
+    venue: "NeurIPS 2025"
+    arxiv_id: "2506.10168"
+    arxiv_version: "v2"
+    bibtex_key: theodoropoulos20253msbm
+    repo_url: "https://github.com/panostheo98/3MSBM"
+    repo_branch: master
+    repo_commit_sha: "8b2c57ea66c7afbef1f3d3c83a7cabe9c8667dc9"
+    license: "UNSPECIFIED (no LICENSE file in repo; unused dataset/spiral.py carries Apple Inc. All Rights Reserved)"
+    tables_extracted: 12
+    figures_extracted: 14
+    audit_path: papers/34_3msbm/audit.md
+    figures_path: papers/34_3msbm/figures_paper.md
+    tables_dir: papers/34_3msbm/tables_paper
+    split_topologies:
+      - LEAVE_OUT_MARGINAL_INTERPOLATION (unpaired cross-sectional snapshots: LV, GoM, BW Dingling PM2.5, EB-100)
+    experiments:
+      - dataset: "LV (9-marginal), GoM (9-marginal), EB-100 (5-marginal 100D PCA) (Tables 2, 3, 5, 9, 10, 12)"
+        task: "Unpaired cross-sectional momentum multi-marginal SB (after CUDA/EMA/Langevin/5-seed fixes; zero P01-P07 overlap)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: null
+      - dataset: "BW / Beijing Air Quality (Tables 4 & 11), All Ablations & Scalability (Tables 6-7, Figs. 8-14) & External Baselines"
+        task: "Non-uniform time-grid misalignment on 8/13 marginals + impossible 1D SWD != W_2 (9.78 vs 79.36) + zero ablation/baseline code"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 35_mmtsbm
+    roster_index: 35
+    category: D
+    short_name: MMtSBM
+    title: "Multi-marginal temporal Schrödinger Bridge Matching from unpaired data"
+    authors: [Thomas Gravier, Thomas Boyer, Auguste Genovesio]
+    year: 2026
+    venue: "ICML 2026 (PMLR 306)"
+    arxiv_id: "2510.01894"
+    arxiv_version: "v3"
+    bibtex_key: gravier2026mmtsbm
+    repo_url: "https://github.com/tgravier/MMDSBM-pytorch"
+    repo_branch: n_bridges_phate
+    repo_commit_sha: "a0b8f9fc82e1b69c0d710661a93e7f6a43ea24a5"
+    companion_branches:
+      multi_kth: "f799fd26b198684bca350fa9a9768a3221906db0"
+      n_bridges_unet: "c27b610fbcdb8971a442b6afd1a36d12761db35f"
+    license: "UNSPECIFIED (no LICENSE file or pyproject license metadata on any of the 3 branches)"
+    tables_extracted: 8
+    figures_extracted: 8
+    audit_path: papers/35_mmtsbm/audit.md
+    figures_path: papers/35_mmtsbm/figures_paper.md
+    tables_dir: papers/35_mmtsbm/tables_paper
+    split_topologies:
+      - LEAVE_OUT_MARGINAL_INTERPOLATION (unpaired cross-sectional snapshots: 2D GM/Moons/8G, 50D Gauss, EB d=100, MULTI d=100, MNIST, Biotine, KTH)
+    experiments:
+      - dataset: "2D GM/Moons/8G, 50D Alternating Gaussian, EB d=100 (Full & LOO), MULTI d=100 LOO (Tables 1-4, 6-7)"
+        task: "Unpaired cross-sectional multi-marginal SB across 3 branches (after fixing global scaler leak, double split, seeding, W_2^2 & GPU='3'; zero P01-P07 overlap)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: null
+      - dataset: "MNIST 4->0 (Fig. 3), Biotine Cell Culture (Figs. 4-5, Tables 5 & 8), KTH Actions (Fig. 6) & External Baselines"
+        task: "Proprietary Biotine, missing MNIST builder & private KTH start_direction.txt, reversed flip direction & zero baseline code"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 36_dsb
+    roster_index: 36
+    category: D
+    short_name: DSB
+    title: "Diffusion Schrödinger Bridge with Applications to Score-Based Generative Modeling"
+    authors: [Valentin De Bortoli, James Thornton, Jeremy Heng, Arnaud Doucet]
+    year: 2021
+    venue: "NeurIPS 2021 (Spotlight)"
+    arxiv_id: "2106.01357"
+    arxiv_version: "v5"
+    bibtex_key: debortoli2021diffusion
+    repo_url: "https://github.com/JTT94/diffusion_schrodinger_bridge"
+    repo_branch: main
+    repo_commit_sha: "1c82eba0a16aea3333ac738dde376b12a3f97f21"
+    license: "MIT (LICENSE:1-21; placeholder holder 'Copyright (c) 2021 anon284')"
+    tables_extracted: 0
+    figures_extracted: 18
+    audit_path: papers/36_dsb/audit.md
+    figures_path: papers/36_dsb/figures_paper.md
+    tables_dir: papers/36_dsb/tables_paper
+    split_topologies:
+      - STATIC_GENERATIVE_AND_IMAGE_TRANSFER (2D toy densities/interpolation, Gaussian d in {5,50}, MNIST, CelebA, EMNIST<->MNIST)
+    experiments:
+      - dataset: "2D Toy Density & Interpolation (Figs. 1, 3, 7, 10-12, 18) & MNIST Qualitative (Figs. 5, 14)"
+        task: "Foundational IPF dynamic-SB qualitative runs (after fixing '168'->'16,8' attention bug, shuffle=True & legacy API; zero P01-P07 overlap)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: null
+      - dataset: "Analytic Gaussian d in {5,50} (Fig. 2), MNIST FID (Fig. 6), CelebA 32x32 (Figs. 4, 15-16), EMNIST<->MNIST (Figs. 7, 17), Latent Interp & ODE NLL"
+        task: "Zero FID/Gaussian/ODE/latent eval scripts, broken EMNIST stub, deprecated CelebA GDrive & 64x64/[0,1]/var=0.5 config mismatch"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 37_idbm_dsbm
+    roster_index: 37
+    category: D
+    short_name: IDBM_DSBM
+    title: "IDBM: Diffusion Bridge Mixture Transports (Peluchetti, JMLR 2023) & DSBM: Diffusion Schrödinger Bridge Matching (Shi et al., NeurIPS 2023)"
+    authors: [Stefano Peluchetti, Yuyang Shi, Valentin De Bortoli, Andrew Campbell, Arnaud Doucet]
+    year: 2023
+    venue: "JMLR Vol. 24 (IDBM) / NeurIPS 2023 (DSBM)"
+    arxiv_id: "2304.00917 / 2303.16852"
+    arxiv_version: "v2 / v3"
+    bibtex_key: peluchetti2023idbm
+    companion_bibtex_key: shi2023dsbm
+    repo_url: "https://github.com/yuyang-shi/dsbm-pytorch"
+    repo_branch: main
+    repo_commit_sha: "0f3ca754cb4dbdfa2eb1c095450676602f481d54"
+    companion_repos:
+      idbm: "https://github.com/stepelu/idbm-pytorch@addae9837bee0b2161082b6bca3cd99f1a41b39b"
+    license: "MIT (stepelu/idbm-pytorch); UNSPECIFIED (no LICENSE in yuyang-shi/dsbm-pytorch)"
+    tables_extracted: 10
+    figures_extracted: 34
+    audit_path: papers/37_idbm_dsbm/audit.md
+    figures_path: papers/37_idbm_dsbm/figures_paper.md
+    tables_dir: papers/37_idbm_dsbm/tables_paper
+    split_topologies:
+      - STATIC_GENERATIVE_AND_IMAGE_TRANSFER (Gaussians, 2D toys, MNIST<->EMNIST, CelebA, AFHQ, CIFAR-10, 2D Fluid PDEs)
+    experiments:
+      - dataset: "IDBM Sec. 6.4 MNIST<->EMNIST (Table 2, Figs. 9-12) & DSBM Gaussian Fig. 3 / MNIST<->EMNIST (Figs. 4-5, 13-15)"
+        task: "Foundational IMF bridge matching (after CWD/LOGGER/DIPF/config fixes; zero P01-P07 overlap)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: null
+      - dataset: "IDBM Secs. 6.1-6.3 (Gaussians/1D/CIFAR-10) & DSBM 2D, Gaussian Table 3 KL, CelebA, AFHQ, CIFAR-10, Fluid Flows, App. G Joint & DBDSB_VP"
+        task: "Missing code/evaluators, broken DBDSB_VP & unwired DSBM-IMF+, StyleGAN2 CUDA op & ~40 V100-day CIFAR-10 compute"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 38_ipmf
+    roster_index: 38
+    category: D
+    short_name: IPMF
+    title: "Diffusion & Adversarial Schrödinger Bridges via Iterative Proportional Markovian Fitting"
+    authors: [Sergei Kholkin, Grigoriy Ksenofontov, David Li, Nikita Kornilov, Nikita Gushchin, Alexandra Suvorikova, Alexey Kroshnin, Evgeny Burnaev, Alexander Korotin]
+    year: 2026
+    venue: "ICLR 2026"
+    arxiv_id: "2410.02601"
+    arxiv_version: "v5"
+    bibtex_key: kholkin2026ipmf
+    repo_url: "https://github.com/gregkseno/ipmf"
+    repo_branch: main
+    repo_commit_sha: "b69a7d2ae52e673c6223ed2683d75c9e61411a90"
+    license: "MIT (LICENSE:1-21) + NVlabs DD-GAN NVIDIA Source Code License (non-commercial on ASBM score_sde models)"
+    tables_extracted: 9
+    figures_extracted: 10
+    audit_path: papers/38_ipmf/audit.md
+    figures_path: papers/38_ipmf/figures_paper.md
+    tables_dir: papers/38_ipmf/tables_paper
+    split_topologies:
+      - STATIC_GENERATIVE_AND_IMAGE_TRANSFER (128D Gaussians, 2D Swiss Roll, SB Mixtures Benchmark, Colored MNIST, CelebA 64x64, AFHQ 512x512)
+    experiments:
+      - dataset: "Analytic 128D Gaussians, 2D Swiss Roll, SB Mixtures Benchmark & cMNIST IMF (ASBM/DSBM)"
+        task: "Foundational IPF+IMF unification benchmarks (after test-BW2, loop-range, hue-seed & eot_benchmark fixes; zero P01-P07 overlap)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: null
+      - dataset: "DSBM cMNIST Inverted-7, CelebA 64x64 (IMF-OT/Identity/SDEdit/CMMD), AFHQ 512x512 & External Baselines"
+        task: "Absent AFHQ/SDEdit/eps=10/CMMD, torch.randperm instead of Identity, compute_fid=False, swapped Tables 2 & 7, ~5-7 A100 days/run (0 ckpts)"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 39_csbm
+    roster_index: 39
+    category: D
+    short_name: CSBM
+    title: "Categorical Schrödinger Bridge Matching"
+    authors: [Grigoriy Ksenofontov, Alexander Korotin]
+    year: 2025
+    venue: "ICML 2025 (PMLR 267)"
+    arxiv_id: "2502.01416"
+    arxiv_version: "v4"
+    bibtex_key: ksenofontov2025csbm
+    repo_url: "https://github.com/gregkseno/csbm"
+    repo_branch: master
+    repo_commit_sha: "9733a5e3285bd993b6faa144b8429682517126d7"
+    license: "MIT (LICENSE.md:1-21; Copyright (c) 2025 Grigoriy Ksenofontov)"
+    tables_extracted: 5
+    figures_extracted: 13
+    audit_path: papers/39_csbm/audit.md
+    figures_path: papers/39_csbm/figures_paper.md
+    tables_dir: papers/39_csbm/tables_paper
+    split_topologies:
+      - STATIC_DISCRETE_DOMAIN_TRANSFER (1D analytical S=50, 2D Gaussian->Swiss Roll, Colored MNIST, VQ-GAN CelebA 128x128, Amazon text)
+    experiments:
+      - dataset: "Analytical 1D Convergence (Fig. 1) & 2D Gaussian->Swiss Roll (Figs. 2, 5)"
+        task: "Discrete-space categorical SB toy convergence (after flash_attn import guard, KL formula & loss weight fixes; zero P01-P07 overlap)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: null
+      - dataset: "Colored MNIST 3<->2, CelebA 128x128 VQ-GAN (Table 2), Latent DSBM (App. C.3), Amazon Reviews Text (Tables 3-4) & External Baselines"
+        task: "Pre-fix t==1 ICML bug, invalid Amazon NLL-vs-PPL & self-BLEU-vs-ref-BLEU Table 3 + Yelp overwrite bug, 96-480 A100 GPU-h/run & eval drift"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
 pipelines:
   - pipeline_id: P01_uncond_ts_w24
-    status: PACKAGED_CATEGORY_C
+    status: PACKAGED_CATEGORY_D_UPDATED
     tier: ALMOST_SURELY_REPRODUCIBLE
     datasets:
       - Stocks
@@ -1117,6 +1450,8 @@ pipelines:
       - 23_irregular_imagentime
       - 28_timegan
       - 29_timevae_kovae
+      - 30_timebridge
+      - 31_robust_sbts
     models_comparable_to_1_disb_run:
       - Diffusion-TS
       - FlowTS_core
@@ -1127,9 +1462,12 @@ pipelines:
       - TimeVAE
       - KoVAE
       - TimeAutoDiff_core
+      - TimeBridge
+      - Robust_SBTS_core
     excluded_models:
       - "TimeDiT (1-PDF stub repo, 0 lines of code)"
       - "TSGBench & SynthCity evaluation harnesses (broken / stub-only)"
+      - "Nonparametric SBTS (hamdouchm/SBTimeSeries: unnormalized kernel ESS->1.0 & float64 underflow collapse on d>1)"
     path: pipelines/P01_uncond_ts_w24
   - pipeline_id: P02_entity_mixed_holdout
     status: PACKAGED_CATEGORY_B
@@ -1167,7 +1505,7 @@ pipelines:
     path: pipelines/P02_entity_mixed_holdout
 
   - pipeline_id: P03_reference_cohorts
-    status: PACKAGED_CATEGORY_B
+    status: PACKAGED_CATEGORY_D_UPDATED
     tier: ALMOST_SURELY_REPRODUCIBLE
     datasets:
       - CMAPSS
@@ -1186,6 +1524,7 @@ pipelines:
       - 13_rgcld
       - 14_rctgan
       - 16_sdv_par
+      - 30_timebridge
     models_comparable_to_1_disb_run:
       - TabularARGN
       - REaLTabFormer (PTB-XL / capped Citi Bike / 2-table Walmart)
@@ -1196,6 +1535,7 @@ pipelines:
       - RGCLD (multi-table Walmart / PTB-XL)
       - RCTGAN (multi-table Walmart / Citi Bike)
       - TimeAutoDiff_core
+      - TimeBridge (CMAPSS continuous-only fixed-W companion)
     path: pipelines/P03_reference_cohorts
 
   - pipeline_id: P04_electricity_forecast

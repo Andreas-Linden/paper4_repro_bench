@@ -1,0 +1,18 @@
+model_id: idbm
+role: "Iterative Diffusion Bridge Mixture (JMLR 2023; foundational IMF ancestor of DISB — MNIST<->EMNIST image transfer only, 0 overlap with P01-P07)"
+source_paper: 37_idbm_dsbm
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+published_gauss_mixture_cifar_tier: BLACK_BOX_AVOID
+p01_to_p07_overlap: null
+git_url: "https://github.com/stepelu/idbm-pytorch"
+branch: main
+commit_sha: "addae9837bee0b2161082b6bca3cd99f1a41b39b"
+license: "MIT (LICENSE:1-21; Copyright (c) 2023 Stefano Peluchetti)"
+python_requires: ">=3.9,<3.12"
+hardware_requirements:
+  training_and_sampling: "Pure PyTorch (0 custom C++/CUDA ops; 6.62M-param UNet/net), single CUDA GPU."
+notes_and_discrepancies:
+  - "Zero overlap with P01-P07: official repo implements ONLY Sec. 6.4 MNIST<->EMNIST static image transfer (zero code for Sec. 6.1 Gaussians, Sec. 6.2 1D Mixture, or Sec. 6.3 CIFAR-10)."
+  - "Paper Table 2 (p. 33) reverses sigma column headers (prints 1.0 | 0.5 | 0.2 while Figs. 9 & 12 and Sec. 6.4 prove FID rows are ordered 0.2 | 0.5 | 1.0); idbm/idbm.py:59,68,74 logs drift_norm without dividing by sigma**2 (contradicting Eq. 20)."
+  - "DIPF 7D broadcast bug (idbm/idbm.py:50-53,397-398): builds dt from x_t.shape[1] (C=1) then expands to 7D (crashing for C>1) and divides DIPF loss by undisclosed sigma**2."
+  - "Requires minor fixes for Sec. 6.4 reproduction: run from idbm/ CWD (idbm.py:19), set WANDB_MODE=disabled (idbm.py:257), add explicit RNG seeds, pin unpinned requirements.txt, and note 4,000-image test FID cap (idbm.py:425)."

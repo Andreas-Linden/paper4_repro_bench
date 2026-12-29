@@ -1,0 +1,19 @@
+model_id: dsb
+role: "Diffusion Schrödinger Bridge (NeurIPS 2021 Spotlight; foundational dynamic-SB/IPF ancestor of DISB — static 2D/image domains only, 0 overlap with P01-P07)"
+source_paper: 36_dsb
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+published_quant_fid_celeba_emnist_tier: BLACK_BOX_AVOID
+p01_to_p07_overlap: null
+git_url: "https://github.com/JTT94/diffusion_schrodinger_bridge"
+branch: main
+commit_sha: "1c82eba0a16aea3333ac738dde376b12a3f97f21"
+license: "MIT (LICENSE:1-21; placeholder holder 'Copyright (c) 2021 anon284')"
+python_requires: ">=3.8,<3.12"
+hardware_requirements:
+  training_and_sampling: "Pure PyTorch (0 custom C++/CUDA ops); 2D toys run on CPU; MNIST/CelebA require Linux CUDA GPUs (2-4x V100 in paper; legacy conda.yaml pins Py3.8.5/torch 1.8.1/accelerate 0.2.1)."
+notes_and_discrepancies:
+  - "Zero overlap with P01-P07: static 2D density/interpolation and MNIST/CelebA image benchmarks only (0 time-series or sequential tabular tasks)."
+  - "Silent U-Net attention disabling bug (conf/model/UNET.yaml:9): missing comma attention_resolutions: '168' (instead of '16,8') disables all 5 (MNIST) or 10 (CelebA) AttentionBlocks."
+  - "Unshuffled contiguous trajectory cache (bridge/runners/ipf.py:258): DataLoader(new_dl, batch_size=self.batch_size) omits shuffle=True and stores all N contiguous timesteps, violating Tech. 1 & Alg. 3; fast_sampling, weight_distrib, and cache_gpu are dead flags."
+  - "Zero quantitative evaluation code: 0 FID/Inception scripts (Fig. 6), 0 Gaussian d in {5,50} code (Fig. 2), 0 ODE likelihood scripts (App. H.3), and 0 latent-interpolation scripts; EMNIST is an unrunnable stub and CelebA uses a deprecated 2019 GDrive downloader with 64x64/[0,1]/var=0.5 config mismatches."
+  - "Confirms App. I Eq. (97) sign flip (langevin.py:74,108,122 uses t_old - t_new), increment vs drift prediction, and 1-step time-support shift."

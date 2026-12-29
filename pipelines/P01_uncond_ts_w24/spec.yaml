@@ -11,6 +11,8 @@ source_papers:
   - 23_irregular_imagentime
   - 28_timegan
   - 29_timevae_kovae
+  - 30_timebridge
+  - 31_robust_sbts
 
 datasets:
   stocks:
@@ -212,6 +214,16 @@ repaired_upstream_bugs:
     upstream_location: "azencot-group/ImagenI2R metrics/predictive_metrics.py:130, 133 & run_irregular.py:247-285"
     description: "Hardcodes iterations=2 debug constant in predictive_score_metrics (evaluating an untrained 2-step random GRU), passes ori_data instead of generated_data to extract_time, and selects min disc_mean across 100 checkpoints on 100% real data."
     remediation: "Canonical fixed-budget training and deterministic post-hoc evaluation on held-out test partitions with zero oracle checkpointing."
+  - id: timebridge_random_window_leak_and_gp_std_bug
+    affected_papers: ["30_timebridge"]
+    upstream_location: "JinseongP/TimeBridge Utils/Data_utils/real_datasets.py:62-70, 117 & Models/bridge_diffusion/model_utils.py:63-86"
+    description: "Randomly permutes stride-1 overlapping windows (97.9% timestep overlap leak on W=48 imputation) + global MinMaxScaler; GP prior adds diag(stds) instead of variance stds**2; imputation notebooks silently inflate d_model=192 (4x-9x params); main.py:296-312 zeroes Disc/Pred without 'BEST' in --name."
+    remediation: "Run standalone TimeBridge / TimeBridge-GP unconditional core strictly on canonical P01 splits and evaluate via P01/evaluate.py (never copy TimeBridge imputation or trend tables)."
+  - id: robust_sbts_blind_reversal_and_independent_minmax
+    affected_papers: ["31_robust_sbts"]
+    upstream_location: "alexouadi/SBTS utils/data_loading.py:64, 66, 71 & metrics/eval_functions.py:150 & models/sbts_uni_markovian.py:97"
+    description: "Blindly reverses already-ascending stock_data.csv & energy_data.csv with [::-1]; scales real and synthetic independently with MinMaxScaler (producing impossible 0.072 Energy Pred < 0.250 rv2 Bayes floor and 0.017 Stocks Pred < 0.036 oracle); hardcodes X_=X[0,0] and DataParallel(device_ids=[2]); sbts_uni_markovian.py:97 omits parens in '/ 2 * deltati'."
+    remediation: "Feed canonical ascending P01 splits directly into models/sbts_multi_markovian.py with train-only Section 6 scaling, empirical X_{t0} draws, fixed seeds, and canonical P01/evaluate.py."
 
 disb_contract:
   encoder: "WindowAxial"
@@ -247,5 +259,5 @@ models_comparable_to_1_disb_run:
     - "KoVAE (azencot-group/KoVAE@bf8cc95d, [::-1] disabled)"
     - "TimeAutoDiff_core (namjoonsuh/TimeAutoDiff@1017c9e7, +6 fixes, missing-LICENSE caveat)"
   category_d_companions:
-    - "TimeBridge"
-    - "Robust_SBTS"
+    - "TimeBridge / TimeBridge-GP (JinseongP/TimeBridge@023a0aa9, MIT, use_img_transform=False, clean P01 splits)"
+    - "Robust_SBTS (alexouadi/SBTS@b42c0d72, no LICENSE, [::-1] disabled, train-only Sec. 6 scaling & empirical X_{t0})"

@@ -11,6 +11,7 @@ source_papers:
   - 13_rgcld
   - 14_rctgan
   - 16_sdv_par
+  - 30_timebridge
 
 datasets:
   cmapss:
@@ -21,7 +22,7 @@ datasets:
     continuous_cols: ["s_2", "s_3", "s_4", "s_7", "s_11", "s_12"]
     categorical_cols: ["op_regime"]
     parent_cols: ["engine_cluster"]
-    notes: "REaLTabFormer hits O(L^2) token wall on full CMAPSS (~12k-55k tokens/engine); TabularARGN, SDV-PAR, DISB, and TimeBridge (continuous-only) scale cleanly."
+    notes: "REaLTabFormer hits O(L^2) token wall on full CMAPSS (~12k-55k tokens/engine); TabularARGN, SDV-PAR, DISB, and TimeBridge (JinseongP/TimeBridge@023a0aa9, MIT — continuous-only fixed-W companion modeling s_2..s_12 only, zero categorical/parent/variable-length support) scale cleanly."
   ptbxl:
     raw_source: "PhysioNet PTB-XL 12-lead ECG (CC BY 4.0)"
     schema_type: two_table_parent_child

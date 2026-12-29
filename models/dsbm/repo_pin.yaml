@@ -1,0 +1,19 @@
+model_id: dsbm
+role: "Diffusion Schrödinger Bridge Matching (NeurIPS 2023; foundational IMF ancestor of DISB — static vector/image/2D PDE domains only, 0 overlap with P01-P07)"
+source_paper: 37_idbm_dsbm
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+published_2d_celeba_afhq_cifar_fluid_tier: BLACK_BOX_AVOID
+p01_to_p07_overlap: null
+git_url: "https://github.com/yuyang-shi/dsbm-pytorch"
+branch: main
+commit_sha: "0f3ca754cb4dbdfa2eb1c095450676602f481d54"
+license: "UNSPECIFIED (no LICENSE file in repository; All Rights Reserved by default)"
+python_requires: ">=3.8,<3.12"
+hardware_requirements:
+  training_and_sampling: "Linux CUDA GPU + nvcc/ninja required for StyleGAN2 custom C++/CUDA extension (bridge/models/ddpmpp/op/upfirdn2d.{cpp,cu}); no requirements.txt (only EOL Ubuntu 18.04 / CUDA 11.7 Singularity bridge.def); CIFAR-10 requires ~40 V100-GPU-days."
+notes_and_discrepancies:
+  - "Zero overlap with P01-P07: static R^d Gaussian, MNIST<->EMNIST, CelebA, AFHQ, CIFAR-10, and 2D Fluid PDE benchmarks only (0 time-series or sequential tabular tasks)."
+  - "Missing benchmarks & evaluators: zero code for 2D benchmarks (Tables 2 & 4), CelebA 64/128 (LPIPS commented out at plotters.py:13), App. G Joint Training, Gaussian Table 3 21-point KL, Fluid Flows quantitative metrics, or test_dsb.py (test.py:8 crashes)."
+  - "Broken DBDSB_VP (bridge/sde/diffusion_bridge.py:229-257) pairs Brownian-bridge samples with OU drift targets and raises NotImplementedError in marginal_prob('b'); trainer_dbdsb.py:93 never passes ot_sampler to DBDSB_VE (disabling DSBM-IMF+)."
+  - "Loss-scaling formula mismatch (trainer_dbdsb.py:643-648,694-697): applies squared weight sigma^2*(1-t)/sigma^2*t vs App. H (1 + sigma^2*t/(1-t))^{-1}."
+  - "Out-of-the-box crashes: default LOGGER=Wandb raises KeyError('WANDB_ENTITY'), CIFAR-10 lacks fid_stats.pt, AFHQ references undefined afhq_path, cacheloader.py:259 deletes active cache_y, downscaler.py:48 NameError; Gaussian Fig. 3 and MNIST<->EMNIST are ALMOST_SURELY_REPRODUCIBLE after LOGGER=CSV/NONE & config fixes."

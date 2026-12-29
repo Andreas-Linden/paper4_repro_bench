@@ -1,0 +1,22 @@
+model_id: mmtsbm
+role: "Multi-Marginal Temporal Schrödinger Bridge Matching (ICML 2026; unpaired cross-sectional snapshot transport — 0 overlap with P01-P07)"
+source_paper: 35_mmtsbm
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+published_biotine_kth_mnist_tier: BLACK_BOX_AVOID
+p01_to_p07_overlap: null
+git_url: "https://github.com/tgravier/MMDSBM-pytorch"
+branch: n_bridges_phate
+commit_sha: "a0b8f9fc82e1b69c0d710661a93e7f6a43ea24a5"
+companion_branches:
+  multi_kth: "f799fd26b198684bca350fa9a9768a3221906db0"
+  n_bridges_unet: "c27b610fbcdb8971a442b6afd1a36d12761db35f"
+license: "UNSPECIFIED (no LICENSE file or pyproject license metadata on any of the 3 branches; All Rights Reserved)"
+python_requires: ">=3.10,<3.13"
+hardware_requirements:
+  training_and_sampling: "Pure PyTorch >= 2.7 + Diffusers >= 0.35.1 + POT + GeomLoss (0 custom C++/CUDA ops); CUDA GPU required (~20-32 min EB to ~5 h 50D Gauss/Biotine on 1x A100; main.py:5 hardcodes CUDA_VISIBLE_DEVICES='3')."
+notes_and_discrepancies:
+  - "Zero overlap with P01-P07: solves continuous R^d unpaired cross-sectional snapshot transport across N in {3..7} marginals (no paired longitudinal windows or mixed tabular schemas)."
+  - "3-branch fragmentation: no single branch executes all 8 paper experiments (n_bridges_phate for 2D/50D/ODE/EB, multi-kth for UNet/MULTI/KTH/EB-LOO, n_bridges_unet for eval notebooks)."
+  - "Global StandardScaler leak on EB (n_bridges_unet:notebooks/process_phate.ipynb Cell 6; scaler.pkl n_samples_seen_==16819 across all 5 timepoints before train/test & LOO split); MULTI double train/test split ignores test/time_t.npz and zero code implements mu_{i-1}^test rollout start (nbridges.py:324-328 always starts from t=0)."
+  - "Broken RNG seeding (torch/np/random seeds never set in training/splitting/SDE noise), separation_train_test=False across 6 configs, non-unit dt!=1 Brownian variance bug (bridge_sampler.py:106-114,151,331), 2x understated param counts (net_fwd only), and W_2^2 vs W_2 mismatch across branches."
+  - "Biotine (proprietary unreleased data), KTH (missing private start_direction.txt, reversed flip direction), and MNIST 4->0 (missing class_{0..4}.pt builder, fails to reach digit 0) are BLACK_BOX_AVOID."

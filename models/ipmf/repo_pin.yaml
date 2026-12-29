@@ -1,0 +1,19 @@
+model_id: ipmf
+role: "Iterative Proportional Markovian Fitting (ICLR 2026; theoretical IPF+IMF unification ancestor of DISB — static Gaussian/2D/image domains only, 0 overlap with P01-P07)"
+source_paper: 38_ipmf
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+published_celeba_afhq_sdedit_tier: BLACK_BOX_AVOID
+p01_to_p07_overlap: null
+git_url: "https://github.com/gregkseno/ipmf"
+branch: main
+commit_sha: "b69a7d2ae52e673c6223ed2683d75c9e61411a90"
+license: "MIT (LICENSE:1-21) + bundled NVlabs DD-GAN NVIDIA Source Code License (non-commercial restriction on ASBM/{CelebA,cMNIST}/score_sde/models/*)"
+python_requires: ">=3.9,<3.12"
+hardware_requirements:
+  training_and_sampling: "Analytic Gaussian & DSBM 2D/SB-Bench run on pure PyTorch/CPU-GPU; ASBM requires Linux + CUDA toolkit + ninja to JIT-compile 8 custom C++/CUDA op files (fused_bias_act, upfirdn2d) and hardcodes nccl; CelebA takes ~5-7 A100 days/run with 0 checkpoints."
+notes_and_discrepancies:
+  - "Zero overlap with P01-P07: static Gaussian, 2D Swiss Roll, SB Mixtures, Colored MNIST, CelebA, and AFHQ only."
+  - "Paper Tables 2 & 7 swap the entire DSBM and ASBM 4-column blocks; Table 8 swaps DSBM DDPM SDEdit vs SD SDEdit; Fig. 2(a-b) swap Forward/Reverse KL labels."
+  - "AFHQ 512x512, CelebA DDPM SDEdit, SD SDEdit, eps=10, and CMMD are 100% absent (0 files); CelebA 'Identity' (x_1=x_0) is NOT implemented — both ASBM (train_asbm.py:571-574) and DSBM (trainer_dbdsb.py:660-669) run torch.randperm (Ind p_0->p_0)."
+  - "ASBM CelebA hardcodes compute_fid=False (train_asbm_imf.py:640); DSBM uses torchmetrics FID on test_npar=1000 and skips forward test FID; cMNIST ASBM resets np.random.seed(0) leaking identical hues across pairs and negates 3s instead of 7s; DSBM Inverted-7 passes first_coupling=ref discarding 3s."
+  - "Analytic 128D Gaussians, 2D Swiss Roll, and SB Mixtures Benchmark are ALMOST_SURELY_REPRODUCIBLE after fixing test-vs-train BW2 eval, loop range, and eot_benchmark import guard."

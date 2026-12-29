@@ -1,0 +1,19 @@
+model_id: nonparametric_sbts
+role: "Non-parametric kernel Schrödinger Bridge time-series reference (JMLR 2026; synthetic 1D toys only — excluded from P01-P07; superseded by Robust SBTS)"
+source_paper: 32_nonparametric_sbts
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+published_table3_and_aapl_tier: BLACK_BOX_AVOID
+p01_to_p07_overlap: null
+git_url: "https://github.com/hamdouchm/SBTimeSeries"
+branch: master
+commit_sha: "069cad255e333cd16f7aa158338ca6f89eaaa53f"
+license: "UNSPECIFIED (no LICENSE file in repository; All Rights Reserved by default)"
+python_requires: ">=3.9,<3.12"
+hardware_requirements:
+  training_and_sampling: "Custom C++ / pybind11 native extension (src/SchrodingerBridge.{h,cpp}) requiring CMake + C++ compiler + OpenMP; fails out of the box on case-sensitive Linux."
+exclusion_and_patch_summary:
+  - "Linux build failures: #include 'StdAfx.h' vs src/stdafx.h case mismatch, empty extern/pybind11 submodule, and invalid CMakeLists.txt:17 option(CMAKE_BUILD_TYPE Release)."
+  - "Core algorithmic & numerical bugs (src/SchrodingerBridge.cpp:91,94,105-118,167,172,221-239): unnormalized kernel (H^2 - x^2)^2 multiplied across steps/dims collapses ESS to 1.0 (near-exact training path memorization) by step 3-55 and underflows float64 to exact 0.0 at step 59 (H=0.05), silently zeroing drift; weights_tilde uses simulated X_ instead of historical X_{t_i}; schedule() produces 101 sub-steps with last_dt ~ 6.9e-17; SimulateKernelVectorized has OpenMP data races."
+  - "Table 3 (AR Gaussian vs TimeGAN) is BLACK_BOX_AVOID: zero code (only 1-page NeurIPS rebuttal PDF notebook/SBTSPredictivePower.pdf) and compares noiseless conditional-mean MAE (Bayes floor 0) against TimeGAN realized TSTR MAE (Bayes floor > 0)."
+  - "AAPL & Deep Hedging (Figs. 10-14, Table 4) are BLACK_BOX_AVOID: contradictory 2010-2023 vs 2007-2020 splits, unsigned 60-day |S_T/S_0 - 1| kurtosis bug, broken DeepHedging.py self.price checkpointing & epoch shuffling, executed notebook shows SBTS Val Std worse than Data, uncommitted data_deephedging.npz, broken yf.pdr_override()."
+  - "Zero overlap with P01-P07 (multi-dataset P01 benchmarking is performed by companion 31_robust_sbts)."

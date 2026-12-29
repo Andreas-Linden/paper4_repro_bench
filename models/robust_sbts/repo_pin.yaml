@@ -1,0 +1,23 @@
+model_id: robust_sbts
+role: "Non-parametric Markovian kernel Schrödinger Bridge time-series generator (standalone multivariate core on P01_uncond_ts_w24)"
+source_paper: 31_robust_sbts
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+published_table1_and_sec6_tier: BLACK_BOX_AVOID
+git_url: "https://github.com/alexouadi/SBTS"
+branch: master
+commit_sha: "b42c0d7248cbec35ced25d9bdf184bbc1d742b84"
+license: "UNSPECIFIED (no LICENSE or COPYING file in repository; All Rights Reserved by default — pin externally only)"
+python_requires: ">=3.10,<3.13"
+hardware_requirements:
+  training_and_sampling: "CPU Numba JIT simulation (zero custom C++/CUDA kernels); PyTorch only used by legacy evaluators (replaced by canonical P01/evaluate.py)."
+unsupported_or_excluded_paper_tasks:
+  - "Published Table 1 (Stocks / Energy / Air W=24) & Table 2 Sine: zero runner scripts or per-dataset hyperparameters in repo; AirQuality.xlsx retains 8,530/9,471 (90.1%) untreated -200 sentinels; metrics/eval_functions.py:150 scales real and synthetic independently with MinMax (producing mathematically impossible 0.072 Energy Pred < 0.250 rv2 Bayes floor and 0.017 Stocks Pred < 0.036 oracle)."
+  - "Section 3 GARCH/Apple (Figs. 1-2) & Section 6 Scaling (Fig. 6): Apple dataset and sqrt(dt)/sigma(R) scaling are completely absent from repo."
+  - "External baselines in Tables 1-3: deleted in commit 2202a7c and copied verbatim from prior publications."
+required_patches:
+  - "Bypass utils/data_loading.py:64,66,71 (blind TimeGAN [::-1] reversal on already-ascending stock_data.csv & energy_data.csv + global MinMaxScaler) by loading canonical ascending train windows directly from pipelines/P01_uncond_ts_w24/prepare_data.py."
+  - "Upgrade requirements.txt:7 numba==0.56.4 -> numba>=0.57.0 (required for Python 3.11; README.md:31 contradicts requirements.txt) and add omitted PyYAML, tqdm, openpyxl, ml_collections."
+  - "Fix catastrophic operator-precedence bug in models/sbts_uni_markovian.py:97: '(X[:, i+1] - X_)**2 / 2 * deltati' -> '/ (2 * deltati)' (off by deltati**2 = 1/63,504 at deltati=1/252)."
+  - "Apply train-only per-feature standardization / Section 6 scaling, draw initial condition X_{t0} empirically from training trajectories (instead of anchoring all paths to X[0, 0] in sbts_multi[_markovian].py:64), and seed NumPy/Numba RNG deterministically."
+  - "Never use upstream metrics/discriminative_score.py:85,118 (hardcoded DataParallel(device_ids=[2])), metrics/eval_functions.py:150 (independent real/syn MinMax), or metrics/fbm_stock_metrics (commented-out set_seed, with-replacement torch.randint duplication, oracle validate_dl=test_dl); evaluate exclusively via pipelines/P01_uncond_ts_w24/evaluate.py."
+  - "Document legal missing-LICENSE caveat and note upstream Theorem 2.1 discrepancy (sbts_multi[_markovian].py:78-79,100-101 uses simulated X_ instead of historical X[:, i] in F_i)."

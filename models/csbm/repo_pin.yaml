@@ -1,0 +1,19 @@
+model_id: csbm
+role: "Categorical Schrödinger Bridge Matching (ICML 2025; discrete-space SB reference contrasting with DISB's mixed-type WindowAxial bridge — 0 overlap with P01-P07)"
+source_paper: 39_csbm
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+published_cmnist_celeba_amazon_tier: BLACK_BOX_AVOID
+p01_to_p07_overlap: null
+git_url: "https://github.com/gregkseno/csbm"
+branch: master
+commit_sha: "9733a5e3285bd993b6faa144b8429682517126d7"
+license: "MIT (LICENSE.md:1-21; Copyright (c) 2025 Grigoriy Ksenofontov)"
+python_requires: ">=3.10,<3.12"
+hardware_requirements:
+  training_and_sampling: "Analytical 1D & 2D Swiss Roll run on CPU/1 GPU after guarding top-level flash_attn import (texts.py:14-15 imported unconditionally by trainer.py:21 & train.py:27); CMNIST (~96 A100 GPU-h) and CelebA/Amazon (~480 A100 GPU-h) require multi-A100 Linux CUDA + flash-attn==2.7.3 + Git LFS."
+notes_and_discrepancies:
+  - "Zero overlap with P01-P07: static discrete-only unpaired domain translation (1D/2D toy, CMNIST, VQ-GAN CelebA, Amazon text); zero temporal or mixed-type sequential tabular tasks."
+  - "Post-paper t==1 bridge bug (src/csbm/data.py:745, fixed 2026-07-24 in 9733a5e3): all ICML 2025 runs & HF checkpoints trained a degenerate identity map at t==1."
+  - "Amazon Reviews Table 3 invalid metric units (metrics.py:144-198, trainer.py:387, scripts/train_tokenizer.py:27): compares mean per-token GPT-2 NLL (5.4 nats/token -> PPL 221.4!) directly against baselines' Perplexity (42.0-116.8), compares self-BLEU (72.5/74.8) against human-ref BLEU (0.0-14.7), and train_tokenizer.py:27 unconditionally overwrites AmazonDataset with YelpDataset(split='all')."
+  - "Fig. 1 notebook computes reversed & 50x-divided KL (F.kl_div batchmean = (1/50)*KL(q*||q^l), off by 25x-125x) and varies total base steps (101..200) across N; CelebA generate.py:89 drops split=0.9, README.md:94 notes eval drift, and App. C.3 Latent DSBM has 0 code."
+  - "Analytical 1D and 2D Gaussian->Swiss Roll are ALMOST_SURELY_REPRODUCIBLE after guarding flash_attn/wandb/cpu=False and restoring KL loss weights."
