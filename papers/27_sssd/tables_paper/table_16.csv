@@ -1,0 +1,7 @@
+Hyperparameter,Value
+Layers,1
+State N dimensions,64
+Bidirectional,Yes
+Layer normalization,Yes
+Drop-out,0.0
+Maximum length,as required

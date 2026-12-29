@@ -1,0 +1,11 @@
+Section,Hyperparameter,Traffic,KDD-Cup
+General,image size,144 × 144,112 × 112
+General,learning rate,10^-4,10^-4
+General,batch size,8,16
+DE,embedding(n),144,-
+DE,delay(m),136,-
+STFT,n_fft,-,223
+STFT,hop_length,-,98
+Diffusion,U-net channels,128,128
+Diffusion,in channels,"[1, 2, 4, 4]","[1, 2, 4, 4]"
+Diffusion,sampling steps,18,18

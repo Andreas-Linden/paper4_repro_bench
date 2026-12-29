@@ -1,0 +1,97 @@
+task,setting,pde_dataset,metric,direction,model,value_raw,mean,std,paper_highlight
+physics_informed_pde_forecasting,Zero-shot,Advection,MSE,lower_is_better,DDPM,0.011(0.000),0.011,0.000,underline
+physics_informed_pde_forecasting,Zero-shot,Advection,RMSE,lower_is_better,DDPM,0.106(0.001),0.106,0.001,underline
+physics_informed_pde_forecasting,Zero-shot,Advection,MAE,lower_is_better,DDPM,0.084(0.001),0.084,0.001,underline
+physics_informed_pde_forecasting,Zero-shot,Advection,CRPS,lower_is_better,DDPM,0.472(0.007),0.472,0.007,underline
+physics_informed_pde_forecasting,Zero-shot,Navier-Stokes,MSE,lower_is_better,DDPM,0.309(0.004),0.309,0.004,underline
+physics_informed_pde_forecasting,Zero-shot,Navier-Stokes,RMSE,lower_is_better,DDPM,0.556(0.004),0.556,0.004,underline
+physics_informed_pde_forecasting,Zero-shot,Navier-Stokes,MAE,lower_is_better,DDPM,0.332(0.005),0.332,0.005,none
+physics_informed_pde_forecasting,Zero-shot,Navier-Stokes,CRPS,lower_is_better,DDPM,0.415(0.006),0.415,0.006,none
+physics_informed_pde_forecasting,Zero-shot,Advection,MSE,lower_is_better,DDIM,0.015(0.000),0.015,0.000,none
+physics_informed_pde_forecasting,Zero-shot,Advection,RMSE,lower_is_better,DDIM,0.122(0.002),0.122,0.002,none
+physics_informed_pde_forecasting,Zero-shot,Advection,MAE,lower_is_better,DDIM,0.096(0.001),0.096,0.001,none
+physics_informed_pde_forecasting,Zero-shot,Advection,CRPS,lower_is_better,DDIM,0.559(0.009),0.559,0.009,none
+physics_informed_pde_forecasting,Zero-shot,Navier-Stokes,MSE,lower_is_better,DDIM,0.350(0.014),0.350,0.014,none
+physics_informed_pde_forecasting,Zero-shot,Navier-Stokes,RMSE,lower_is_better,DDIM,0.591(0.011),0.591,0.011,none
+physics_informed_pde_forecasting,Zero-shot,Navier-Stokes,MAE,lower_is_better,DDIM,0.377(0.009),0.377,0.009,none
+physics_informed_pde_forecasting,Zero-shot,Navier-Stokes,CRPS,lower_is_better,DDIM,0.470(0.013),0.470,0.013,none
+physics_informed_pde_forecasting,Zero-shot,Advection,MSE,lower_is_better,TSDiff,0.011(0.000),0.011,0.000,underline
+physics_informed_pde_forecasting,Zero-shot,Advection,RMSE,lower_is_better,TSDiff,0.106(0.022),0.106,0.022,none
+physics_informed_pde_forecasting,Zero-shot,Advection,MAE,lower_is_better,TSDiff,0.085(0.001),0.085,0.001,none
+physics_informed_pde_forecasting,Zero-shot,Advection,CRPS,lower_is_better,TSDiff,0.472(0.011),0.472,0.011,none
+physics_informed_pde_forecasting,Zero-shot,Navier-Stokes,MSE,lower_is_better,TSDiff,0.399(0.008),0.399,0.008,none
+physics_informed_pde_forecasting,Zero-shot,Navier-Stokes,RMSE,lower_is_better,TSDiff,0.556(0.007),0.556,0.007,none
+physics_informed_pde_forecasting,Zero-shot,Navier-Stokes,MAE,lower_is_better,TSDiff,0.331(0.006),0.331,0.006,underline
+physics_informed_pde_forecasting,Zero-shot,Navier-Stokes,CRPS,lower_is_better,TSDiff,0.414(0.007),0.414,0.007,underline
+physics_informed_pde_forecasting,Zero-shot,Advection,MSE,lower_is_better,TimeDiT,0.010(0.000),0.010,0.000,bold
+physics_informed_pde_forecasting,Zero-shot,Advection,RMSE,lower_is_better,TimeDiT,0.103(0.002),0.103,0.002,bold
+physics_informed_pde_forecasting,Zero-shot,Advection,MAE,lower_is_better,TimeDiT,0.082(0.001),0.082,0.001,bold
+physics_informed_pde_forecasting,Zero-shot,Advection,CRPS,lower_is_better,TimeDiT,0.464(0.008),0.464,0.008,bold
+physics_informed_pde_forecasting,Zero-shot,Navier-Stokes,MSE,lower_is_better,TimeDiT,0.299(0.006),0.299,0.006,bold
+physics_informed_pde_forecasting,Zero-shot,Navier-Stokes,RMSE,lower_is_better,TimeDiT,0.546(0.006),0.546,0.006,bold
+physics_informed_pde_forecasting,Zero-shot,Navier-Stokes,MAE,lower_is_better,TimeDiT,0.322(0.06),0.322,0.06,bold
+physics_informed_pde_forecasting,Zero-shot,Navier-Stokes,CRPS,lower_is_better,TimeDiT,0.403(0.007),0.403,0.007,bold
+physics_informed_pde_forecasting,Zero-shot,Burgers,MSE,lower_is_better,DDPM,0.016(0.001),0.016,0.001,underline
+physics_informed_pde_forecasting,Zero-shot,Burgers,RMSE,lower_is_better,DDPM,0.128(0.004),0.128,0.004,underline
+physics_informed_pde_forecasting,Zero-shot,Burgers,MAE,lower_is_better,DDPM,0.101(0.003),0.101,0.003,underline
+physics_informed_pde_forecasting,Zero-shot,Burgers,CRPS,lower_is_better,DDPM,1.787(0.040),1.787,0.040,underline
+physics_informed_pde_forecasting,Zero-shot,Vorticity,MSE,lower_is_better,DDPM,1.917(0.020),1.917,0.020,none
+physics_informed_pde_forecasting,Zero-shot,Vorticity,RMSE,lower_is_better,DDPM,1.385(0.007),1.385,0.007,none
+physics_informed_pde_forecasting,Zero-shot,Vorticity,MAE,lower_is_better,DDPM,0.851(0.009),0.851,0.009,none
+physics_informed_pde_forecasting,Zero-shot,Vorticity,CRPS,lower_is_better,DDPM,0.476(0.005),0.476,0.005,none
+physics_informed_pde_forecasting,Zero-shot,Burgers,MSE,lower_is_better,DDIM,0.018(0.000),0.018,0.000,none
+physics_informed_pde_forecasting,Zero-shot,Burgers,RMSE,lower_is_better,DDIM,0.136(0.001),0.136,0.001,none
+physics_informed_pde_forecasting,Zero-shot,Burgers,MAE,lower_is_better,DDIM,0.116(0.001),0.116,0.001,none
+physics_informed_pde_forecasting,Zero-shot,Burgers,CRPS,lower_is_better,DDIM,1.858(0.015),1.858,0.015,none
+physics_informed_pde_forecasting,Zero-shot,Vorticity,MSE,lower_is_better,DDIM,1.567(0.031),1.567,0.031,underline
+physics_informed_pde_forecasting,Zero-shot,Vorticity,RMSE,lower_is_better,DDIM,1.252(0.012),1.252,0.012,underline
+physics_informed_pde_forecasting,Zero-shot,Vorticity,MAE,lower_is_better,DDIM,0.754(0.012),0.754,0.012,bold
+physics_informed_pde_forecasting,Zero-shot,Vorticity,CRPS,lower_is_better,DDIM,0.401(0.006),0.401,0.006,bold
+physics_informed_pde_forecasting,Zero-shot,Burgers,MSE,lower_is_better,TSDiff,0.017(0.001),0.017,0.001,none
+physics_informed_pde_forecasting,Zero-shot,Burgers,RMSE,lower_is_better,TSDiff,0.129(0.005),0.129,0.005,none
+physics_informed_pde_forecasting,Zero-shot,Burgers,MAE,lower_is_better,TSDiff,0.102(0.004),0.102,0.004,none
+physics_informed_pde_forecasting,Zero-shot,Burgers,CRPS,lower_is_better,TSDiff,1.800(0.055),1.800,0.055,none
+physics_informed_pde_forecasting,Zero-shot,Vorticity,MSE,lower_is_better,TSDiff,1.966(0.073),1.966,0.073,none
+physics_informed_pde_forecasting,Zero-shot,Vorticity,RMSE,lower_is_better,TSDiff,1.402(0.026),1.402,0.026,none
+physics_informed_pde_forecasting,Zero-shot,Vorticity,MAE,lower_is_better,TSDiff,0.866(0.010),0.866,0.010,none
+physics_informed_pde_forecasting,Zero-shot,Vorticity,CRPS,lower_is_better,TSDiff,0.485(0.005),0.485,0.005,none
+physics_informed_pde_forecasting,Zero-shot,Burgers,MSE,lower_is_better,TimeDiT,0.011(0.001),0.011,0.001,bold
+physics_informed_pde_forecasting,Zero-shot,Burgers,RMSE,lower_is_better,TimeDiT,0.104(0.005),0.104,0.005,bold
+physics_informed_pde_forecasting,Zero-shot,Burgers,MAE,lower_is_better,TimeDiT,0.083(0.003),0.083,0.003,bold
+physics_informed_pde_forecasting,Zero-shot,Burgers,CRPS,lower_is_better,TimeDiT,1.395(0.053),1.395,0.053,bold
+physics_informed_pde_forecasting,Zero-shot,Vorticity,MSE,lower_is_better,TimeDiT,1.524(0.523),1.524,0.523,bold
+physics_informed_pde_forecasting,Zero-shot,Vorticity,RMSE,lower_is_better,TimeDiT,1.234(0.021),1.234,0.021,bold
+physics_informed_pde_forecasting,Zero-shot,Vorticity,MAE,lower_is_better,TimeDiT,0.772(0.009),0.772,0.009,underline
+physics_informed_pde_forecasting,Zero-shot,Vorticity,CRPS,lower_is_better,TimeDiT,0.445(0.006),0.445,0.006,underline
+physics_informed_pde_forecasting,Zero-shot,Diffusion Sorption,MSE,lower_is_better,DDPM,0.309(0.004),0.309,0.004,underline
+physics_informed_pde_forecasting,Zero-shot,Diffusion Sorption,RMSE,lower_is_better,DDPM,0.556(0.004),0.556,0.004,underline
+physics_informed_pde_forecasting,Zero-shot,Diffusion Sorption,MAE,lower_is_better,DDPM,0.332(0.005),0.332,0.005,none
+physics_informed_pde_forecasting,Zero-shot,Diffusion Sorption,CRPS,lower_is_better,DDPM,0.415(0.006),0.415,0.006,underline
+physics_informed_pde_forecasting,Zero-shot,CFD,MSE,lower_is_better,DDPM,0.004(0.000),0.004,0.000,underline
+physics_informed_pde_forecasting,Zero-shot,CFD,RMSE,lower_is_better,DDPM,0.065(0.001),0.065,0.001,underline
+physics_informed_pde_forecasting,Zero-shot,CFD,MAE,lower_is_better,DDPM,0.054(0.000),0.054,0.000,underline
+physics_informed_pde_forecasting,Zero-shot,CFD,CRPS,lower_is_better,DDPM,0.082(0.000),0.082,0.000,underline
+physics_informed_pde_forecasting,Zero-shot,Diffusion Sorption,MSE,lower_is_better,DDIM,0.349(0.013),0.349,0.013,none
+physics_informed_pde_forecasting,Zero-shot,Diffusion Sorption,RMSE,lower_is_better,DDIM,0.591(0.011),0.591,0.011,none
+physics_informed_pde_forecasting,Zero-shot,Diffusion Sorption,MAE,lower_is_better,DDIM,0.377(0.009),0.377,0.009,none
+physics_informed_pde_forecasting,Zero-shot,Diffusion Sorption,CRPS,lower_is_better,DDIM,0.470(0.013),0.470,0.013,none
+physics_informed_pde_forecasting,Zero-shot,CFD,MSE,lower_is_better,DDIM,0.039(0.002),0.039,0.002,none
+physics_informed_pde_forecasting,Zero-shot,CFD,RMSE,lower_is_better,DDIM,0.194(0.006),0.194,0.006,none
+physics_informed_pde_forecasting,Zero-shot,CFD,MAE,lower_is_better,DDIM,0.188(0.006),0.188,0.006,none
+physics_informed_pde_forecasting,Zero-shot,CFD,CRPS,lower_is_better,DDIM,0.313(0.012),0.313,0.012,none
+physics_informed_pde_forecasting,Zero-shot,Diffusion Sorption,MSE,lower_is_better,TSDiff,0.309(0.008),0.309,0.008,none
+physics_informed_pde_forecasting,Zero-shot,Diffusion Sorption,RMSE,lower_is_better,TSDiff,0.556(0.007),0.556,0.007,none
+physics_informed_pde_forecasting,Zero-shot,Diffusion Sorption,MAE,lower_is_better,TSDiff,0.331(0.006),0.331,0.006,underline
+physics_informed_pde_forecasting,Zero-shot,Diffusion Sorption,CRPS,lower_is_better,TSDiff,0.414(0.007),0.414,0.007,bold
+physics_informed_pde_forecasting,Zero-shot,CFD,MSE,lower_is_better,TSDiff,N/A,,,none
+physics_informed_pde_forecasting,Zero-shot,CFD,RMSE,lower_is_better,TSDiff,N/A,,,none
+physics_informed_pde_forecasting,Zero-shot,CFD,MAE,lower_is_better,TSDiff,N/A,,,none
+physics_informed_pde_forecasting,Zero-shot,CFD,CRPS,lower_is_better,TSDiff,N/A,,,none
+physics_informed_pde_forecasting,Zero-shot,Diffusion Sorption,MSE,lower_is_better,TimeDiT,0.284(0.005),0.284,0.005,bold
+physics_informed_pde_forecasting,Zero-shot,Diffusion Sorption,RMSE,lower_is_better,TimeDiT,0.533(0.005),0.533,0.005,bold
+physics_informed_pde_forecasting,Zero-shot,Diffusion Sorption,MAE,lower_is_better,TimeDiT,0.327(0.005),0.327,0.005,bold
+physics_informed_pde_forecasting,Zero-shot,Diffusion Sorption,CRPS,lower_is_better,TimeDiT,0.423(0.007),0.423,0.007,none
+physics_informed_pde_forecasting,Zero-shot,CFD,MSE,lower_is_better,TimeDiT,0.004(0.000),0.004,0.000,bold
+physics_informed_pde_forecasting,Zero-shot,CFD,RMSE,lower_is_better,TimeDiT,0.062(0.001),0.062,0.001,bold
+physics_informed_pde_forecasting,Zero-shot,CFD,MAE,lower_is_better,TimeDiT,0.051(0.001),0.051,0.001,bold
+physics_informed_pde_forecasting,Zero-shot,CFD,CRPS,lower_is_better,TimeDiT,0.080(0.001),0.080,0.001,bold

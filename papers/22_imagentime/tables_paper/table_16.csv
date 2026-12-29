@@ -1,0 +1,6 @@
+Method,Stocks WCR,Stocks MP,Energy WCR,Energy MP,NN5 Daily WCR,NN5 Daily MP,Temp Rain WCR,Temp Rain MP
+TimeGAN,2h 59m,48K,3h 37m,1M,-,-,-,-
+GT-GAN,12h 20m,41K,10h 39m,57k,-,-,-,-
+DiffTime,52m,240k,-,-,46m,32M,-,-
+LS4,5h 30m,2.7M,2h,2.1M,53m,2.1M,27h,2.3M
+Ours,1h 10m,575K,1h,2M,58m,5.9M,30h,6.4M

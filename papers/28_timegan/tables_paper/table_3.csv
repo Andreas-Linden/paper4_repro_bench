@@ -1,0 +1,9 @@
+Metric,Direction,Method,Sines,Stocks,Energy,Events
+Discriminative Score,Lower the Better,TimeGAN,.011±.008,.102±.021,.236±.012,.161±.018
+Discriminative Score,Lower the Better,w/o Supervised Loss,.193±.013,.145±.023,.298±.010,.195±.013
+Discriminative Score,Lower the Better,w/o Embedding Net.,.197±.025,.260±.021,.286±.006,.244±.011
+Discriminative Score,Lower the Better,w/o Joint Training,.048±.011,.131±.019,.268±.012,.181±.011
+Predictive Score,Lower the Better,TimeGAN,.093±.019,.038±.001,.273±.004,.303±.006
+Predictive Score,Lower the Better,w/o Supervised Loss,.116±.010,.054±.001,.277±.005,.380±.023
+Predictive Score,Lower the Better,w/o Embedding Net.,.124±.002,.048±.001,.286±.002,.410±.013
+Predictive Score,Lower the Better,w/o Joint Training,.107±.008,.045±.001,.276±.004,.348±.021

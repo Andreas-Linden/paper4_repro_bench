@@ -1,0 +1,12 @@
+Dataset,Setting,Epochs
+Electricity,Imputation 10%,200 (e)
+Electricity,Imputation 30%,200 (e)
+Electricity,Imputation 50%,200 (e)
+MuJoCo,Imputation 70%,200 (e)
+MuJoCo,Imputation 80%,200 (e)
+MuJoCo,Imputation 90%,200 (e)
+ETTm1,Forecast 24,200 (e)
+ETTm1,Forecast 48,200 (e)
+ETTm1,Forecast 96,200 (e)
+ETTm1,Forecast 288,200 (e)
+ETTm1,Forecast 672,200 (e)

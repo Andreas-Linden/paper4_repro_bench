@@ -1,0 +1,5 @@
+method,schedule,healthcare (10% missing) NLL,healthcare (10% missing) CRPS,air quality NLL,air quality CRPS
+GP-VAE,-,<1.22,0.574,<1.09,0.397
+proposed,quad. (in paper),<1.63,0.238,<0.97,0.108
+proposed,linear,<29.70,0.240,<18.55,0.110
+proposed,quad. (large min. noise),<0.07,0.239,<-0.70,0.109

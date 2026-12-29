@@ -1,0 +1,13 @@
+Setting,Method,Metric,Direction,Seq_Length,Replicates_Count,Sines,Stocks,Energy,MuJoCo,Shaded_Bold_Columns,Bold_Only_Columns
+Regular,KoVAE (Ours),"Predictive score (MAE, mean ± SD)",↓,Not reported in paper,Not reported in paper,.093±.000,.037±.000,.251±.000,.038±.002,Sines; Stocks; Energy; MuJoCo,
+Regular,GT-GAN,"Predictive score (MAE, mean ± SD)",↓,Not reported in paper,Not reported in paper,.097±.000,.040±.000,.312±.002,.055±.000,,
+Regular,TimeVAE,"Predictive score (MAE, mean ± SD)",↓,Not reported in paper,Not reported in paper,.093±.000,.037±.033,.254±.000,.039±.002,Sines,
+Regular,TimeGAN,"Predictive score (MAE, mean ± SD)",↓,Not reported in paper,Not reported in paper,.093±.019,.038±.001,.273±.004,.082±.006,,
+Regular,CR-VAE,"Predictive score (MAE, mean ± SD)",↓,Not reported in paper,Not reported in paper,.143±.002,.076±.013,.277±.001,.050±.000,,
+Regular,RCGAN,"Predictive score (MAE, mean ± SD)",↓,Not reported in paper,Not reported in paper,.097±.001,.040±.001,.292±.005,.081±.003,,
+Regular,C-RNN-GAN,"Predictive score (MAE, mean ± SD)",↓,Not reported in paper,Not reported in paper,.127±.004,.038±.000,.483±.005,.055±.004,,
+Regular,T-Forcing,"Predictive score (MAE, mean ± SD)",↓,Not reported in paper,Not reported in paper,.150±.022,.038±.001,.315±.005,.142±.014,,
+Regular,P-Forcing,"Predictive score (MAE, mean ± SD)",↓,Not reported in paper,Not reported in paper,.116±.004,.043±.001,.303±.006,.102±.013,,
+Regular,WaveNet,"Predictive score (MAE, mean ± SD)",↓,Not reported in paper,Not reported in paper,.117±.008,.042±.001,.311±.005,.333±.004,,
+Regular,WaveGAN,"Predictive score (MAE, mean ± SD)",↓,Not reported in paper,Not reported in paper,.134±.013,.041±.001,.307±.007,.324±.006,,
+Regular,Original,"Predictive score (MAE, mean ± SD)",↓,Not reported in paper,Not reported in paper,0.094,0.036,0.250,0.031,,

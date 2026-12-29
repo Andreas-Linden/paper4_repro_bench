@@ -1,0 +1,10 @@
+Design_Parameter,Value
+Position embedding,128
+Feature or Channel embedding,16
+Diffusion step embedding,256
+Embedding size (d_meta),256
+Attention heads (nheads),16
+Metadata encoder (theta_condn) embedding size,256
+Metadata encoder (theta_condn) attention heads,8
+Metadata encoder (theta_condn) Self-attention layers,2
+Learning rate,10^-4

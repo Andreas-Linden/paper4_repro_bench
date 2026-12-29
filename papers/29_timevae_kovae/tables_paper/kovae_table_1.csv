@@ -1,0 +1,13 @@
+Setting,Method,Metric,Direction,Seq_Length,Replicates_Count,Sines,Stocks,Energy,MuJoCo,Shaded_Bold_Columns,Bold_Only_Columns
+Regular,KoVAE (Ours),Discriminative score (|0.5 - acc|),↓,Not reported in paper,Not reported in paper,0.005,0.009,0.143,0.076,Sines; Stocks; Energy; MuJoCo,
+Regular,GT-GAN,Discriminative score (|0.5 - acc|),↓,Not reported in paper,Not reported in paper,0.012,0.077,0.221,0.245,,
+Regular,TimeVAE,Discriminative score (|0.5 - acc|),↓,Not reported in paper,Not reported in paper,0.016,0.036,0.323,0.224,,
+Regular,TimeGAN,Discriminative score (|0.5 - acc|),↓,Not reported in paper,Not reported in paper,0.011,0.102,0.236,0.409,,
+Regular,CR-VAE,Discriminative score (|0.5 - acc|),↓,Not reported in paper,Not reported in paper,0.342,0.320,0.475,0.464,,
+Regular,RCGAN,Discriminative score (|0.5 - acc|),↓,Not reported in paper,Not reported in paper,0.022,0.196,0.336,0.436,,
+Regular,C-RNN-GAN,Discriminative score (|0.5 - acc|),↓,Not reported in paper,Not reported in paper,0.229,0.399,0.499,0.412,,
+Regular,T-Forcing,Discriminative score (|0.5 - acc|),↓,Not reported in paper,Not reported in paper,0.495,0.226,0.483,0.499,,
+Regular,P-Forcing,Discriminative score (|0.5 - acc|),↓,Not reported in paper,Not reported in paper,0.430,0.257,0.412,0.500,,
+Regular,WaveNet,Discriminative score (|0.5 - acc|),↓,Not reported in paper,Not reported in paper,0.158,0.232,0.397,0.385,,
+Regular,WaveGAN,Discriminative score (|0.5 - acc|),↓,Not reported in paper,Not reported in paper,0.277,0.217,0.363,0.357,,
+Regular,RI,Relative improvement over 2nd best (%),↑,Not reported in paper,Not reported in paper,54.54%,75.00%,35.29%,66.07%,,Sines; Stocks; Energy; MuJoCo

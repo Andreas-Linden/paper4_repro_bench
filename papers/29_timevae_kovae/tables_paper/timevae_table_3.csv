@@ -1,0 +1,5 @@
+Train_Percent,Model,Metric,Direction,Hardware_Claimed,air,energy,sine,stockv
+100,TimeVAE,Training time (seconds),↓,"AWS ml.g4dn.xlarge (claimed: 4 vCPU, 1 V100 GPU, 16 GB RAM)",442.39,"1,661.40",386.20,95.40
+100,TimeGAN,Training time (seconds),↓,"AWS ml.g4dn.xlarge (claimed: 4 vCPU, 1 V100 GPU, 16 GB RAM)","3,042.88","3,174.45","3,618.66","3,035.34"
+100,T-Forcing,Training time (seconds),↓,"AWS ml.g4dn.xlarge (claimed: 4 vCPU, 1 V100 GPU, 16 GB RAM)",115.14,134.91,117.59,109.19
+100,RCGAN,Training time (seconds),↓,"AWS ml.g4dn.xlarge (claimed: 4 vCPU, 1 V100 GPU, 16 GB RAM)","9,102.56","23,806.19","4,365.80","1,442.70"

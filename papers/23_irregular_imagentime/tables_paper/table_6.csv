@@ -1,0 +1,5 @@
+Seq_Len,Drop_Rate,Model,Metric,Direction,Weather_Random,Weather_Continuous,Energy_Random,Energy_Continuous
+24,40%,Ours,Discriminative,↓,0.057,0.053,0.081,0.082
+24,40%,Ours,Predictive,↓,0.021,0.025,0.047,0.043
+96,40%,Ours,Discriminative,↓,0.154,0.165,0.185,0.191
+96,40%,Ours,Predictive,↓,0.025,0.023,0.048,0.050

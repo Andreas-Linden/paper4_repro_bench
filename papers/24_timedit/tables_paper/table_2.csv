@@ -1,0 +1,91 @@
+task,setting,dataset,metric,direction,model,value_raw,value,paper_highlight
+probabilistic_forecasting,Zero Shot,Solar,CRPS_sum,lower_is_better,TimeDiT (ZS),0.424,0.424,bold
+probabilistic_forecasting,Zero Shot,Solar,CRPS_sum,lower_is_better,TEMPO,0.581,0.581,underline
+probabilistic_forecasting,Zero Shot,Solar,CRPS_sum,lower_is_better,MOIRAI_Small,0.884,0.884,none
+probabilistic_forecasting,Zero Shot,Solar,CRPS_sum,lower_is_better,MOIRAI_Base,0.948,0.948,none
+probabilistic_forecasting,Zero Shot,Solar,CRPS_sum,lower_is_better,MOIRAI_Large,1.042,1.042,none
+probabilistic_forecasting,Zero Shot,Solar,CRPS_sum,lower_is_better,LagLLaMA,0.690,0.690,none
+probabilistic_forecasting,Zero Shot,Solar,CRPS_sum,lower_is_better,TimeMixer,0.999,0.999,none
+probabilistic_forecasting,Zero Shot,Solar,CRPS_sum,lower_is_better,TimeLLM,0.997,0.997,none
+probabilistic_forecasting,Zero Shot,Solar,CRPS_sum,lower_is_better,Timer,0.101,0.101,none
+probabilistic_forecasting,Zero Shot,Electricity,CRPS_sum,lower_is_better,TimeDiT (ZS),0.030,0.030,bold
+probabilistic_forecasting,Zero Shot,Electricity,CRPS_sum,lower_is_better,TEMPO,0.081,0.081,none
+probabilistic_forecasting,Zero Shot,Electricity,CRPS_sum,lower_is_better,MOIRAI_Small,0.079,0.079,none
+probabilistic_forecasting,Zero Shot,Electricity,CRPS_sum,lower_is_better,MOIRAI_Base,0.072,0.072,none
+probabilistic_forecasting,Zero Shot,Electricity,CRPS_sum,lower_is_better,MOIRAI_Large,0.039,0.039,underline
+probabilistic_forecasting,Zero Shot,Electricity,CRPS_sum,lower_is_better,LagLLaMA,0.065,0.065,none
+probabilistic_forecasting,Zero Shot,Electricity,CRPS_sum,lower_is_better,TimeMixer,0.302,0.302,none
+probabilistic_forecasting,Zero Shot,Electricity,CRPS_sum,lower_is_better,TimeLLM,0.303,0.303,none
+probabilistic_forecasting,Zero Shot,Electricity,CRPS_sum,lower_is_better,Timer,0.301,0.301,none
+probabilistic_forecasting,Zero Shot,Traffic,CRPS_sum,lower_is_better,TimeDiT (ZS),0.351,0.351,none
+probabilistic_forecasting,Zero Shot,Traffic,CRPS_sum,lower_is_better,TEMPO,0.147,0.147,underline
+probabilistic_forecasting,Zero Shot,Traffic,CRPS_sum,lower_is_better,MOIRAI_Small,0.215,0.215,none
+probabilistic_forecasting,Zero Shot,Traffic,CRPS_sum,lower_is_better,MOIRAI_Base,0.191,0.191,none
+probabilistic_forecasting,Zero Shot,Traffic,CRPS_sum,lower_is_better,MOIRAI_Large,0.111,0.111,bold
+probabilistic_forecasting,Zero Shot,Traffic,CRPS_sum,lower_is_better,LagLLaMA,0.275,0.275,none
+probabilistic_forecasting,Zero Shot,Traffic,CRPS_sum,lower_is_better,TimeMixer,0.403,0.403,none
+probabilistic_forecasting,Zero Shot,Traffic,CRPS_sum,lower_is_better,TimeLLM,0.368,0.368,none
+probabilistic_forecasting,Zero Shot,Traffic,CRPS_sum,lower_is_better,Timer,0.384,0.384,none
+probabilistic_forecasting,Zero Shot,Taxi,CRPS_sum,lower_is_better,TimeDiT (ZS),0.392,0.392,bold
+probabilistic_forecasting,Zero Shot,Taxi,CRPS_sum,lower_is_better,TEMPO,0.400,0.400,underline
+probabilistic_forecasting,Zero Shot,Taxi,CRPS_sum,lower_is_better,MOIRAI_Small,0.463,0.463,none
+probabilistic_forecasting,Zero Shot,Taxi,CRPS_sum,lower_is_better,MOIRAI_Base,0.428,0.428,none
+probabilistic_forecasting,Zero Shot,Taxi,CRPS_sum,lower_is_better,MOIRAI_Large,0.597,0.597,none
+probabilistic_forecasting,Zero Shot,Taxi,CRPS_sum,lower_is_better,LagLLaMA,0.620,0.620,none
+probabilistic_forecasting,Zero Shot,Taxi,CRPS_sum,lower_is_better,TimeMixer,0.785,0.785,none
+probabilistic_forecasting,Zero Shot,Taxi,CRPS_sum,lower_is_better,TimeLLM,0.782,0.782,none
+probabilistic_forecasting,Zero Shot,Taxi,CRPS_sum,lower_is_better,Timer,0.788,0.788,none
+probabilistic_forecasting,Zero Shot,Exchange,CRPS_sum,lower_is_better,TimeDiT (ZS),0.019,0.019,none
+probabilistic_forecasting,Zero Shot,Exchange,CRPS_sum,lower_is_better,TEMPO,0.030,0.030,none
+probabilistic_forecasting,Zero Shot,Exchange,CRPS_sum,lower_is_better,MOIRAI_Small,0.007,0.007,bold
+probabilistic_forecasting,Zero Shot,Exchange,CRPS_sum,lower_is_better,MOIRAI_Base,0.012,0.012,none
+probabilistic_forecasting,Zero Shot,Exchange,CRPS_sum,lower_is_better,MOIRAI_Large,0.011,0.011,underline
+probabilistic_forecasting,Zero Shot,Exchange,CRPS_sum,lower_is_better,LagLLaMA,0.024,0.024,none
+probabilistic_forecasting,Zero Shot,Exchange,CRPS_sum,lower_is_better,TimeMixer,0.079,0.079,none
+probabilistic_forecasting,Zero Shot,Exchange,CRPS_sum,lower_is_better,TimeLLM,0.076,0.076,none
+probabilistic_forecasting,Zero Shot,Exchange,CRPS_sum,lower_is_better,Timer,0.072,0.072,none
+probabilistic_forecasting,Full Shot,Solar,CRPS_sum,lower_is_better,TimeDiT (FS),0.278,0.278,bold
+probabilistic_forecasting,Full Shot,Solar,CRPS_sum,lower_is_better,DLinear,0.432,0.432,none
+probabilistic_forecasting,Full Shot,Solar,CRPS_sum,lower_is_better,PatchTST,0.457,0.457,none
+probabilistic_forecasting,Full Shot,Solar,CRPS_sum,lower_is_better,Latent ODE,0.445,0.445,none
+probabilistic_forecasting,Full Shot,Solar,CRPS_sum,lower_is_better,GPT4TS,0.467,0.467,none
+probabilistic_forecasting,Full Shot,Solar,CRPS_sum,lower_is_better,TransMAF,0.301,0.301,none
+probabilistic_forecasting,Full Shot,Solar,CRPS_sum,lower_is_better,TimeGrad,0.287,0.287,none
+probabilistic_forecasting,Full Shot,Solar,CRPS_sum,lower_is_better,CSDI,0.298,0.298,none
+probabilistic_forecasting,Full Shot,Solar,CRPS_sum,lower_is_better,Diffusion-TS,0.286,0.286,underline
+probabilistic_forecasting,Full Shot,Electricity,CRPS_sum,lower_is_better,TimeDiT (FS),0.005,0.005,bold
+probabilistic_forecasting,Full Shot,Electricity,CRPS_sum,lower_is_better,DLinear,0.033,0.033,none
+probabilistic_forecasting,Full Shot,Electricity,CRPS_sum,lower_is_better,PatchTST,0.037,0.037,none
+probabilistic_forecasting,Full Shot,Electricity,CRPS_sum,lower_is_better,Latent ODE,0.140,0.140,none
+probabilistic_forecasting,Full Shot,Electricity,CRPS_sum,lower_is_better,GPT4TS,0.033,0.033,none
+probabilistic_forecasting,Full Shot,Electricity,CRPS_sum,lower_is_better,TransMAF,0.021,0.021,none
+probabilistic_forecasting,Full Shot,Electricity,CRPS_sum,lower_is_better,TimeGrad,0.021,0.021,none
+probabilistic_forecasting,Full Shot,Electricity,CRPS_sum,lower_is_better,CSDI,0.017,0.017,underline
+probabilistic_forecasting,Full Shot,Electricity,CRPS_sum,lower_is_better,Diffusion-TS,0.019,0.019,none
+probabilistic_forecasting,Full Shot,Traffic,CRPS_sum,lower_is_better,TimeDiT (FS),0.019,0.019,bold
+probabilistic_forecasting,Full Shot,Traffic,CRPS_sum,lower_is_better,DLinear,0.070,0.070,none
+probabilistic_forecasting,Full Shot,Traffic,CRPS_sum,lower_is_better,PatchTST,0.405,0.405,none
+probabilistic_forecasting,Full Shot,Traffic,CRPS_sum,lower_is_better,Latent ODE,0.095,0.095,none
+probabilistic_forecasting,Full Shot,Traffic,CRPS_sum,lower_is_better,GPT4TS,0.069,0.069,none
+probabilistic_forecasting,Full Shot,Traffic,CRPS_sum,lower_is_better,TransMAF,0.056,0.056,none
+probabilistic_forecasting,Full Shot,Traffic,CRPS_sum,lower_is_better,TimeGrad,0.044,0.044,none
+probabilistic_forecasting,Full Shot,Traffic,CRPS_sum,lower_is_better,CSDI,0.020,0.020,underline
+probabilistic_forecasting,Full Shot,Traffic,CRPS_sum,lower_is_better,Diffusion-TS,0.097,0.097,none
+probabilistic_forecasting,Full Shot,Taxi,CRPS_sum,lower_is_better,TimeDiT (FS),0.123,0.123,underline
+probabilistic_forecasting,Full Shot,Taxi,CRPS_sum,lower_is_better,DLinear,0.177,0.177,none
+probabilistic_forecasting,Full Shot,Taxi,CRPS_sum,lower_is_better,PatchTST,0.190,0.190,none
+probabilistic_forecasting,Full Shot,Taxi,CRPS_sum,lower_is_better,Latent ODE,0.181,0.181,none
+probabilistic_forecasting,Full Shot,Taxi,CRPS_sum,lower_is_better,GPT4TS,0.187,0.187,none
+probabilistic_forecasting,Full Shot,Taxi,CRPS_sum,lower_is_better,TransMAF,0.179,0.179,none
+probabilistic_forecasting,Full Shot,Taxi,CRPS_sum,lower_is_better,TimeGrad,0.114,0.114,bold
+probabilistic_forecasting,Full Shot,Taxi,CRPS_sum,lower_is_better,CSDI,0.123,0.123,none
+probabilistic_forecasting,Full Shot,Taxi,CRPS_sum,lower_is_better,Diffusion-TS,0.303,0.303,none
+probabilistic_forecasting,Full Shot,Exchange,CRPS_sum,lower_is_better,TimeDiT (FS),0.005,0.005,bold
+probabilistic_forecasting,Full Shot,Exchange,CRPS_sum,lower_is_better,DLinear,0.011,0.011,none
+probabilistic_forecasting,Full Shot,Exchange,CRPS_sum,lower_is_better,PatchTST,0.026,0.026,none
+probabilistic_forecasting,Full Shot,Exchange,CRPS_sum,lower_is_better,Latent ODE,0.013,0.013,none
+probabilistic_forecasting,Full Shot,Exchange,CRPS_sum,lower_is_better,GPT4TS,0.013,0.013,none
+probabilistic_forecasting,Full Shot,Exchange,CRPS_sum,lower_is_better,TransMAF,0.005,0.005,underline
+probabilistic_forecasting,Full Shot,Exchange,CRPS_sum,lower_is_better,TimeGrad,0.006,0.006,none
+probabilistic_forecasting,Full Shot,Exchange,CRPS_sum,lower_is_better,CSDI,0.007,0.007,none
+probabilistic_forecasting,Full Shot,Exchange,CRPS_sum,lower_is_better,Diffusion-TS,0.009,0.009,none

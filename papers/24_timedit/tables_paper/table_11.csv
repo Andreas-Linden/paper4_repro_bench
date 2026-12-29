@@ -1,0 +1,28 @@
+row_index,dataset,domain,length_raw,length,dimension,frequency
+1,ETTh,Energy,17420,17420,7,1 hour
+2,ETTm,Energy,69680,69680,7,15 min
+3,Weather,Nature,52696,52696,21,10 min
+4,Electricity,Energy,26304,26304,321,1 hour
+5,Air Quality,Nature,9357,9357,13,1 hour
+6,Sine,Synthetic,10000,10000,5,N/A
+7,Stock,Finance,3685,3685,6,1 day
+8,Energy,Energy,19745,19745,28,10 min
+9,MSL,Space,132046,132046,55,1 min
+10,PSM,Cloud,220322,220322,25,1 min
+11,SMAP,Space,562800,562800,25,1 min
+12,SMD,Cloud,1416825,1416825,38,1 min
+13,SWaT,Energy,944920,944920,51,1 second
+14,Requests Minute,Cloud,64800,64800,10,1 min
+15,Function Delay Minute,Cloud,64800,64800,10,1 min
+16,Platform Delay Minute,Cloud,64800,64800,10,1 min
+17,Memory Usage Minute,Cloud,64800,64800,10,1 min
+18,CPU Limit Minute,Cloud,64800,64800,10,1 min
+19,Memory Limit Minute,Cloud,64800,64800,10,1 min
+20,Instances Minute,Cloud,64800,64800,10,1 min
+21,Weather_2,Climate,3001,3001,695,1 day
+22,PEMS_SF,Traffic,4320,4320,852,1 hour
+23,PhysioNet(b),Health Care,-,,7,Irregular
+24,PhysioNet(b),Health Care,-,,7,Irregular
+25,PhysioNet(c),Health Care,-,,7,Irregular
+26,MIMIC-III,Health Care,-,,19,1 day
+27,NASDAQ,Finance,2516,2516,20,Multiresolution

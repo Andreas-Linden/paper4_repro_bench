@@ -1,0 +1,21 @@
+task,setting,dataset,metric,direction,ablation_group,variant,value_raw,value,paper_highlight
+ablation_zero_shot_forecasting,Zero-shot,Solar,CRPS_sum (prose mislabels MSE),lower_is_better,mask_and_physics,TimeDiT,0.424,0.424,bold
+ablation_zero_shot_forecasting,Zero-shot,Solar,CRPS_sum (prose mislabels MSE),lower_is_better,mask_and_physics,w/o Random M.,0.465,0.465,none
+ablation_zero_shot_forecasting,Zero-shot,Solar,CRPS_sum (prose mislabels MSE),lower_is_better,mask_and_physics,w/o Stride M.,0.469,0.469,none
+ablation_zero_shot_forecasting,Zero-shot,Solar,CRPS_sum (prose mislabels MSE),lower_is_better,mask_and_physics,w/o Block M.,0.862,0.862,none
+ablation_zero_shot_forecasting,Zero-shot,Solar,CRPS_sum (prose mislabels MSE),lower_is_better,mask_and_physics,w/o Phys,0.445,0.445,none
+ablation_zero_shot_forecasting,Zero-shot,Electricity,CRPS_sum (prose mislabels MSE),lower_is_better,mask_and_physics,TimeDiT,0.030,0.030,bold
+ablation_zero_shot_forecasting,Zero-shot,Electricity,CRPS_sum (prose mislabels MSE),lower_is_better,mask_and_physics,w/o Random M.,0.035,0.035,none
+ablation_zero_shot_forecasting,Zero-shot,Electricity,CRPS_sum (prose mislabels MSE),lower_is_better,mask_and_physics,w/o Stride M.,0.037,0.037,none
+ablation_zero_shot_forecasting,Zero-shot,Electricity,CRPS_sum (prose mislabels MSE),lower_is_better,mask_and_physics,w/o Block M.,0.101,0.101,none
+ablation_zero_shot_forecasting,Zero-shot,Electricity,CRPS_sum (prose mislabels MSE),lower_is_better,mask_and_physics,w/o Phys,0.033,0.033,none
+ablation_zero_shot_forecasting,Zero-shot,Solar,CRPS_sum (prose mislabels MSE),lower_is_better,attention_and_conditioning,Dual-attention,0.467,0.467,none
+ablation_zero_shot_forecasting,Zero-shot,Solar,CRPS_sum (prose mislabels MSE),lower_is_better,attention_and_conditioning,Channel-wise,0.461,0.461,none
+ablation_zero_shot_forecasting,Zero-shot,Solar,CRPS_sum (prose mislabels MSE),lower_is_better,attention_and_conditioning,Patch Token,0.874,0.874,none
+ablation_zero_shot_forecasting,Zero-shot,Solar,CRPS_sum (prose mislabels MSE),lower_is_better,attention_and_conditioning,Additive,0.677,0.677,none
+ablation_zero_shot_forecasting,Zero-shot,Solar,CRPS_sum (prose mislabels MSE),lower_is_better,attention_and_conditioning,Cross-attention,0.711,0.711,none
+ablation_zero_shot_forecasting,Zero-shot,Electricity,CRPS_sum (prose mislabels MSE),lower_is_better,attention_and_conditioning,Dual-attention,0.037,0.037,none
+ablation_zero_shot_forecasting,Zero-shot,Electricity,CRPS_sum (prose mislabels MSE),lower_is_better,attention_and_conditioning,Channel-wise,0.039,0.039,none
+ablation_zero_shot_forecasting,Zero-shot,Electricity,CRPS_sum (prose mislabels MSE),lower_is_better,attention_and_conditioning,Patch Token,0.145,0.145,none
+ablation_zero_shot_forecasting,Zero-shot,Electricity,CRPS_sum (prose mislabels MSE),lower_is_better,attention_and_conditioning,Additive,0.079,0.079,none
+ablation_zero_shot_forecasting,Zero-shot,Electricity,CRPS_sum (prose mislabels MSE),lower_is_better,attention_and_conditioning,Cross-attention,0.077,0.077,none

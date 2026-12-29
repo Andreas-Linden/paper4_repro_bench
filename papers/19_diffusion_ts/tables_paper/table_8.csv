@@ -1,0 +1,11 @@
+Parameter,Sines,Stocks,ETTh,MuJoCo,Energy,fMRI
+attention heads,4,4,4,4,4,4
+attention head dimension,16,16,16,16,24,24
+encoder layers,1,2,3,3,4,4
+decoder layers,2,2,2,2,3,4
+batch size,128,64,128,128,64,64
+timesteps / sampling steps,500,500,500,1000,1000,1000
+training steps,12000,10000,18000,14000,25000,15000
+model size,"232,177","291,318","350,459","357,214","1,135,144","1,382,290"
+training time,17min,15min,31min,25min,60min,44min
+sampling time (every 2000),23s,26s,31s,50s,65s,72s

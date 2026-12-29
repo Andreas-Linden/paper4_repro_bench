@@ -1,0 +1,6 @@
+Series Group,Image Size,FRED-MD marg↓,FRED-MD class↑,FRED-MD pred↓,NN5 Daily marg↓,NN5 Daily class↑,NN5 Daily pred↓,Energy disc↓,Energy pred↓,MuJoCo disc↓,MuJoCo pred↓
+Short Series,8 x 8,-,-,-,-,-,-,.040,.250,.007,.033
+Short Series,16 x 16,-,-,-,-,-,-,.059,.250,.036,.032
+Long Series,32 x 32,.021,.862,.009,.005,.822,.307,-,-,-,-
+Long Series,64 x 64,.021,1.82,.021,.008,.829,.440,-,-,-,-
+Long Series,128 x 128,.016,1.65,.023,.012,.733,.430,-,-,-,-

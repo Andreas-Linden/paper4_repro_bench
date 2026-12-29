@@ -1,0 +1,14 @@
+Model,Solar Forecasting (168 -> 24; MSE; Lower Better),Mujoco Imputation Missing(70 %) (MSE x 1e-3; Lower Better),Mujoco Imputation Missing(80 %) (MSE x 1e-3; Lower Better)
+GP-copula,9.8e2,--,--
+TransMAF,9.30e2,--,--
+TLAE,6.8e2,--,--
+RNN GRU-D,--,11.34,14.21
+ODE-RNN,--,9.86,12.09
+NeuralCDE,--,8.35,10.71
+Latent-ODE,--,3.00,2.95
+NAOMI,--,1.46,2.32
+NRTSI,--,0.63,1.22
+CSDI,9.0e2,0.24,0.61
+SSSD,5.03e2,0.59,1.00
+Diffusion-TS,3.75e2,0.27,0.32
+FlowTS,2.13e2,0.07,0.14

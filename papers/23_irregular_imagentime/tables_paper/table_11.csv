@@ -1,0 +1,14 @@
+Seq_Len,Section,Hyperparameter,ETTh1,ETTh2,ETTm1,ETTm2,Weather,Energy,Sine,Stock
+96,General,image size,16 x 16,16 x 16,16 x 16,16 x 16,32 x 32,32 x 32,16 x 16,16 x 16
+96,General,learning rate,1e-4,1e-4,1e-4,1e-4,1e-4,1e-4,1e-4,1e-4
+96,General,batch size,32,64,128,128,32,128,128,16
+96,General,teacher forcing rate,0,0,0,0,0,0,0,0.2
+96,DE,embedding(n),16,16,16,16,32,32,16,16
+96,DE,delay(m),6,6,6,6,24,24,6,6
+96,TST,hidden_dim,40,40,40,40,40,40,40,40
+96,TST,n_heads,5,5,5,5,5,5,5,5
+96,TST,num_layers,6,6,6,6,6,6,6,6
+96,Diffusion,U-net channels,128,128,128,128,128,128,128,128
+96,Diffusion,in channels,"[1, 2, 2, 2]","[1, 2, 2, 2]","[1, 2, 2, 2]","[1, 2, 2, 2]","[1, 2, 2, 4]","[1, 2, 2, 4]","[1, 2, 2, 2]","[1, 2, 2, 2]"
+96,Diffusion,attention revolution,"[16, 8, 4, 2]","[16, 8, 4, 2]","[16, 8, 4, 2]","[16, 8, 4, 2]","[32, 16, 8, 4, 2]","[32, 16, 8, 4, 2]","[16, 8, 4, 2]","[16, 8, 4, 2]"
+96,Diffusion,sampling steps,18,18,18,18,18,18,18,18

@@ -1,0 +1,9 @@
+Description / Setting,PTB-XL 248,PTB-XL 1000
+Train size,"69,764","17,441"
+Validation size,"8,772","2,193"
+Test size,"8,812","2,203"
+Training batch,32,4
+Sample length,248,1000
+Sample features,12,12
+Conditional values,198,800
+Target values,52,200

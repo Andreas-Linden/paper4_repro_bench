@@ -1,0 +1,22 @@
+Metric,Direction,Method,Sines,Stocks,ETTh,Mujoco,Energy,fMRI
+Context-FID Score,Lower the Better,Diffusion-TS,0.006±.000,0.147±.025,0.116±.010,0.013±.001,0.089±.024,0.105±.006
+Context-FID Score,Lower the Better,w/o FFT,0.008±.001,0.216±.031,0.219±.021,0.017±.002,0.109±.014,0.189±.003
+Context-FID Score,Lower the Better,w/o Interpretability,0.008±.000,0.181±.029,0.121±.004,0.018±.002,0.105±.020,0.149±.010
+Context-FID Score,Lower the Better,w/o Transformer,0.007±.000,0.254±.024,0.229±.024,0.040±.003,0.496±.088,0.100±.010
+Context-FID Score,Lower the Better,ε-prediction,0.019±.004,0.215±.033,0.265±.008,0.017±.001,0.189±.054,0.190±.003
+Correlational Score,Lower the Better,Diffusion-TS,0.015±.004,0.004±.001,0.049±.008,0.193±.027,0.856±.147,1.411±.042
+Correlational Score,Lower the Better,w/o FFT,0.016±.005,0.005±.005,0.063±.012,0.204±.017,0.891±.023,1.625±.021
+Correlational Score,Lower the Better,w/o Interpretability,0.016±.003,0.010±.007,0.067±.009,0.199±.026,1.013±.088,1.340±.050
+Correlational Score,Lower the Better,w/o Transformer,0.016±.005,0.042±.007,0.055±.005,0.254±.060,2.164±.057,1.061±.041
+Correlational Score,Lower the Better,ε-prediction,0.024±.006,0.007±.006,0.065±.008,0.208±.016,1.111±.114,1.166±.031
+Discriminative Score,Lower the Better,Diffusion-TS,0.006±.007,0.067±.015,0.061±.009,0.008±.002,0.122±.003,0.167±.023
+Discriminative Score,Lower the Better,w/o FFT,0.007±.006,0.127±.019,0.096±.007,0.010±.002,0.135±.004,0.177±.013
+Discriminative Score,Lower the Better,w/o Interpretability,0.009±.006,0.101±.096,0.071±.010,0.021±.014,0.125±.003,0.267±.034
+Discriminative Score,Lower the Better,w/o Transformer,0.010±.007,0.104±.024,0.082±.006,0.039±.014,0.324±.015,0.123±.064
+Discriminative Score,Lower the Better,ε-prediction,0.040±.011,0.131±.014,0.099±.010,0.023±.006,0.197±.001,0.168±.030
+Predictive Score,Lower the Better,Diffusion-TS,0.093±.000,0.036±.000,0.119±.002,0.007±.000,0.250±.000,0.099±.000
+Predictive Score,Lower the Better,w/o FFT,0.093±.000,0.038±.000,0.121±.004,0.008±.001,0.250±.000,0.100±.001
+Predictive Score,Lower the Better,w/o Interpretability,0.093±.000,0.037±.000,0.119±.008,0.008±.001,0.251±.000,0.101±.000
+Predictive Score,Lower the Better,w/o Transformer,0.093±.000,0.036±.000,0.126±.004,0.008±.000,0.319±.006,0.099±.000
+Predictive Score,Lower the Better,ε-prediction,0.097±.000,0.039±.000,0.120±.002,0.008±.001,0.251±.000,0.100±.000
+Predictive Score,Lower the Better,Original,0.094±.001,0.036±.001,0.121±.005,0.007±.001,0.250±.003,0.090±.001

@@ -1,0 +1,9 @@
+Description,Value
+Train size,750
+Test size,100
+Training batch,50
+Sample length,200
+Data set features,207
+Sample features,40
+Conditional values,150
+Target values,50

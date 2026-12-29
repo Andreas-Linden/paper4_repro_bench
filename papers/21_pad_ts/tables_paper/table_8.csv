@@ -1,0 +1,12 @@
+Category,Parameter,Seq_Length,Sines,Stocks,Energy
+DM Pipeline,Target,24,x^0,x^0,x^0
+DM Pipeline,Noise Scheduler,24,Cosine,Cosine,Cosine
+DM Pipeline,Diffusion Step,24,250,250,500
+DM Pipeline,Batch Size,24,64,64,64
+DM Pipeline,Normalization,24,-1 to 1,-1 to 1,-1 to 1
+Model,Optimizer,24,AdamW,AdamW,AdamW
+Model,Num of Heads,24,4,4,4
+Model,α,24,0.0005,0.0008,0.0005
+Model,Hidden Dim,24,128,128,256
+Model,Num of Enc,24,1,1,1
+Model,Num of DiTs,24,3,3,3

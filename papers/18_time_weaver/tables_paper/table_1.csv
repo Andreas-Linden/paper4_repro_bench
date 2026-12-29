@@ -1,0 +1,5 @@
+Dataset,Citation,Horizon,Channels,Categorical_Features,Continuous_Features
+Air Quality,"Chen, 2019",96,6,"12 Stations, 5 years, 12 months, 31 dates, 24 hours, 17 wind directions","Temperature, Pressure, Dew point temperature, Rain levels, Wind speed"
+Traffic,"Hogue, 2019",96,1,"12 holidays, 7 years, 12 months, 31 dates, 24 hours, 11 broad weather descriptions, 38 fine weather descriptions","Temperature, Rain levels, Snow fall levels, Cloud conditions"
+Electricity,"Trindade, 2015",96,1,"370 users, 4 years, 12 months, 31 dates",N.A.
+ECG,"Wagner et al., 2020",1000,8,71 heart disease statements,N.A.

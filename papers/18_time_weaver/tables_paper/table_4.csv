@@ -1,0 +1,5 @@
+Dataset,L_patch,Embedding_Size
+Air Quality,64,128
+ECG,256,256
+Electricity,64,48
+Traffic,64,48

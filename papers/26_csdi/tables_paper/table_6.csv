@@ -1,0 +1,6 @@
+Dataset,feature K,total time step,history steps L_1,prediction steps L_2,test sample,epochs
+solar,137,10392,168,24,7,50
+electricity,370,5833,168,24,7,100
+traffic,963,7009,168,24,7,200
+taxi,1214,1488,48,24,56,300
+wiki,2000,792,90,30,5,300

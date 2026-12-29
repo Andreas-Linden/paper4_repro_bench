@@ -1,0 +1,8 @@
+Design_Parameter,Value
+Embedding size (dmodel),128
+Attention heads (nheads),8
+Self-attention layers,8
+dropout,0.05
+Activation,gelu
+N_patch,2
+Learning Rate,10^-4

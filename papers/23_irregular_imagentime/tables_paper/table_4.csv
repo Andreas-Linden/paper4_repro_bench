@@ -1,0 +1,3 @@
+Dataset,Seq_Len,Metric,Direction,Method,30%,50%,70%
+KDD-Cup,10920,Disc.,↓,KoVAE,0.375,0.410,0.499
+KDD-Cup,10920,Disc.,↓,Ours,0.155,0.288,0.392

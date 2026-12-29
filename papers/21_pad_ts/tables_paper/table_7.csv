@@ -1,0 +1,6 @@
+Metric,Direction,Model,Seq_Length,Eval_Iterations,Sines,Stocks,Energy
+FDDS,↓,PaD-TS,,,0.0003,0.0588,0.0442
+FDDS,↓,w/o Temporal,,,0.0005,1.8838,0.5254
+FDDS,↓,w/o Dimension,,,0.0087,0.0868,0.0533
+FDDS,↓,w/o PAT,,,0.0007,0.2459,0.0816
+FDDS,↓,w/o SSS,,,0.0286,0.0965,0.3626

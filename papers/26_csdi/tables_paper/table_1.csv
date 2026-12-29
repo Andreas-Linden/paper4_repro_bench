@@ -1,0 +1,3 @@
+Phase,Imputation targets (x_0^ta),Conditional observations (x_0^co)
+sampling (imputation),all missing values,all observed values
+training,a subset of the observed values (sampled by a target choice strategy),the remaining observed values

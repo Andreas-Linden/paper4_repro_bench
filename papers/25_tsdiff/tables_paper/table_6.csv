@@ -1,0 +1,13 @@
+Hyperparameter,Value
+Learning rate,1e-3
+Optimizer,Adam
+Batch size,64
+Epochs,1000
+Gradient clipping threshold,0.5
+Residual layers,3
+Residual channels,64
+Time Emb. Dim.,128
+Diffusion steps T,100
+beta scheduler,Linear
+beta_1,0.0001
+beta_100,0.1

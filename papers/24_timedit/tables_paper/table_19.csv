@@ -1,0 +1,13 @@
+task,setting,dataset,metric,direction,variant,value_raw,mean,std,paper_highlight
+ablation_mask_mechanisms,Zero-shot,Solar,CRPS_sum,lower_is_better,TimeDiT,0.457(0.002),0.457,0.002,bold
+ablation_mask_mechanisms,Zero-shot,Solar,CRPS_sum,lower_is_better,w/o Random Mask,0.463(0.002),0.463,0.002,none
+ablation_mask_mechanisms,Zero-shot,Solar,CRPS_sum,lower_is_better,w/o Stride Mask,0.465(0.002),0.465,0.002,none
+ablation_mask_mechanisms,Zero-shot,Solar,CRPS_sum,lower_is_better,w/o Block Mask,0.843(0.005),0.843,0.005,none
+ablation_mask_mechanisms,Zero-shot,Electricity,CRPS_sum,lower_is_better,TimeDiT,0.026(0.001),0.026,0.001,bold
+ablation_mask_mechanisms,Zero-shot,Electricity,CRPS_sum,lower_is_better,w/o Random Mask,0.029(0.001),0.029,0.001,none
+ablation_mask_mechanisms,Zero-shot,Electricity,CRPS_sum,lower_is_better,w/o Stride Mask,0.030(0.001),0.030,0.001,none
+ablation_mask_mechanisms,Zero-shot,Electricity,CRPS_sum,lower_is_better,w/o Block Mask,0.095(0.006),0.095,0.006,none
+ablation_mask_mechanisms,Zero-shot,Traffic,CRPS_sum,lower_is_better,TimeDiT,0.185(0.010),0.185,0.010,bold
+ablation_mask_mechanisms,Zero-shot,Traffic,CRPS_sum,lower_is_better,w/o Random Mask,0.191(0.007),0.191,0.007,none
+ablation_mask_mechanisms,Zero-shot,Traffic,CRPS_sum,lower_is_better,w/o Stride Mask,0.188(0.007),0.188,0.007,none
+ablation_mask_mechanisms,Zero-shot,Traffic,CRPS_sum,lower_is_better,w/o Block Mask,0.201(0.011),0.201,0.011,none

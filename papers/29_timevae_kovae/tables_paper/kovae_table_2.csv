@@ -1,0 +1,13 @@
+Setting,Method,Metric,Direction,Seq_Length,Replicates_Count,Sines,Stocks,Energy,MuJoCo,Shaded_Bold_Columns,Bold_Only_Columns
+Regular,KoVAE (Ours),Predictive score (MAE),↓,Not reported in paper,Not reported in paper,0.093,0.037,0.251,0.038,Sines; Stocks; Energy; MuJoCo,
+Regular,GT-GAN,Predictive score (MAE),↓,Not reported in paper,Not reported in paper,0.097,0.040,0.312,0.055,,
+Regular,TimeVAE,Predictive score (MAE),↓,Not reported in paper,Not reported in paper,0.093,0.037,0.254,0.039,Sines,
+Regular,TimeGAN,Predictive score (MAE),↓,Not reported in paper,Not reported in paper,0.093,0.038,0.273,0.082,,
+Regular,CR-VAE,Predictive score (MAE),↓,Not reported in paper,Not reported in paper,0.143,0.076,0.277,0.050,,
+Regular,RCGAN,Predictive score (MAE),↓,Not reported in paper,Not reported in paper,0.097,0.040,0.292,0.081,,
+Regular,C-RNN-GAN,Predictive score (MAE),↓,Not reported in paper,Not reported in paper,0.127,0.038,0.483,0.055,,
+Regular,T-Forcing,Predictive score (MAE),↓,Not reported in paper,Not reported in paper,0.150,0.038,0.315,0.142,,
+Regular,P-Forcing,Predictive score (MAE),↓,Not reported in paper,Not reported in paper,0.116,0.043,0.303,0.102,,
+Regular,WaveNet,Predictive score (MAE),↓,Not reported in paper,Not reported in paper,0.117,0.042,0.311,0.333,,
+Regular,WaveGAN,Predictive score (MAE),↓,Not reported in paper,Not reported in paper,0.134,0.041,0.307,0.324,,
+Regular,Original,Predictive score (MAE),↓,Not reported in paper,Not reported in paper,0.094,0.036,0.250,0.031,,

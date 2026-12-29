@@ -1,0 +1,11 @@
+Hyperparameter Group,Value,FRED-MD marg↓,FRED-MD class↑,FRED-MD pred↓,NN5 Daily marg↓,NN5 Daily class↑,NN5 Daily pred↓,Energy disc↓,Energy pred↑,MuJoCo disc↓,MuJoCo pred↑
+Diffusion Sampling Steps,18,.021,.862,.009,.005,.822,.307,.040,.250,.007,.033
+Diffusion Sampling Steps,36,.015,1.33,.020,.009,.829,.399,.052,.250,.017,.032
+Diffusion Sampling Steps,72,.017,1.36,.022,.009,.836,.395,.057,.250,.025,.031
+Diffusion Sampling Steps,144,.018,1.32,.024,.010,.836,.397,.058,.250,.025,.030
+Batch Size,16,.022,1.41,.023,.009,.804,.403,.060,.250,.012,.032
+Batch Size,32,.018,1.31,.021,.010,.850,.396,.059,.250,.009,.032
+Batch Size,64,.019,1.32,.021,.009,.842,.394,.050,.250,.019,.032
+Learning Rate,10^-3,.019,1.02,.025,.012,.827,.415,.499,.252,.256,.043
+Learning Rate,10^-4,.021,1.54,.024,.010,.813,.401,.065,.249,.007,.033
+Learning Rate,10^-5,.021,1.16,.025,.007,1.01,.421,.056,.250,.020,.031

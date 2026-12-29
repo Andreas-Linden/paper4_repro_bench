@@ -1,0 +1,8 @@
+Property,"C-RNN-GAN [4]","RCGAN [5]","T-Forcing [16, 17]","P-Forcing [2]","TimeGAN (Ours)"
+Stochastic,✓,✓,,,✓
+Open-loop,✓,,✓,✓,✓
+Adversarial loss,✓,✓,,✓,✓
+Supervised loss,,,✓,✓,✓
+Discrete features,,,,✓,✓
+Embedding space,,,,,✓
+Mixed-variables,,,,,✓

@@ -1,0 +1,13 @@
+Setting,Method,Metric,Direction,Seq_Length,Replicates_Count,Sines,Stocks,Energy,MuJoCo,Shaded_Bold_Columns,Bold_Only_Columns
+Regular,KoVAE (Ours),"Discriminative score (|0.5 - acc|, mean ± SD)",↓,Not reported in paper,Not reported in paper,.005±.003,.009±.006,.143±.011,.076±.017,Sines; Stocks; Energy; MuJoCo,
+Regular,GT-GAN,"Discriminative score (|0.5 - acc|, mean ± SD)",↓,Not reported in paper,Not reported in paper,.012±.014,.077±.031,.221±.068,.245±.029,,
+Regular,TimeGAN,"Discriminative score (|0.5 - acc|, mean ± SD)",↓,Not reported in paper,Not reported in paper,.011±.008,.102±.021,.236±.012,.409±.028,,
+Regular,TimeVAE,"Discriminative score (|0.5 - acc|, mean ± SD)",↓,Not reported in paper,Not reported in paper,.016±.010,.036±.033,.323±.029,.224±.026,,
+Regular,CR-VAE,"Discriminative score (|0.5 - acc|, mean ± SD)",↓,Not reported in paper,Not reported in paper,.342±.157,.320±.095,.475±.054,.464±.012,,
+Regular,RCGAN,"Discriminative score (|0.5 - acc|, mean ± SD)",↓,Not reported in paper,Not reported in paper,.022±.008,.196±.027,.336±.017,.436±.012,,
+Regular,C-RNN-GAN,"Discriminative score (|0.5 - acc|, mean ± SD)",↓,Not reported in paper,Not reported in paper,.229±.040,.399±.028,.499±.001,.412±.095,,
+Regular,T-Forcing,"Discriminative score (|0.5 - acc|, mean ± SD)",↓,Not reported in paper,Not reported in paper,.495±.001,.226±.035,.483±.004,.499±.000,,
+Regular,P-Forcing,"Discriminative score (|0.5 - acc|, mean ± SD)",↓,Not reported in paper,Not reported in paper,.430±.227,.257±.026,.412±.006,.500±.000,,
+Regular,WaveNet,"Discriminative score (|0.5 - acc|, mean ± SD)",↓,Not reported in paper,Not reported in paper,.158±.011,.232±.028,.397±.010,.385±.025,,
+Regular,WaveGAN,"Discriminative score (|0.5 - acc|, mean ± SD)",↓,Not reported in paper,Not reported in paper,.277±.013,.217±.022,.363±.012,.357±.017,,
+Regular,RI,Relative improvement over 2nd best (%),↑,Not reported in paper,Not reported in paper,54.54%,75.00%,35.29%,66.07%,,Sines; Stocks; Energy; MuJoCo

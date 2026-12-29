@@ -1,0 +1,7 @@
+Dataset,# of Samples,dim,Link,Hyperlink Target
+Sines,10000,5,https://github.com/jsyoon0823/TimeGAN,https://github.com/jsyoon0823/TimeGAN
+Stocks,3773,6,https://finance.yahoo.com/quote/GOOG,https://finance.yahoo.com/quote/GOOG/history?p=GOOG
+ETTh(1),17420,7,https://github.com/zhouhaoyi/ETDataset,https://github.com/zhouhaoyi/ETDataset
+MuJoCo,10000,14,https://github.com/deepmind/dm_control,https://github.com/google-deepmind/dm_control
+Energy,19711,28,https://archive.ics.uci.edu/ml/datasets,https://archive.ics.uci.edu/ml/datasets/Appliances+energy+prediction
+fMRI,10000,50,https://www.fmrib.ox.ac.uk/datasets,https://www.fmrib.ox.ac.uk/datasets/netsim/

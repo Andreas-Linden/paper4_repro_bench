@@ -1,0 +1,9 @@
+Dataset,GluonTS Name,Train Size,Test Size,Domain,Freq.,Median Seq. Length,Context Length,Prediction Length
+Solar,solar_nips,137,959,R+,H,7009,336,24
+Electricity,electricity_nips,370,2590,R+,H,5833,336,24
+Traffic,traffic_nips,963,6741,"(0,1)",H,4001,336,24
+Exchange,exchange_rate_nips,8,40,R+,D,6071,360,30
+M4,m4_hourly,414,414,N,H,960,312,48
+KDDCup,kdd_cup_2018_without_missing,270,270,N,H,10850,312,48
+UberTLC,uber_tlc_hourly,262,262,N,H,4320,336,24
+Wikipedia,wiki2000_nips,2000,10000,N,D,792,360,30

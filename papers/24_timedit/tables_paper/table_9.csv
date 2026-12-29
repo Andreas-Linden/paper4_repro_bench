@@ -1,0 +1,4 @@
+task,model,metric,unit,direction,value_raw,seconds
+inference_efficiency,Diffusion-TS,Inference Time,mm:ss,lower_is_better,00:06,6
+inference_efficiency,CSDI,Inference Time,mm:ss,lower_is_better,00:02,2
+inference_efficiency,TimeDiT,Inference Time,mm:ss,lower_is_better,00:01,1

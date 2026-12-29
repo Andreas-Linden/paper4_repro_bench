@@ -1,0 +1,7 @@
+task,setting,dataset,metric,direction,variant,value_raw,mean,std,paper_highlight
+ablation_prediction_target,Zero-shot,Solar,CRPS_sum,lower_is_better,TimeDiT,0.457(0.002),0.457,0.002,none
+ablation_prediction_target,Zero-shot,Solar,CRPS_sum,lower_is_better,Predict the input,0.462(0.003),0.462,0.003,none
+ablation_prediction_target,Zero-shot,Electricity,CRPS_sum,lower_is_better,TimeDiT,0.026(0.001),0.026,0.001,none
+ablation_prediction_target,Zero-shot,Electricity,CRPS_sum,lower_is_better,Predict the input,0.037(0.002),0.037,0.002,none
+ablation_prediction_target,Zero-shot,Traffic,CRPS_sum,lower_is_better,TimeDiT,0.185(0.010),0.185,0.010,none
+ablation_prediction_target,Zero-shot,Traffic,CRPS_sum,lower_is_better,Predict the input,0.199(0.007),0.199,0.007,none

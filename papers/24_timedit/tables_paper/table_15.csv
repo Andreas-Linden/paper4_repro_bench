@@ -1,0 +1,49 @@
+task,setting,train_fraction,dataset,metric,direction,model,value_raw,mean,std,paper_highlight
+limited_synthetic_generation,few_shot_0.05,0.05,Sine,Discriminative Score,lower_is_better,TimeGAN,0.120(0.043),0.120,0.043,none
+limited_synthetic_generation,few_shot_0.05,0.05,Air Quality,Discriminative Score,lower_is_better,TimeGAN,0.500(0.003),0.500,0.003,none
+limited_synthetic_generation,few_shot_0.05,0.05,Energy,Discriminative Score,lower_is_better,TimeGAN,0.500(0.000),0.500,0.000,none
+limited_synthetic_generation,few_shot_0.1,0.1,Sine,Discriminative Score,lower_is_better,TimeGAN,0.067(0.028),0.067,0.028,none
+limited_synthetic_generation,few_shot_0.1,0.1,Air Quality,Discriminative Score,lower_is_better,TimeGAN,0.492(0.003),0.492,0.003,none
+limited_synthetic_generation,few_shot_0.1,0.1,Energy,Discriminative Score,lower_is_better,TimeGAN,0.500(0.000),0.500,0.000,none
+limited_synthetic_generation,few_shot_0.05,0.05,Sine,Discriminative Score,lower_is_better,TimeVAE,0.220(0.224),0.220,0.224,none
+limited_synthetic_generation,few_shot_0.05,0.05,Air Quality,Discriminative Score,lower_is_better,TimeVAE,0.498(0.001),0.498,0.001,none
+limited_synthetic_generation,few_shot_0.05,0.05,Energy,Discriminative Score,lower_is_better,TimeVAE,0.500(0.000),0.500,0.000,none
+limited_synthetic_generation,few_shot_0.1,0.1,Sine,Discriminative Score,lower_is_better,TimeVAE,0.499(0.002),0.499,0.002,none
+limited_synthetic_generation,few_shot_0.1,0.1,Air Quality,Discriminative Score,lower_is_better,TimeVAE,0.495(0.002),0.495,0.002,none
+limited_synthetic_generation,few_shot_0.1,0.1,Energy,Discriminative Score,lower_is_better,TimeVAE,0.499(0.001),0.499,0.001,none
+limited_synthetic_generation,few_shot_0.05,0.05,Sine,Discriminative Score,lower_is_better,Diffusion-TS,0.037(0.013),0.037,0.013,none
+limited_synthetic_generation,few_shot_0.05,0.05,Air Quality,Discriminative Score,lower_is_better,Diffusion-TS,0.496(0.003),0.496,0.003,none
+limited_synthetic_generation,few_shot_0.05,0.05,Energy,Discriminative Score,lower_is_better,Diffusion-TS,0.498(0.005),0.498,0.005,none
+limited_synthetic_generation,few_shot_0.1,0.1,Sine,Discriminative Score,lower_is_better,Diffusion-TS,0.031(0.012),0.031,0.012,none
+limited_synthetic_generation,few_shot_0.1,0.1,Air Quality,Discriminative Score,lower_is_better,Diffusion-TS,0.494(0.001),0.494,0.001,none
+limited_synthetic_generation,few_shot_0.1,0.1,Energy,Discriminative Score,lower_is_better,Diffusion-TS,0.494(0.011),0.494,0.011,none
+limited_synthetic_generation,few_shot_0.05,0.05,Sine,Discriminative Score,lower_is_better,TimeDiT,0.031(0.007),0.031,0.007,bold
+limited_synthetic_generation,few_shot_0.05,0.05,Air Quality,Discriminative Score,lower_is_better,TimeDiT,0.456(0.003),0.456,0.003,bold
+limited_synthetic_generation,few_shot_0.05,0.05,Energy,Discriminative Score,lower_is_better,TimeDiT,0.472(0.000),0.472,0.000,bold
+limited_synthetic_generation,few_shot_0.1,0.1,Sine,Discriminative Score,lower_is_better,TimeDiT,0.030(0.009),0.030,0.009,bold
+limited_synthetic_generation,few_shot_0.1,0.1,Air Quality,Discriminative Score,lower_is_better,TimeDiT,0.437(0.004),0.437,0.004,bold
+limited_synthetic_generation,few_shot_0.1,0.1,Energy,Discriminative Score,lower_is_better,TimeDiT,0.447(0.002),0.447,0.002,bold
+limited_synthetic_generation,few_shot_0.05,0.05,Sine,Predictive Score,lower_is_better,TimeGAN,0.231(0.007),0.231,0.007,none
+limited_synthetic_generation,few_shot_0.05,0.05,Air Quality,Predictive Score,lower_is_better,TimeGAN,0.148(0.029),0.148,0.029,none
+limited_synthetic_generation,few_shot_0.05,0.05,Energy,Predictive Score,lower_is_better,TimeGAN,0.308(0.006),0.308,0.006,none
+limited_synthetic_generation,few_shot_0.1,0.1,Sine,Predictive Score,lower_is_better,TimeGAN,0.200(0.002),0.200,0.002,none
+limited_synthetic_generation,few_shot_0.1,0.1,Air Quality,Predictive Score,lower_is_better,TimeGAN,0.130(0.029),0.130,0.029,none
+limited_synthetic_generation,few_shot_0.1,0.1,Energy,Predictive Score,lower_is_better,TimeGAN,0.302(0.004),0.302,0.004,none
+limited_synthetic_generation,few_shot_0.05,0.05,Sine,Predictive Score,lower_is_better,TimeVAE,0.251(0.003),0.251,0.003,none
+limited_synthetic_generation,few_shot_0.05,0.05,Air Quality,Predictive Score,lower_is_better,TimeVAE,0.328(0.008),0.328,0.008,none
+limited_synthetic_generation,few_shot_0.05,0.05,Energy,Predictive Score,lower_is_better,TimeVAE,0.296(0.001),0.296,0.001,bold
+limited_synthetic_generation,few_shot_0.1,0.1,Sine,Predictive Score,lower_is_better,TimeVAE,0.238(0.002),0.238,0.002,none
+limited_synthetic_generation,few_shot_0.1,0.1,Air Quality,Predictive Score,lower_is_better,TimeVAE,0.308(0.014),0.308,0.014,none
+limited_synthetic_generation,few_shot_0.1,0.1,Energy,Predictive Score,lower_is_better,TimeVAE,0.288(0.001),0.288,0.001,bold
+limited_synthetic_generation,few_shot_0.05,0.05,Sine,Predictive Score,lower_is_better,Diffusion-TS,0.196(0.003),0.196,0.003,none
+limited_synthetic_generation,few_shot_0.05,0.05,Air Quality,Predictive Score,lower_is_better,Diffusion-TS,0.111(0.004),0.111,0.004,none
+limited_synthetic_generation,few_shot_0.05,0.05,Energy,Predictive Score,lower_is_better,Diffusion-TS,0.333(0.018),0.333,0.018,none
+limited_synthetic_generation,few_shot_0.1,0.1,Sine,Predictive Score,lower_is_better,Diffusion-TS,0.188(0.001),0.188,0.001,none
+limited_synthetic_generation,few_shot_0.1,0.1,Air Quality,Predictive Score,lower_is_better,Diffusion-TS,0.102(0.010),0.102,0.010,none
+limited_synthetic_generation,few_shot_0.1,0.1,Energy,Predictive Score,lower_is_better,Diffusion-TS,0.340(0.019),0.340,0.019,none
+limited_synthetic_generation,few_shot_0.05,0.05,Sine,Predictive Score,lower_is_better,TimeDiT,0.194(0.001),0.194,0.001,bold
+limited_synthetic_generation,few_shot_0.05,0.05,Air Quality,Predictive Score,lower_is_better,TimeDiT,0.089(0.005),0.089,0.005,bold
+limited_synthetic_generation,few_shot_0.05,0.05,Energy,Predictive Score,lower_is_better,TimeDiT,0.335(0.008),0.335,0.008,none
+limited_synthetic_generation,few_shot_0.1,0.1,Sine,Predictive Score,lower_is_better,TimeDiT,0.192(0.000),0.192,0.000,bold
+limited_synthetic_generation,few_shot_0.1,0.1,Air Quality,Predictive Score,lower_is_better,TimeDiT,0.070(0.007),0.070,0.007,bold
+limited_synthetic_generation,few_shot_0.1,0.1,Energy,Predictive Score,lower_is_better,TimeDiT,0.318(0.005),0.318,0.005,none

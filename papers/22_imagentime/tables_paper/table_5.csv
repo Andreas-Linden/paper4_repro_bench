@@ -1,0 +1,5 @@
+Transform,Energy disc↓,Energy pred↓,MuJoCo disc↓,MuJoCo pred↓,FRED-MD marg↓,FRED-MD class↑,FRED-MD pred↓,NN5 Daily marg↓,NN5 Daily class↑,NN5 Daily pred↓
+Folding,.074,.250,.017,.031,.012,1.67,.021,.010,.776,.436
+GAF,.349,.269,.049,.034,-,-,-,-,-,-
+DE,.040,.250,.007,.033,.017,1.65,.021,.007,.871,.394
+STFT,.271,.256,.071,.033,.021,.862,.009,.005,.822,.307

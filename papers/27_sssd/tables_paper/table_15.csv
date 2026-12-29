@@ -1,0 +1,14 @@
+Hyperparameter,Value
+Residual layers,36
+Residual channels,256
+Skip channels,256
+Diffusion embedding dim. 1,128
+Diffusion embedding dim. 2,512
+Diffusion embedding dim. 3,512
+Schedule,Linear
+Diffusion steps T,200
+B_0,0.0001
+B_1,0.02
+Optimizer,Adam
+Loss function,MSE
+Learning rate,2e-4

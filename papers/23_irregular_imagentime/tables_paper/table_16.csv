@@ -1,0 +1,3 @@
+Metric,Direction,Model,30%_Energy,30%_Weather,30%_Stocks,50%_ETTh1,50%_ETTm2,50%_Sine,70%_ETTh1,70%_ETTm2,70%_Sine
+Wass.,↓,KoVAE,3.97,7.64,5.53,4.78,5.92,6.25,3.38,4.37,12.07
+Wass.,↓,Ours,1.08,2.85,1.68,1.62,1.84,1.50,1.33,2.39,2.42

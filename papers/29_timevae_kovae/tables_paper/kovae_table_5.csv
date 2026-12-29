@@ -1,0 +1,5 @@
+Method,Metric,Direction,Hardware_Software,Sines,Stocks,Energy,MuJoCo,Shaded_Bold_Columns,Bold_Only_Columns
+KoVAE (Ours),# Parameters,↓,NVIDIA RTX 3090; CentOS Linux 7 (Core); Python 3.9.16,"32,929","33,410","230,860","195,902",Sines; Stocks,
+KoVAE (Ours),Wall Clock Time,↓,NVIDIA RTX 3090; CentOS Linux 7 (Core); Python 3.9.16,2h 49m,2h 49m,5h 16m,3h 46m,Sines; Stocks; Energy; MuJoCo,
+GT-GAN,# Parameters,↓,NVIDIA RTX 3090; CentOS Linux 7 (Core); Python 3.9.16,"41,913","41,776","57,104","47,346",Energy; MuJoCo,
+GT-GAN,Wall Clock Time,↓,NVIDIA RTX 3090; CentOS Linux 7 (Core); Python 3.9.16,10h 12m,12h 20m,10h 39m,13h 12m,,

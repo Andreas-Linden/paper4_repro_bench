@@ -1,0 +1,3 @@
+Models/Datasets,KDD Marginal↓,KDD Classifier↑,KDD Predictor↓,NN Daily Marginal↓,NN Daily Classifier↑,NN Daily Predictor↓,Stocks Disc↓,Stocks Pred↓
+Style GAN,0.020,0.001,0.233,0.020,0.091,2.100,0.276,0.042
+NVAE,0.008,0.031,0.107,0.020,0.089,0.600,0.081,0.049

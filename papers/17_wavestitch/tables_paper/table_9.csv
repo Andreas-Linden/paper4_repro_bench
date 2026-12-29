@@ -1,0 +1,16 @@
+Dataset,Dataset_Label_Verbatim,Test_Seq_Length,Window_Length,Missingness_Ratio,Model,Metric,Direction,Trials,Reported_Mean_SD,Mean,SD
+MT,MT,7949,32,25%,WaveStitch,MSE,↓,5,0.092 ± 0.003,0.092,0.003
+MT,MT,7949,32,50%,WaveStitch,MSE,↓,5,0.104 ± 0.002,0.104,0.002
+MT,MT,7949,32,75%,WaveStitch,MSE,↓,5,0.137 ± 0.003,0.137,0.003
+BQ,BAQ,8496,32,25%,WaveStitch,MSE,↓,5,0.146 ± 0.004,0.146,0.004
+BQ,BAQ,8496,32,50%,WaveStitch,MSE,↓,5,0.167 ± 0.003,0.167,0.003
+BQ,BAQ,8496,32,75%,WaveStitch,MSE,↓,5,0.295 ± 0.005,0.295,0.005
+RS,RS,1757,32,25%,WaveStitch,MSE,↓,5,0.233 ± 0.007,0.233,0.007
+RS,RS,1757,32,50%,WaveStitch,MSE,↓,5,0.271 ± 0.008,0.271,0.008
+RS,RS,1757,32,75%,WaveStitch,MSE,↓,5,0.351 ± 0.008,0.351,0.008
+PE,PE,12819,32,25%,WaveStitch,MSE,↓,5,0.004 ± 0.000,0.004,0.000
+PE,PE,12819,32,50%,WaveStitch,MSE,↓,5,0.009 ± 0.000,0.009,0.000
+PE,PE,12819,32,75%,WaveStitch,MSE,↓,5,0.030 ± 0.001,0.030,0.001
+AT,AT,1232,32,25%,WaveStitch,MSE,↓,5,0.141 ± 0.003,0.141,0.003
+AT,AT,1232,32,50%,WaveStitch,MSE,↓,5,0.140 ± 0.003,0.140,0.003
+AT,AT,1232,32,75%,WaveStitch,MSE,↓,5,0.138 ± 0.005,0.138,0.005

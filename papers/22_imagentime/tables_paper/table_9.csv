@@ -1,0 +1,11 @@
+Section,Hyperparameter,ETTh1,ETTh2,ETTm1,ETTm2,Physionet,USHCN,Traffic,KDD-Cup
+General,image size,32 × 32,32 × 32,32 × 32,32 × 32,32 × 32,32 × 32,144,128
+General,learning rate,10^-4,10^-4,10^-5,30^-5,10^-5,10^-4,10^-4,10^-4
+General,batch size,32,32,16,64,8,8,8,8
+DE,embedding(n),32,32,32,32,32,32,144,128
+DE,delay(m),3,3,3,3,30,30,122,86
+STFT,n_fft,-,-,-,-,-,-,-,-
+STFT,hop_length,-,-,-,-,-,-,-,-
+Diffusion,U-net channels,128,128,64,128,128,128,128,128
+Diffusion,in channels,"[1, 2, 2, 2]","[1, 2, 2, 4]","[1, 2, 4, 8]","[1, 2, 4, 8]","[1, 2, 4, 4]","[1, 2, 4, 4]","[1, 2, 4, 4]","[1, 2, 4, 4]"
+Diffusion,sampling steps,18,18,18,18,18,18,36,36

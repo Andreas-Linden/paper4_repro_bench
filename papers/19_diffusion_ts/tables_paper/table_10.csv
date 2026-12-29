@@ -1,0 +1,6 @@
+Model,70% Missing,80% Missing,90% Missing
+Residual,0.51(1),0.59(7),0.85(10)
+Residual+Season,0.45(5),0.52(3),0.77(9)
+Residual+Trend,0.46(2),0.50(5),0.80(7)
+Season+Trend,0.63(3),1.05(6),1.42(10)
+Diffusion-TS,0.37(3),0.43(3),0.73(12)

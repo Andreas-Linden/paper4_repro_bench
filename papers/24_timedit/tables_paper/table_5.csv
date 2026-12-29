@@ -1,0 +1,37 @@
+task,setting,dataset,metric,direction,model,value_raw,value,paper_highlight
+anomaly_detection,In-domain,MSL,F1 (%),higher_is_better,TimeDiT,89.33,89.33,bold
+anomaly_detection,In-domain,MSL,F1 (%),higher_is_better,TimeMixer,81.95,81.95,none
+anomaly_detection,In-domain,MSL,F1 (%),higher_is_better,iTrans.,72.54,72.54,none
+anomaly_detection,In-domain,MSL,F1 (%),higher_is_better,GPT4TS,82.45,82.45,none
+anomaly_detection,In-domain,MSL,F1 (%),higher_is_better,TimesNet,81.84,81.84,none
+anomaly_detection,In-domain,MSL,F1 (%),higher_is_better,PatchTS.,78.70,78.70,none
+anomaly_detection,In-domain,SMAP,F1 (%),higher_is_better,TimeDiT,95.91,95.91,bold
+anomaly_detection,In-domain,SMAP,F1 (%),higher_is_better,TimeMixer,67.63,67.63,none
+anomaly_detection,In-domain,SMAP,F1 (%),higher_is_better,iTrans.,66.76,66.76,none
+anomaly_detection,In-domain,SMAP,F1 (%),higher_is_better,GPT4TS,72.88,72.88,underline
+anomaly_detection,In-domain,SMAP,F1 (%),higher_is_better,TimesNet,69.39,69.39,none
+anomaly_detection,In-domain,SMAP,F1 (%),higher_is_better,PatchTS.,68.82,68.82,none
+anomaly_detection,In-domain,SWaT,F1 (%),higher_is_better,TimeDiT,96.46,96.46,bold
+anomaly_detection,In-domain,SWaT,F1 (%),higher_is_better,TimeMixer,88.84,88.84,none
+anomaly_detection,In-domain,SWaT,F1 (%),higher_is_better,iTrans.,92.63,92.63,none
+anomaly_detection,In-domain,SWaT,F1 (%),higher_is_better,GPT4TS,94.23,94.23,underline
+anomaly_detection,In-domain,SWaT,F1 (%),higher_is_better,TimesNet,93.02,93.02,none
+anomaly_detection,In-domain,SWaT,F1 (%),higher_is_better,PatchTS.,85.72,85.72,none
+anomaly_detection,In-domain,SMD,F1 (%),higher_is_better,TimeDiT,83.28,83.28,none
+anomaly_detection,In-domain,SMD,F1 (%),higher_is_better,TimeMixer,78.33,78.33,none
+anomaly_detection,In-domain,SMD,F1 (%),higher_is_better,iTrans.,82.08,82.08,none
+anomaly_detection,In-domain,SMD,F1 (%),higher_is_better,GPT4TS,86.89,86.89,bold
+anomaly_detection,In-domain,SMD,F1 (%),higher_is_better,TimesNet,84.61,84.61,none
+anomaly_detection,In-domain,SMD,F1 (%),higher_is_better,PatchTS.,84.62,84.62,none
+anomaly_detection,In-domain,PSM,F1 (%),higher_is_better,TimeDiT,97.57,97.57,bold
+anomaly_detection,In-domain,PSM,F1 (%),higher_is_better,TimeMixer,93.11,93.11,none
+anomaly_detection,In-domain,PSM,F1 (%),higher_is_better,iTrans.,95.32,95.32,none
+anomaly_detection,In-domain,PSM,F1 (%),higher_is_better,GPT4TS,97.13,97.13,none
+anomaly_detection,In-domain,PSM,F1 (%),higher_is_better,TimesNet,97.34,97.34,underline
+anomaly_detection,In-domain,PSM,F1 (%),higher_is_better,PatchTS.,96.08,96.08,none
+anomaly_detection,In-domain,ALL (Summary),1st Pl Count,higher_is_better,TimeDiT,4,4,none
+anomaly_detection,In-domain,ALL (Summary),1st Pl Count,higher_is_better,TimeMixer,0,0,none
+anomaly_detection,In-domain,ALL (Summary),1st Pl Count,higher_is_better,iTrans.,0,0,none
+anomaly_detection,In-domain,ALL (Summary),1st Pl Count,higher_is_better,GPT4TS,1,1,none
+anomaly_detection,In-domain,ALL (Summary),1st Pl Count,higher_is_better,TimesNet,0,0,none
+anomaly_detection,In-domain,ALL (Summary),1st Pl Count,higher_is_better,PatchTS.,0,0,none

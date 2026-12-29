@@ -1,0 +1,9 @@
+Metric,Direction,Seeds,Approach,Air Quality,ECG,Traffic,Electricity
+J-FTSD,↓,3,"WaveGAN (Donahue et al., 2019)",14.25±0.79,9.55±0.01,25.69±0.01,7.82±0.002
+J-FTSD,↓,3,"Pulse2Pulse (Thambawita et al., 2021)",22.07±0.02,13.49±0.04,17.70±0.002,2.8±0.01
+J-FTSD,↓,3,Time Weaver-CSDI,2.2±0.07,7.25±0.09,0.53±0.01,0.6±0.003
+J-FTSD,↓,3,Time Weaver-SSSD,8.61±0.18,5.43±0.1,0.36±0.03,1.19±0.008
+TSTR,↑,3,"WaveGAN (Donahue et al., 2019)",0.61±0.01,0.65±0.001,0.54±0.01,0.57±0.007
+TSTR,↑,3,"Pulse2Pulse (Thambawita et al., 2021)",0.60±0.002,0.63±0.03,0.52±0.03,0.71±0.004
+TSTR,↑,3,Time Weaver-CSDI,0.77±0.01,0.83±0.001,0.66±0.06,0.78±0.001
+TSTR,↑,3,Time Weaver-SSSD,0.63±0.02,0.85±0.007,0.65±0.07,0.77±0.001

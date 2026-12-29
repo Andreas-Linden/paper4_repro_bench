@@ -1,0 +1,254 @@
+task,setting,dataset,metric,direction,model,value_raw,value,paper_highlight
+practical_forecasting,Full-shot,Air Quality,MAE,lower_is_better,DLinear,0.683,0.683,none
+practical_forecasting,Full-shot,Air Quality,MSE,lower_is_better,DLinear,0.685,0.685,none
+practical_forecasting,Full-shot,MIMIC-III,MAE,lower_is_better,DLinear,0.786,0.786,none
+practical_forecasting,Full-shot,MIMIC-III,MSE,lower_is_better,DLinear,1.000,1.000,none
+practical_forecasting,Full-shot,PhysioNet(a),MAE,lower_is_better,DLinear,0.686,0.686,none
+practical_forecasting,Full-shot,PhysioNet(a),MSE,lower_is_better,DLinear,0.758,0.758,none
+practical_forecasting,Full-shot,PhysioNet(b),MAE,lower_is_better,DLinear,0.733,0.733,none
+practical_forecasting,Full-shot,PhysioNet(b),MSE,lower_is_better,DLinear,0.922,0.922,none
+practical_forecasting,Full-shot,PhysioNet(c),MAE,lower_is_better,DLinear,0.715,0.715,none
+practical_forecasting,Full-shot,PhysioNet(c),MSE,lower_is_better,DLinear,0.813,0.813,none
+practical_forecasting,Full-shot,NASDAQ,MAE,lower_is_better,DLinear,2.715,2.715,none
+practical_forecasting,Full-shot,NASDAQ,MSE,lower_is_better,DLinear,8.137,8.137,none
+practical_forecasting,Full-shot,Air Quality,MAE,lower_is_better,Neural ODE,0.678,0.678,none
+practical_forecasting,Full-shot,Air Quality,MSE,lower_is_better,Neural ODE,0.679,0.679,none
+practical_forecasting,Full-shot,MIMIC-III,MAE,lower_is_better,Neural ODE,0.784,0.784,none
+practical_forecasting,Full-shot,MIMIC-III,MSE,lower_is_better,Neural ODE,0.999,0.999,none
+practical_forecasting,Full-shot,PhysioNet(a),MAE,lower_is_better,Neural ODE,0.685,0.685,none
+practical_forecasting,Full-shot,PhysioNet(a),MSE,lower_is_better,Neural ODE,0.756,0.756,none
+practical_forecasting,Full-shot,PhysioNet(b),MAE,lower_is_better,Neural ODE,0.732,0.732,none
+practical_forecasting,Full-shot,PhysioNet(b),MSE,lower_is_better,Neural ODE,0.918,0.918,none
+practical_forecasting,Full-shot,PhysioNet(c),MAE,lower_is_better,Neural ODE,0.713,0.713,none
+practical_forecasting,Full-shot,PhysioNet(c),MSE,lower_is_better,Neural ODE,0.811,0.811,none
+practical_forecasting,Full-shot,NASDAQ,MAE,lower_is_better,Neural ODE,3.227,3.227,none
+practical_forecasting,Full-shot,NASDAQ,MSE,lower_is_better,Neural ODE,11.155,11.155,none
+practical_forecasting,Full-shot,Air Quality,MAE,lower_is_better,Neural CDE,0.683,0.683,none
+practical_forecasting,Full-shot,Air Quality,MSE,lower_is_better,Neural CDE,0.685,0.685,none
+practical_forecasting,Full-shot,MIMIC-III,MAE,lower_is_better,Neural CDE,0.787,0.787,none
+practical_forecasting,Full-shot,MIMIC-III,MSE,lower_is_better,Neural CDE,1.002,1.002,none
+practical_forecasting,Full-shot,PhysioNet(a),MAE,lower_is_better,Neural CDE,0.688,0.688,none
+practical_forecasting,Full-shot,PhysioNet(a),MSE,lower_is_better,Neural CDE,0.754,0.754,none
+practical_forecasting,Full-shot,PhysioNet(b),MAE,lower_is_better,Neural CDE,0.733,0.733,none
+practical_forecasting,Full-shot,PhysioNet(b),MSE,lower_is_better,Neural CDE,0.921,0.921,none
+practical_forecasting,Full-shot,PhysioNet(c),MAE,lower_is_better,Neural CDE,0.713,0.713,none
+practical_forecasting,Full-shot,PhysioNet(c),MSE,lower_is_better,Neural CDE,0.814,0.814,none
+practical_forecasting,Full-shot,NASDAQ,MAE,lower_is_better,Neural CDE,3.319,3.319,none
+practical_forecasting,Full-shot,NASDAQ,MSE,lower_is_better,Neural CDE,11.816,11.816,none
+practical_forecasting,Full-shot,Air Quality,MAE,lower_is_better,PatchTST,0.685,0.685,none
+practical_forecasting,Full-shot,Air Quality,MSE,lower_is_better,PatchTST,0.683,0.683,none
+practical_forecasting,Full-shot,MIMIC-III,MAE,lower_is_better,PatchTST,0.778,0.778,none
+practical_forecasting,Full-shot,MIMIC-III,MSE,lower_is_better,PatchTST,0.987,0.987,none
+practical_forecasting,Full-shot,PhysioNet(a),MAE,lower_is_better,PatchTST,0.699,0.699,none
+practical_forecasting,Full-shot,PhysioNet(a),MSE,lower_is_better,PatchTST,0.780,0.780,none
+practical_forecasting,Full-shot,PhysioNet(b),MAE,lower_is_better,PatchTST,0.733,0.733,none
+practical_forecasting,Full-shot,PhysioNet(b),MSE,lower_is_better,PatchTST,0.932,0.932,none
+practical_forecasting,Full-shot,PhysioNet(c),MAE,lower_is_better,PatchTST,0.714,0.714,none
+practical_forecasting,Full-shot,PhysioNet(c),MSE,lower_is_better,PatchTST,0.802,0.802,none
+practical_forecasting,Full-shot,NASDAQ,MAE,lower_is_better,PatchTST,3.182,3.182,none
+practical_forecasting,Full-shot,NASDAQ,MSE,lower_is_better,PatchTST,10.635,10.635,none
+practical_forecasting,Full-shot,Air Quality,MAE,lower_is_better,GPT4TS,0.696,0.696,none
+practical_forecasting,Full-shot,Air Quality,MSE,lower_is_better,GPT4TS,0.701,0.701,none
+practical_forecasting,Full-shot,MIMIC-III,MAE,lower_is_better,GPT4TS,0.750,0.750,none
+practical_forecasting,Full-shot,MIMIC-III,MSE,lower_is_better,GPT4TS,0.921,0.921,none
+practical_forecasting,Full-shot,PhysioNet(a),MAE,lower_is_better,GPT4TS,0.697,0.697,none
+practical_forecasting,Full-shot,PhysioNet(a),MSE,lower_is_better,GPT4TS,0.772,0.772,none
+practical_forecasting,Full-shot,PhysioNet(b),MAE,lower_is_better,GPT4TS,0.734,0.734,none
+practical_forecasting,Full-shot,PhysioNet(b),MSE,lower_is_better,GPT4TS,0.921,0.921,none
+practical_forecasting,Full-shot,PhysioNet(c),MAE,lower_is_better,GPT4TS,0.713,0.713,none
+practical_forecasting,Full-shot,PhysioNet(c),MSE,lower_is_better,GPT4TS,0.817,0.817,none
+practical_forecasting,Full-shot,NASDAQ,MAE,lower_is_better,GPT4TS,3.176,3.176,none
+practical_forecasting,Full-shot,NASDAQ,MSE,lower_is_better,GPT4TS,10.873,10.873,none
+practical_forecasting,Full-shot,Air Quality,MAE,lower_is_better,CSDI,0.539,0.539,none
+practical_forecasting,Full-shot,Air Quality,MSE,lower_is_better,CSDI,0.554,0.554,none
+practical_forecasting,Full-shot,MIMIC-III,MAE,lower_is_better,CSDI,0.551,0.551,underline
+practical_forecasting,Full-shot,MIMIC-III,MSE,lower_is_better,CSDI,0.681,0.681,underline
+practical_forecasting,Full-shot,PhysioNet(a),MAE,lower_is_better,CSDI,0.548,0.548,bold
+practical_forecasting,Full-shot,PhysioNet(a),MSE,lower_is_better,CSDI,0.548,0.548,bold
+practical_forecasting,Full-shot,PhysioNet(b),MAE,lower_is_better,CSDI,0.665,0.665,underline
+practical_forecasting,Full-shot,PhysioNet(b),MSE,lower_is_better,CSDI,0.792,0.792,underline
+practical_forecasting,Full-shot,PhysioNet(c),MAE,lower_is_better,CSDI,0.665,0.665,underline
+practical_forecasting,Full-shot,PhysioNet(c),MSE,lower_is_better,CSDI,0.695,0.695,underline
+practical_forecasting,Full-shot,NASDAQ,MAE,lower_is_better,CSDI,0.524,0.524,underline
+practical_forecasting,Full-shot,NASDAQ,MSE,lower_is_better,CSDI,0.388,0.388,bold
+practical_forecasting,Full-shot,Air Quality,MAE,lower_is_better,DiffTS,0.521,0.521,underline
+practical_forecasting,Full-shot,Air Quality,MSE,lower_is_better,DiffTS,0.538,0.538,underline
+practical_forecasting,Full-shot,MIMIC-III,MAE,lower_is_better,DiffTS,0.677,0.677,none
+practical_forecasting,Full-shot,MIMIC-III,MSE,lower_is_better,DiffTS,0.908,0.908,none
+practical_forecasting,Full-shot,PhysioNet(a),MAE,lower_is_better,DiffTS,0.610,0.610,none
+practical_forecasting,Full-shot,PhysioNet(a),MSE,lower_is_better,DiffTS,0.742,0.742,none
+practical_forecasting,Full-shot,PhysioNet(b),MAE,lower_is_better,DiffTS,0.701,0.701,none
+practical_forecasting,Full-shot,PhysioNet(b),MSE,lower_is_better,DiffTS,0.880,0.880,none
+practical_forecasting,Full-shot,PhysioNet(c),MAE,lower_is_better,DiffTS,0.678,0.678,none
+practical_forecasting,Full-shot,PhysioNet(c),MSE,lower_is_better,DiffTS,0.872,0.872,none
+practical_forecasting,Full-shot,NASDAQ,MAE,lower_is_better,DiffTS,1.951,1.951,none
+practical_forecasting,Full-shot,NASDAQ,MSE,lower_is_better,DiffTS,9.515,9.515,none
+practical_forecasting,Full-shot,Air Quality,MAE,lower_is_better,TimeMixer,0.691,0.691,none
+practical_forecasting,Full-shot,Air Quality,MSE,lower_is_better,TimeMixer,0.697,0.697,none
+practical_forecasting,Full-shot,MIMIC-III,MAE,lower_is_better,TimeMixer,0.769,0.769,none
+practical_forecasting,Full-shot,MIMIC-III,MSE,lower_is_better,TimeMixer,0.981,0.981,none
+practical_forecasting,Full-shot,PhysioNet(a),MAE,lower_is_better,TimeMixer,0.692,0.692,none
+practical_forecasting,Full-shot,PhysioNet(a),MSE,lower_is_better,TimeMixer,0.775,0.775,none
+practical_forecasting,Full-shot,PhysioNet(b),MAE,lower_is_better,TimeMixer,0.734,0.734,none
+practical_forecasting,Full-shot,PhysioNet(b),MSE,lower_is_better,TimeMixer,0.920,0.920,none
+practical_forecasting,Full-shot,PhysioNet(c),MAE,lower_is_better,TimeMixer,0.707,0.707,none
+practical_forecasting,Full-shot,PhysioNet(c),MSE,lower_is_better,TimeMixer,0.805,0.805,none
+practical_forecasting,Full-shot,NASDAQ,MAE,lower_is_better,TimeMixer,3.267,3.267,none
+practical_forecasting,Full-shot,NASDAQ,MSE,lower_is_better,TimeMixer,11.511,11.511,none
+practical_forecasting,Full-shot,Air Quality,MAE,lower_is_better,TimeLLM,0.701,0.701,none
+practical_forecasting,Full-shot,Air Quality,MSE,lower_is_better,TimeLLM,0.705,0.705,none
+practical_forecasting,Full-shot,MIMIC-III,MAE,lower_is_better,TimeLLM,0.787,0.787,none
+practical_forecasting,Full-shot,MIMIC-III,MSE,lower_is_better,TimeLLM,1.020,1.020,none
+practical_forecasting,Full-shot,PhysioNet(a),MAE,lower_is_better,TimeLLM,0.687,0.687,none
+practical_forecasting,Full-shot,PhysioNet(a),MSE,lower_is_better,TimeLLM,0.761,0.761,none
+practical_forecasting,Full-shot,PhysioNet(b),MAE,lower_is_better,TimeLLM,0.731,0.731,none
+practical_forecasting,Full-shot,PhysioNet(b),MSE,lower_is_better,TimeLLM,0.931,0.931,none
+practical_forecasting,Full-shot,PhysioNet(c),MAE,lower_is_better,TimeLLM,0.713,0.713,none
+practical_forecasting,Full-shot,PhysioNet(c),MSE,lower_is_better,TimeLLM,0.800,0.800,none
+practical_forecasting,Full-shot,NASDAQ,MAE,lower_is_better,TimeLLM,3.125,3.125,none
+practical_forecasting,Full-shot,NASDAQ,MSE,lower_is_better,TimeLLM,10.276,10.276,none
+practical_forecasting,Full-shot,Air Quality,MAE,lower_is_better,MG-TSD,0.471,0.471,none
+practical_forecasting,Full-shot,Air Quality,MSE,lower_is_better,MG-TSD,0.364,0.364,none
+practical_forecasting,Full-shot,MIMIC-III,MAE,lower_is_better,MG-TSD,-,,none
+practical_forecasting,Full-shot,MIMIC-III,MSE,lower_is_better,MG-TSD,-,,none
+practical_forecasting,Full-shot,PhysioNet(a),MAE,lower_is_better,MG-TSD,-,,none
+practical_forecasting,Full-shot,PhysioNet(a),MSE,lower_is_better,MG-TSD,-,,none
+practical_forecasting,Full-shot,PhysioNet(b),MAE,lower_is_better,MG-TSD,-,,none
+practical_forecasting,Full-shot,PhysioNet(b),MSE,lower_is_better,MG-TSD,-,,none
+practical_forecasting,Full-shot,PhysioNet(c),MAE,lower_is_better,MG-TSD,-,,none
+practical_forecasting,Full-shot,PhysioNet(c),MSE,lower_is_better,MG-TSD,-,,none
+practical_forecasting,Full-shot,NASDAQ,MAE,lower_is_better,MG-TSD,0.522,0.522,none
+practical_forecasting,Full-shot,NASDAQ,MSE,lower_is_better,MG-TSD,3.324,3.324,none
+practical_forecasting,Fine-tuned,Air Quality,MAE,lower_is_better,TimeDiT,0.457,0.457,bold
+practical_forecasting,Fine-tuned,Air Quality,MSE,lower_is_better,TimeDiT,0.354,0.354,bold
+practical_forecasting,Fine-tuned,MIMIC-III,MAE,lower_is_better,TimeDiT,0.517,0.517,bold
+practical_forecasting,Fine-tuned,MIMIC-III,MSE,lower_is_better,TimeDiT,0.534,0.534,bold
+practical_forecasting,Fine-tuned,PhysioNet(a),MAE,lower_is_better,TimeDiT,0.577,0.577,underline
+practical_forecasting,Fine-tuned,PhysioNet(a),MSE,lower_is_better,TimeDiT,0.620,0.620,underline
+practical_forecasting,Fine-tuned,PhysioNet(b),MAE,lower_is_better,TimeDiT,0.659,0.659,bold
+practical_forecasting,Fine-tuned,PhysioNet(b),MSE,lower_is_better,TimeDiT,0.766,0.766,bold
+practical_forecasting,Fine-tuned,PhysioNet(c),MAE,lower_is_better,TimeDiT,0.543,0.543,bold
+practical_forecasting,Fine-tuned,PhysioNet(c),MSE,lower_is_better,TimeDiT,0.561,0.561,bold
+practical_forecasting,Fine-tuned,NASDAQ,MAE,lower_is_better,TimeDiT,0.516,0.516,bold
+practical_forecasting,Fine-tuned,NASDAQ,MSE,lower_is_better,TimeDiT,0.418,0.418,underline
+practical_forecasting,Full-shot,Air Quality,CRPS,lower_is_better,DLinear,0.662,0.662,none
+practical_forecasting,Full-shot,Air Quality,CRPS_sum,lower_is_better,DLinear,0.544,0.544,none
+practical_forecasting,Full-shot,MIMIC-III,CRPS,lower_is_better,DLinear,0.770,0.770,none
+practical_forecasting,Full-shot,MIMIC-III,CRPS_sum,lower_is_better,DLinear,0.748,0.748,none
+practical_forecasting,Full-shot,PhysioNet(a),CRPS,lower_is_better,DLinear,0.764,0.764,none
+practical_forecasting,Full-shot,PhysioNet(a),CRPS_sum,lower_is_better,DLinear,0.812,0.812,none
+practical_forecasting,Full-shot,PhysioNet(b),CRPS,lower_is_better,DLinear,0.794,0.794,none
+practical_forecasting,Full-shot,PhysioNet(b),CRPS_sum,lower_is_better,DLinear,0.793,0.793,none
+practical_forecasting,Full-shot,PhysioNet(c),CRPS,lower_is_better,DLinear,0.767,0.767,none
+practical_forecasting,Full-shot,PhysioNet(c),CRPS_sum,lower_is_better,DLinear,0.797,0.797,none
+practical_forecasting,Full-shot,NASDAQ,CRPS,lower_is_better,DLinear,0.342,0.342,none
+practical_forecasting,Full-shot,Air Quality,CRPS,lower_is_better,Neural ODE,0.657,0.657,none
+practical_forecasting,Full-shot,Air Quality,CRPS_sum,lower_is_better,Neural ODE,0.529,0.529,none
+practical_forecasting,Full-shot,MIMIC-III,CRPS,lower_is_better,Neural ODE,0.769,0.769,none
+practical_forecasting,Full-shot,MIMIC-III,CRPS_sum,lower_is_better,Neural ODE,0.733,0.733,none
+practical_forecasting,Full-shot,PhysioNet(a),CRPS,lower_is_better,Neural ODE,0.763,0.763,none
+practical_forecasting,Full-shot,PhysioNet(a),CRPS_sum,lower_is_better,Neural ODE,0.806,0.806,none
+practical_forecasting,Full-shot,PhysioNet(b),CRPS,lower_is_better,Neural ODE,0.792,0.792,none
+practical_forecasting,Full-shot,PhysioNet(b),CRPS_sum,lower_is_better,Neural ODE,0.789,0.789,none
+practical_forecasting,Full-shot,PhysioNet(c),CRPS,lower_is_better,Neural ODE,0.765,0.765,none
+practical_forecasting,Full-shot,PhysioNet(c),CRPS_sum,lower_is_better,Neural ODE,0.793,0.793,none
+practical_forecasting,Full-shot,NASDAQ,CRPS,lower_is_better,Neural ODE,0.426,0.426,none
+practical_forecasting,Full-shot,Air Quality,CRPS,lower_is_better,Neural CDE,0.659,0.659,none
+practical_forecasting,Full-shot,Air Quality,CRPS_sum,lower_is_better,Neural CDE,0.551,0.551,none
+practical_forecasting,Full-shot,MIMIC-III,CRPS,lower_is_better,Neural CDE,0.771,0.771,none
+practical_forecasting,Full-shot,MIMIC-III,CRPS_sum,lower_is_better,Neural CDE,0.754,0.754,none
+practical_forecasting,Full-shot,PhysioNet(a),CRPS,lower_is_better,Neural CDE,0.763,0.763,none
+practical_forecasting,Full-shot,PhysioNet(a),CRPS_sum,lower_is_better,Neural CDE,0.799,0.799,none
+practical_forecasting,Full-shot,PhysioNet(b),CRPS,lower_is_better,Neural CDE,0.792,0.792,none
+practical_forecasting,Full-shot,PhysioNet(b),CRPS_sum,lower_is_better,Neural CDE,0.786,0.786,none
+practical_forecasting,Full-shot,PhysioNet(c),CRPS,lower_is_better,Neural CDE,0.765,0.765,none
+practical_forecasting,Full-shot,PhysioNet(c),CRPS_sum,lower_is_better,Neural CDE,0.791,0.791,none
+practical_forecasting,Full-shot,NASDAQ,CRPS,lower_is_better,Neural CDE,0.439,0.439,none
+practical_forecasting,Full-shot,Air Quality,CRPS,lower_is_better,PatchTST,0.664,0.664,none
+practical_forecasting,Full-shot,Air Quality,CRPS_sum,lower_is_better,PatchTST,0.564,0.564,none
+practical_forecasting,Full-shot,MIMIC-III,CRPS,lower_is_better,PatchTST,0.771,0.771,none
+practical_forecasting,Full-shot,MIMIC-III,CRPS_sum,lower_is_better,PatchTST,0.721,0.721,none
+practical_forecasting,Full-shot,PhysioNet(a),CRPS,lower_is_better,PatchTST,0.769,0.769,none
+practical_forecasting,Full-shot,PhysioNet(a),CRPS_sum,lower_is_better,PatchTST,0.812,0.812,none
+practical_forecasting,Full-shot,PhysioNet(b),CRPS,lower_is_better,PatchTST,0.791,0.791,none
+practical_forecasting,Full-shot,PhysioNet(b),CRPS_sum,lower_is_better,PatchTST,0.775,0.775,none
+practical_forecasting,Full-shot,PhysioNet(c),CRPS,lower_is_better,PatchTST,0.766,0.766,none
+practical_forecasting,Full-shot,PhysioNet(c),CRPS_sum,lower_is_better,PatchTST,0.777,0.777,none
+practical_forecasting,Full-shot,NASDAQ,CRPS,lower_is_better,PatchTST,0.410,0.410,none
+practical_forecasting,Full-shot,Air Quality,CRPS,lower_is_better,GPT4TS,0.666,0.666,none
+practical_forecasting,Full-shot,Air Quality,CRPS_sum,lower_is_better,GPT4TS,0.584,0.584,none
+practical_forecasting,Full-shot,MIMIC-III,CRPS,lower_is_better,GPT4TS,0.751,0.751,none
+practical_forecasting,Full-shot,MIMIC-III,CRPS_sum,lower_is_better,GPT4TS,0.690,0.690,none
+practical_forecasting,Full-shot,PhysioNet(a),CRPS,lower_is_better,GPT4TS,0.767,0.767,none
+practical_forecasting,Full-shot,PhysioNet(a),CRPS_sum,lower_is_better,GPT4TS,0.809,0.809,none
+practical_forecasting,Full-shot,PhysioNet(b),CRPS,lower_is_better,GPT4TS,0.795,0.795,none
+practical_forecasting,Full-shot,PhysioNet(b),CRPS_sum,lower_is_better,GPT4TS,0.798,0.798,none
+practical_forecasting,Full-shot,PhysioNet(c),CRPS,lower_is_better,GPT4TS,0.770,0.770,none
+practical_forecasting,Full-shot,PhysioNet(c),CRPS_sum,lower_is_better,GPT4TS,0.768,0.768,none
+practical_forecasting,Full-shot,NASDAQ,CRPS,lower_is_better,GPT4TS,0.419,0.419,none
+practical_forecasting,Full-shot,Air Quality,CRPS,lower_is_better,CSDI,0.598,0.598,underline
+practical_forecasting,Full-shot,Air Quality,CRPS_sum,lower_is_better,CSDI,0.620,0.620,underline
+practical_forecasting,Full-shot,MIMIC-III,CRPS,lower_is_better,CSDI,0.504,0.504,bold
+practical_forecasting,Full-shot,MIMIC-III,CRPS_sum,lower_is_better,CSDI,0.798,0.798,none
+practical_forecasting,Full-shot,PhysioNet(a),CRPS,lower_is_better,CSDI,0.620,0.620,underline
+practical_forecasting,Full-shot,PhysioNet(a),CRPS_sum,lower_is_better,CSDI,0.641,0.641,underline
+practical_forecasting,Full-shot,PhysioNet(b),CRPS,lower_is_better,CSDI,0.725,0.725,none
+practical_forecasting,Full-shot,PhysioNet(b),CRPS_sum,lower_is_better,CSDI,0.787,0.787,none
+practical_forecasting,Full-shot,PhysioNet(c),CRPS,lower_is_better,CSDI,0.669,0.669,underline
+practical_forecasting,Full-shot,PhysioNet(c),CRPS_sum,lower_is_better,CSDI,0.748,0.748,none
+practical_forecasting,Full-shot,NASDAQ,CRPS,lower_is_better,CSDI,0.096,0.096,underline
+practical_forecasting,Full-shot,Air Quality,CRPS,lower_is_better,DiffTS,0.649,0.649,none
+practical_forecasting,Full-shot,Air Quality,CRPS_sum,lower_is_better,DiffTS,0.719,0.719,none
+practical_forecasting,Full-shot,MIMIC-III,CRPS,lower_is_better,DiffTS,0.633,0.633,none
+practical_forecasting,Full-shot,MIMIC-III,CRPS_sum,lower_is_better,DiffTS,0.676,0.676,underline
+practical_forecasting,Full-shot,PhysioNet(a),CRPS,lower_is_better,DiffTS,0.628,0.628,none
+practical_forecasting,Full-shot,PhysioNet(a),CRPS_sum,lower_is_better,DiffTS,0.668,0.668,none
+practical_forecasting,Full-shot,PhysioNet(b),CRPS,lower_is_better,DiffTS,0.720,0.720,underline
+practical_forecasting,Full-shot,PhysioNet(b),CRPS_sum,lower_is_better,DiffTS,0.724,0.724,underline
+practical_forecasting,Full-shot,PhysioNet(c),CRPS,lower_is_better,DiffTS,0.679,0.679,none
+practical_forecasting,Full-shot,PhysioNet(c),CRPS_sum,lower_is_better,DiffTS,0.719,0.719,underline
+practical_forecasting,Full-shot,NASDAQ,CRPS,lower_is_better,DiffTS,0.283,0.283,none
+practical_forecasting,Full-shot,Air Quality,CRPS,lower_is_better,TimeMixer,0.667,0.667,none
+practical_forecasting,Full-shot,Air Quality,CRPS_sum,lower_is_better,TimeMixer,0.576,0.576,none
+practical_forecasting,Full-shot,MIMIC-III,CRPS,lower_is_better,TimeMixer,0.776,0.776,none
+practical_forecasting,Full-shot,MIMIC-III,CRPS_sum,lower_is_better,TimeMixer,0.724,0.724,none
+practical_forecasting,Full-shot,PhysioNet(a),CRPS,lower_is_better,TimeMixer,0.763,0.763,none
+practical_forecasting,Full-shot,PhysioNet(a),CRPS_sum,lower_is_better,TimeMixer,0.805,0.805,none
+practical_forecasting,Full-shot,PhysioNet(b),CRPS,lower_is_better,TimeMixer,0.794,0.794,none
+practical_forecasting,Full-shot,PhysioNet(b),CRPS_sum,lower_is_better,TimeMixer,0.798,0.798,none
+practical_forecasting,Full-shot,PhysioNet(c),CRPS,lower_is_better,TimeMixer,0.757,0.757,none
+practical_forecasting,Full-shot,PhysioNet(c),CRPS_sum,lower_is_better,TimeMixer,0.784,0.784,none
+practical_forecasting,Full-shot,NASDAQ,CRPS,lower_is_better,TimeMixer,0.432,0.432,none
+practical_forecasting,Full-shot,Air Quality,CRPS,lower_is_better,TimeLLM,0.664,0.664,none
+practical_forecasting,Full-shot,Air Quality,CRPS_sum,lower_is_better,TimeLLM,0.571,0.571,none
+practical_forecasting,Full-shot,MIMIC-III,CRPS,lower_is_better,TimeLLM,0.785,0.785,none
+practical_forecasting,Full-shot,MIMIC-III,CRPS_sum,lower_is_better,TimeLLM,0.700,0.700,none
+practical_forecasting,Full-shot,PhysioNet(a),CRPS,lower_is_better,TimeLLM,0.752,0.752,none
+practical_forecasting,Full-shot,PhysioNet(a),CRPS_sum,lower_is_better,TimeLLM,0.797,0.797,none
+practical_forecasting,Full-shot,PhysioNet(b),CRPS,lower_is_better,TimeLLM,0.795,0.795,none
+practical_forecasting,Full-shot,PhysioNet(b),CRPS_sum,lower_is_better,TimeLLM,0.795,0.795,none
+practical_forecasting,Full-shot,PhysioNet(c),CRPS,lower_is_better,TimeLLM,0.757,0.757,none
+practical_forecasting,Full-shot,PhysioNet(c),CRPS_sum,lower_is_better,TimeLLM,0.754,0.754,none
+practical_forecasting,Full-shot,NASDAQ,CRPS,lower_is_better,TimeLLM,0.405,0.405,none
+practical_forecasting,Full-shot,Air Quality,CRPS,lower_is_better,MG-TSD,0.579,0.579,none
+practical_forecasting,Full-shot,Air Quality,CRPS_sum,lower_is_better,MG-TSD,0.564,0.564,none
+practical_forecasting,Full-shot,MIMIC-III,CRPS,lower_is_better,MG-TSD,-,,none
+practical_forecasting,Full-shot,MIMIC-III,CRPS_sum,lower_is_better,MG-TSD,-,,none
+practical_forecasting,Full-shot,PhysioNet(a),CRPS,lower_is_better,MG-TSD,-,,none
+practical_forecasting,Full-shot,PhysioNet(a),CRPS_sum,lower_is_better,MG-TSD,-,,none
+practical_forecasting,Full-shot,PhysioNet(b),CRPS,lower_is_better,MG-TSD,-,,none
+practical_forecasting,Full-shot,PhysioNet(b),CRPS_sum,lower_is_better,MG-TSD,-,,none
+practical_forecasting,Full-shot,PhysioNet(c),CRPS,lower_is_better,MG-TSD,-,,none
+practical_forecasting,Full-shot,PhysioNet(c),CRPS_sum,lower_is_better,MG-TSD,-,,none
+practical_forecasting,Full-shot,NASDAQ,CRPS,lower_is_better,MG-TSD,0.275,0.275,none
+practical_forecasting,Fine-tuned,Air Quality,CRPS,lower_is_better,TimeDiT,0.554,0.554,bold
+practical_forecasting,Fine-tuned,Air Quality,CRPS_sum,lower_is_better,TimeDiT,0.522,0.522,bold
+practical_forecasting,Fine-tuned,MIMIC-III,CRPS,lower_is_better,TimeDiT,0.599,0.599,underline
+practical_forecasting,Fine-tuned,MIMIC-III,CRPS_sum,lower_is_better,TimeDiT,0.649,0.649,bold
+practical_forecasting,Fine-tuned,PhysioNet(a),CRPS,lower_is_better,TimeDiT,0.616,0.616,bold
+practical_forecasting,Fine-tuned,PhysioNet(a),CRPS_sum,lower_is_better,TimeDiT,0.640,0.640,bold
+practical_forecasting,Fine-tuned,PhysioNet(b),CRPS,lower_is_better,TimeDiT,0.708,0.708,bold
+practical_forecasting,Fine-tuned,PhysioNet(b),CRPS_sum,lower_is_better,TimeDiT,0.710,0.710,bold
+practical_forecasting,Fine-tuned,PhysioNet(c),CRPS,lower_is_better,TimeDiT,0.668,0.668,bold
+practical_forecasting,Fine-tuned,PhysioNet(c),CRPS_sum,lower_is_better,TimeDiT,0.708,0.708,bold
+practical_forecasting,Fine-tuned,NASDAQ,CRPS,lower_is_better,TimeDiT,0.091,0.091,bold

@@ -1,0 +1,11 @@
+Section,Hyperparameter,Stocks,Energy,MuJoCo,Sine
+General,image size,8 × 8,8 × 8,8 × 8,8 × 8
+General,learning rate,10^-4,10^-4,10^-4,10^-4
+General,batch size,128,128,128,128
+DE,embedding (n),8,8,8,8
+DE,delay (m),3,3,3,3
+STFT,n_fft,-,-,-,-
+STFT,hop_length,-,-,-,-
+Diffusion,U-net channels,128,128,64,128
+Diffusion,in channels,"[1, 2, 2, 2]","[1, 2, 2, 4]","[1, 2, 2, 2]","[1, 2, 2, 2]"
+Diffusion,sampling steps,18,18,18,18

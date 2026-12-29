@@ -1,0 +1,7 @@
+Metric,Direction,Dataset,Seq_Length,Eval_Iterations,PaD-TS,Diffusion-TS
+MDD,↓,Energy,,,0.221,0.200
+ACD,↓,Energy,,,0.055,0.141
+SD,↓,Energy,,,0.124,0.174
+KD,↓,Energy,,,1.037,1.387
+ED,↓,Energy,,,1.030,1.032
+DTW,↓,Energy,,,6.395,6.439

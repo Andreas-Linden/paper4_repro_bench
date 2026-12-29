@@ -1,0 +1,4 @@
+Method,Metric,Direction,Seq_Length,Replicates_Count,regular_Sines,regular_Stocks,regular_Energy,regular_MuJoCo,30pct_Sines,30pct_Stocks,30pct_Energy,30pct_MuJoCo,50pct_Sines,50pct_Stocks,50pct_Energy,50pct_MuJoCo,Shaded_Bold_Columns,Bold_Only_Columns
+KoVAE,Discriminative score (|0.5 - acc|),↓,Not reported in paper,Not reported in paper,0.005,0.009,0.143,0.076,0.035,0.162,0.280,0.123,0.030,0.092,0.298,0.117,regular_Sines; regular_Stocks; regular_Energy; regular_MuJoCo; 30pct_Sines; 30pct_Stocks; 30pct_Energy; 30pct_MuJoCo; 50pct_Sines; 50pct_Stocks; 50pct_Energy,
+α=0,Discriminative score (|0.5 - acc|),↓,Not reported in paper,Not reported in paper,0.006,0.023,0.155,0.087,0.038,0.172,0.295,0.131,0.040,0.181,0.306,0.108,50pct_MuJoCo,
+"α=0, no GRU",Discriminative score (|0.5 - acc|),↓,Not reported in paper,Not reported in paper,-,-,-,-,0.268,0.272,0.436,0.267,0.275,0.225,0.444,0.305,,

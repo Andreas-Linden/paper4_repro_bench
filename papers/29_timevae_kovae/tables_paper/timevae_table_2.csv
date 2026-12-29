@@ -1,0 +1,26 @@
+Train_Percent,Model,Metric,Direction,Seq_Length,Replicates_Count,air,energy,sine,stockv,Bold_Columns
+100,Original,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.004 +/- 0.000,0.229 +/- 0.002,0.213 +/- 0.000,0.019 +/- 0.004,
+100,TimeVAE,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.013 +/- 0.002,0.268 +/- 0.004,0.213 +/- 0.000,0.019 +/- 0.001,energy; sine; stockv
+100,TimeGAN,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.005 +/- 0.000,0.298 +/- 0.002,0.251 +/- 0.027,0.021 +/- 0.001,air
+100,T-Forcing,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.101 +/- 0.028,0.287 +/- 0.035,0.220 +/- 0.010,0.082 +/- 0.004,
+100,RCGAN,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.043 +/- 0.002,0.277 +/- 0.011,0.262 +/- 0.024,0.025 +/- 0.002,
+20,Original,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.004 +/- 0.001,0.187 +/- 0.003,0.215 +/- 0.000,0.049 +/- 0.001,
+20,TimeVAE,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.019 +/- 0.003,0.288 +/- 0.002,0.215 +/- 0.000,0.052 +/- 0.001,sine
+20,TimeGAN,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.007 +/- 0.002,0.324 +/- 0.005,0.287 +/- 0.051,0.050 +/- 0.001,air; stockv
+20,T-Forcing,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.139 +/- 0.061,0.256 +/- 0.006,0.219 +/- 0.007,0.091 +/- 0.024,energy
+20,RCGAN,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.480 +/- 0.315,0.751 +/- 0.434,0.254 +/- 0.001,0.164 +/- 0.122,
+10,Original,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.002 +/- 0.001,0.162 +/- 0.004,0.214 +/- 0.000,0.072 +/- 0.000,
+10,TimeVAE,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.005 +/- 0.003,0.275 +/- 0.001,0.215 +/- 0.000,0.075 +/- 0.001,sine; stockv
+10,TimeGAN,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.003 +/- 0.001,0.318 +/- 0.006,0.300 +/- 0.059,0.081 +/- 0.008,air
+10,T-Forcing,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.157 +/- 0.027,0.262 +/- 0.014,0.216 +/- 0.002,0.118 +/- 0.040,energy
+10,RCGAN,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.605 +/- 0.618,0.740 +/- 0.371,0.241 +/- 0.030,0.150 +/- 0.094,
+5,Original,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.022 +/- 0.001,0.144 +/- 0.015,0.217 +/- 0.000,0.078 +/- 0.002,
+5,TimeVAE,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.040 +/- 0.002,0.262 +/- 0.002,0.218 +/- 0.001,0.084 +/- 0.004,air; energy; sine
+5,TimeGAN,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.046 +/- 0.005,0.329 +/- 0.010,0.262 +/- 0.032,0.080 +/- 0.001,stockv
+5,T-Forcing,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.185 +/- 0.012,0.263 +/- 0.011,0.221 +/- 0.006,0.131 +/- 0.026,
+5,RCGAN,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.428 +/- 0.045,0.499 +/- 0.054,0.222 +/- 0.002,0.669 +/- 0.252,
+2,Original,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.026 +/- 0.003,0.106 +/- 0.002,0.222 +/- 0.002,0.144 +/- 0.006,
+2,TimeVAE,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.056 +/- 0.005,0.260 +/- 0.003,0.223 +/- 0.001,0.153 +/- 0.008,air; energy; sine; stockv
+2,TimeGAN,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.057 +/- 0.003,0.313 +/- 0.003,0.270 +/- 0.004,N/A,
+2,T-Forcing,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.185 +/- 0.086,0.266 +/- 0.005,0.225 +/- 0.005,0.155 +/- 0.003,
+2,RCGAN,Predictive score (next-step MAE),↓,Not reported in paper,Not reported in paper,0.361 +/- 0.079,1.451 +/- 0.024,0.320 +/- 0.005,N/A,

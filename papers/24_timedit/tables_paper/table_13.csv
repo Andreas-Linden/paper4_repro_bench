@@ -1,0 +1,6 @@
+dataset,features,time_steps,history_length_L1,prediction_horizon_L2,rolling_windows,frequency,domain
+Solar,137,7009,168,24,7,1 hour,R+
+Electricity,370,5833,168,24,7,1 hour,R+
+Traffic,963,4001,168,24,7,1 hour,"(0, 1)"
+Taxi,1214,1488,48,24,56,30 mins,N
+Exchange,8,6071,60,30,5,1 day,R+

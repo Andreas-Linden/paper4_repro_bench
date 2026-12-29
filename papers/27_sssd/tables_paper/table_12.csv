@@ -1,0 +1,18 @@
+Hyperparameter,Value
+Residual layers,4
+Residual channels,64
+Diffusion embedding dim.,128
+Schedule,Quadratic
+Diffusion steps T,50
+B_0,0.0001
+B_1,0.5
+Feature embedding dim.,128
+Time embedding dim.,16
+Self-attention layers time dim.,1
+Self-attention heads time dim.,8
+Self-attention layers feature dim.,1
+Self-attention heads feature dim.,8
+Optimizer,Adam
+Loss function,MSE
+Learning rate,1e-3
+Weight decay,1e-6

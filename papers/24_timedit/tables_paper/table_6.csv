@@ -1,0 +1,33 @@
+task,setting,dataset,metric,direction,model,value_raw,mean,std,paper_highlight
+synthetic_generation,In-domain (80% train/eval),Sine,Discriminative Score,lower_is_better,TimeGAN,0.1217(0.039),0.1217,0.039,none
+synthetic_generation,In-domain (80% train/eval),Stocks,Discriminative Score,lower_is_better,TimeGAN,0.2038(0.057),0.2038,0.057,none
+synthetic_generation,In-domain (80% train/eval),Air Quality,Discriminative Score,lower_is_better,TimeGAN,0.3913(0.039),0.3913,0.039,none
+synthetic_generation,In-domain (80% train/eval),Energy,Discriminative Score,lower_is_better,TimeGAN,0.4969 (0.000),0.4969,0.000,none
+synthetic_generation,In-domain (80% train/eval),Sine,Discriminative Score,lower_is_better,TimeVAE,0.0489(0.0562),0.0489,0.0562,none
+synthetic_generation,In-domain (80% train/eval),Stocks,Discriminative Score,lower_is_better,TimeVAE,0.1987(0.037),0.1987,0.037,none
+synthetic_generation,In-domain (80% train/eval),Air Quality,Discriminative Score,lower_is_better,TimeVAE,0.2869(0.053),0.2869,0.053,none
+synthetic_generation,In-domain (80% train/eval),Energy,Discriminative Score,lower_is_better,TimeVAE,0.4993(0.001),0.4993,0.001,none
+synthetic_generation,In-domain (80% train/eval),Sine,Discriminative Score,lower_is_better,Diffusion-TS,0.0099(0.003),0.0099,0.003,underline
+synthetic_generation,In-domain (80% train/eval),Stocks,Discriminative Score,lower_is_better,Diffusion-TS,0.1869(0.0159),0.1869,0.0159,underline
+synthetic_generation,In-domain (80% train/eval),Air Quality,Discriminative Score,lower_is_better,Diffusion-TS,0.1227(0.006),0.1227,0.006,bold
+synthetic_generation,In-domain (80% train/eval),Energy,Discriminative Score,lower_is_better,Diffusion-TS,0.2301(0.006),0.2301,0.006,underline
+synthetic_generation,In-domain (80% train/eval),Sine,Discriminative Score,lower_is_better,TimeDiT,0.0086(0.004),0.0086,0.004,bold
+synthetic_generation,In-domain (80% train/eval),Stocks,Discriminative Score,lower_is_better,TimeDiT,0.0087(0.006),0.0087,0.006,bold
+synthetic_generation,In-domain (80% train/eval),Air Quality,Discriminative Score,lower_is_better,TimeDiT,0.1923(0.003),0.1923,0.003,underline
+synthetic_generation,In-domain (80% train/eval),Energy,Discriminative Score,lower_is_better,TimeDiT,0.0053(0.002),0.0053,0.002,bold
+synthetic_generation,In-domain (80% train/eval),Sine,Predictive Score,lower_is_better,TimeGAN,0.2797(0.015),0.2797,0.015,none
+synthetic_generation,In-domain (80% train/eval),Stocks,Predictive Score,lower_is_better,TimeGAN,0.0481(0.002),0.0481,0.002,none
+synthetic_generation,In-domain (80% train/eval),Air Quality,Predictive Score,lower_is_better,TimeGAN,0.035(0.002),0.035,0.002,none
+synthetic_generation,In-domain (80% train/eval),Energy,Predictive Score,lower_is_better,TimeGAN,0.3305(0.003),0.3305,0.003,none
+synthetic_generation,In-domain (80% train/eval),Sine,Predictive Score,lower_is_better,TimeVAE,0.2285(0.000),0.2285,0.000,none
+synthetic_generation,In-domain (80% train/eval),Stocks,Predictive Score,lower_is_better,TimeVAE,0.0485(0.000),0.0485,0.000,none
+synthetic_generation,In-domain (80% train/eval),Air Quality,Predictive Score,lower_is_better,TimeVAE,0.0269(0.001),0.0269,0.001,none
+synthetic_generation,In-domain (80% train/eval),Energy,Predictive Score,lower_is_better,TimeVAE,0.2878(0.001),0.2878,0.001,none
+synthetic_generation,In-domain (80% train/eval),Sine,Predictive Score,lower_is_better,Diffusion-TS,0.2262(0.000),0.2262,0.000,underline
+synthetic_generation,In-domain (80% train/eval),Stocks,Predictive Score,lower_is_better,Diffusion-TS,0.042(0.000),0.042,0.000,bold
+synthetic_generation,In-domain (80% train/eval),Air Quality,Predictive Score,lower_is_better,Diffusion-TS,0.022(0.002),0.022,0.002,underline
+synthetic_generation,In-domain (80% train/eval),Energy,Predictive Score,lower_is_better,Diffusion-TS,0.2506(0.000),0.2506,0.000,underline
+synthetic_generation,In-domain (80% train/eval),Sine,Predictive Score,lower_is_better,TimeDiT,0.1915(0.000),0.1915,0.000,bold
+synthetic_generation,In-domain (80% train/eval),Stocks,Predictive Score,lower_is_better,TimeDiT,0.0445(0.000),0.0445,0.000,underline
+synthetic_generation,In-domain (80% train/eval),Air Quality,Predictive Score,lower_is_better,TimeDiT,0.0217(0.000),0.0217,0.000,bold
+synthetic_generation,In-domain (80% train/eval),Energy,Predictive Score,lower_is_better,TimeDiT,0.2489(0.000),0.2489,0.000,bold

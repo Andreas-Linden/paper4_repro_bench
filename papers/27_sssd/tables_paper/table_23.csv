@@ -1,0 +1,8 @@
+Description,Value
+Train size,"33,865, 34,417, 34,000, 33,600, 33,200"
+Test size,"11,490, 10,000, 11,420, 10,000, 10,000"
+Training batch,"65, 127, 17, 14, 4"
+Sample length,"120, 96, 480, 576, 1,052"
+Data set features,7
+Conditional values,"96, 48, 384, 288, 384"
+Target values,"24, 48, 96, 288, 672"

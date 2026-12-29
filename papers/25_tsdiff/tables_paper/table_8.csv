@@ -1,0 +1,4 @@
+Model,Inference Time (seconds)
+TSDiff-Cond,162.97
+TSDiff-MS,201.08
+TSDiff-Q,201.67

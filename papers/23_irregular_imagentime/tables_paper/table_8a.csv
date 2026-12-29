@@ -1,0 +1,9 @@
+Seq_Len,Metric,Direction,Model,30%_Energy,30%_Stock,50%_Energy,50%_Stock,70%_Energy,70%_Stock
+24,Disc.,↓,Gramian Angular,0.291,0.061,0.313,0.157,0.363,0.183
+24,Disc.,↓,Vanilla Folding,0.058,0.005,0.050,0.009,0.136,0.010
+24,Disc.,↓,Basic DE,0.091,0.035,0.102,0.046,0.153,0.019
+24,Disc.,↓,Ours DE,0.048,0.007,0.065,0.007,0.128,0.007
+24,Pred.,↓,Gramian Angular,0.049,0.013,0.048,0.015,0.049,0.016
+24,Pred.,↓,Vanilla Folding,0.047,0.013,0.047,0.013,0.047,0.014
+24,Pred.,↓,Basic DE,0.053,0.022,0.051,0.025,0.055,0.027
+24,Pred.,↓,Ours DE,0.047,0.012,0.047,0.012,0.047,0.011

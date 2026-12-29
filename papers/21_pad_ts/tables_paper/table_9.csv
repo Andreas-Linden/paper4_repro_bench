@@ -1,0 +1,9 @@
+Metric,Direction,Dataset,Seq_Length,Eval_Iterations,PaD-TS,Diffusion-TS
+VDS,↓,fMRI,24,,0.0008,0.0010
+VDS,↓,Mujoco,24,,0.0009,0.0014
+FDDS,↓,fMRI,24,,0.0034,0.0046
+FDDS,↓,Mujoco,24,,0.0092,0.0164
+DA,↓,fMRI,24,5,0.153 ± 0.032,0.164 ± 0.015
+DA,↓,Mujoco,24,5,0.016 ± 0.005,0.018 ± 0.009
+Predictive score,↓,fMRI,24,5,0.100 ± 0.000,0.100 ± 0.000
+Predictive score,↓,Mujoco,24,5,0.008 ± 0.002,0.007 ± 0.001

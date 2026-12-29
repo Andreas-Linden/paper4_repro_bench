@@ -1,0 +1,13 @@
+Scenario,Model,20% MAE,20% RMSE,50% MAE,50% RMSE
+RM on PTB-XL,A: Diffwave,4.30e-3±4e-4,1.77e-2±4e-4,9.10e-3±5e-5,4.25e-2±4e-4
+RM on PTB-XL,B: SSSD^S4(single S4 layer),4.75e-3±1e-4,2.01e-2±1e-4,8.15e-3±4e-5,3.64e-2±5e-4
+RM on PTB-XL,C: SSSD^S4,3.40e-3±4e-6,1.19e-2±1e-4,8.00e-3±8e-5,3.53e-2±6e-4
+RM on PTB-XL,D: RePaint (uncond. training),1.34e-2±9e-5,3.76e-2±1e-3,2.31e-2±8e-5,6.13e-2±1e-3
+RBM on PTB-XL,A: Diffwave,2.50e-2±1e-3,8.08e-2±5e-3,4.84e-2±3e-3,1.40-e1±4e-3
+RBM on PTB-XL,B: SSSD^S4(single S4 layer),2.42e-2±5e-4,1.25e-1±6e-3,4.49e-2±2e-3,1.36e-1±5e-3
+RBM on PTB-XL,C: SSSD^S4,1.03e-2±3e-3,2.26e-2±9e-4,3.73e-2±4e-4,1.31e-1±3e-3
+RBM on PTB-XL,D: RePaint (uncond. training),6.40e-2±7e-4,1.57e-1±1e-3,1.26e-1±5e-3,2.51e-1±1e-2
+BM on PTB-XL,A: Diffwave,4.35e-2±3e-3,1.16e-1±1e-2,1.23e-1±6e-4,2.76e-1±3e-4
+BM on PTB-XL,B: SSSD^S4(single S4 layer),3.67e-2±2e-3,9.29e-2±2e-2,1.46e-1±1e-4,2.81e-1±4e-3
+BM on PTB-XL,C: SSSD^S4,3.24e-2±3e-3,8.32e-2±8e-3,1.16e-1±3e-3,2.66e-1±3e-3
+BM on PTB-XL,D: RePaint (uncond. training),1.23e-1±4e-3,2.13e-1±8e-3,1.67e-1±1e-3,3.10e-1±2e-4

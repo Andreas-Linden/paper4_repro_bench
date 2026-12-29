@@ -1,0 +1,3 @@
+Metric,Direction,Approach,Air_Quality_Without_Metadata,Air_Quality_With_Metadata,Electricity_Without_Metadata,Electricity_With_Metadata
+FTSD,↓,"WaveGAN (Donahue et al., 2019)",1.40±0.045,2.62±0.001,5.26±0.025,0.92±0.005
+FTSD,↓,Time Weaver-CSDI,2.98±0.097,0.51±0.016,0.57±0.019,0.29±0.001

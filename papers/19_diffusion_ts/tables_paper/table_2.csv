@@ -1,0 +1,12 @@
+Metric,Direction,Method,Sines,Stocks,ETTh,Mujoco,Energy,fMRI
+Discriminative Score,Lower the Better,Diffusion-TS,0.006±.007,0.067±.015,0.061±.009,0.008±.002,0.122±.003,0.167±.023
+Discriminative Score,Lower the Better,w/o FFT,0.007±.006,0.127±.019,0.096±.007,0.010±.002,0.135±.004,0.177±.013
+Discriminative Score,Lower the Better,w/o Interpretability,0.009±.006,0.101±.096,0.071±.010,0.021±.014,0.125±.003,0.267±.034
+Discriminative Score,Lower the Better,w/o Transformer,0.010±.007,0.104±.024,0.082±.006,0.039±.014,0.324±.015,0.123±.064
+Discriminative Score,Lower the Better,ε-prediction,0.040±.011,0.131±.014,0.099±.010,0.023±.006,0.197±.001,0.168±.030
+Predictive Score,Lower the Better,Diffusion-TS,0.093±.000,0.036±.000,0.119±.002,0.007±.000,0.250±.000,0.099±.000
+Predictive Score,Lower the Better,w/o FFT,0.093±.000,0.038±.000,0.121±.004,0.008±.001,0.250±.000,0.100±.001
+Predictive Score,Lower the Better,w/o Interpretability,0.093±.000,0.037±.000,0.119±.008,0.008±.001,0.251±.000,0.101±.000
+Predictive Score,Lower the Better,w/o Transformer,0.093±.000,0.036±.000,0.126±.004,0.008±.000,0.319±.006,0.099±.000
+Predictive Score,Lower the Better,ε-prediction,0.097±.000,0.039±.000,0.120±.002,0.008±.001,0.251±.000,0.100±.000
+Predictive Score,Lower the Better,Original,0.094±.001,0.036±.001,0.121±.005,0.007±.001,0.250±.003,0.090±.001

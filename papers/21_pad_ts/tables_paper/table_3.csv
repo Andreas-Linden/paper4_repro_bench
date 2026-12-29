@@ -1,0 +1,7 @@
+Metric,Direction,Dataset,Seq_Length,Eval_Iterations,PaD-TS,Diffusion-TS
+MDD,↓,Sines,,,0.609,0.573
+ACD,↓,Sines,,,0.061,0.200
+SD,↓,Sines,,,0.027,0.025
+KD,↓,Sines,,,0.032,0.049
+ED,↓,Sines,,,0.645,0.658
+DTW,↓,Sines,,,1.674,1.718

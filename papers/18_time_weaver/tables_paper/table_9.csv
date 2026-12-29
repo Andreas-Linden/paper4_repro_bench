@@ -1,0 +1,5 @@
+Metric,Direction,Approach,Air Quality,ECG,Traffic,Electricity
+TSTR,↑,"U-Net 1D (Ronneberger et al., 2015)",0.66±0.01,0.71±0.01,0.65±0.02,0.78±0.003
+TSTR,↑,Time Weaver,0.77±0.01,0.85±0.007,0.66±0.06,0.78±0.001
+J-FTSD,↓,"U-Net 1D (Ronneberger et al., 2015)",7.32±0.04,12.47±0.07,0.19±0.01,0.64±0.003
+J-FTSD,↓,Time Weaver,2.2±0.07,5.43±0.1,0.53±0.01,0.6±0.003

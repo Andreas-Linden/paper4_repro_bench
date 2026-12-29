@@ -1,0 +1,46 @@
+Dataset,Test_Seq_Length,Window_Length,Task,Model,Metric,Direction,Trials,Reported_Mean_SD,Mean,SD,Paper_Highlight
+AT,1232,32,R,RePaint,MSE,↓,5,0.167 ± 0.012,0.167,0.012,none
+AT,1232,32,R,Self-guidance,MSE,↓,5,0.222 ± 0.030,0.222,0.030,none
+AT,1232,32,R,Self-guidance + Stitching,MSE,↓,5,0.152 ± 0.006,0.152,0.006,best_bold
+AT,1232,32,I,RePaint,MSE,↓,5,0.278 ± 0.046,0.278,0.046,none
+AT,1232,32,I,Self-guidance,MSE,↓,5,0.381 ± 0.054,0.381,0.054,none
+AT,1232,32,I,Self-guidance + Stitching,MSE,↓,5,0.246 ± 0.009,0.246,0.009,best_bold
+AT,1232,32,B,RePaint,MSE,↓,5,0.153 ± 0.007,0.153,0.007,none
+AT,1232,32,B,Self-guidance,MSE,↓,5,0.178 ± 0.024,0.178,0.024,none
+AT,1232,32,B,Self-guidance + Stitching,MSE,↓,5,0.140 ± 0.004,0.140,0.004,best_bold
+MT,7949,32,R,RePaint,MSE,↓,5,0.506 ± 0.009,0.506,0.009,best_bold
+MT,7949,32,R,Self-guidance,MSE,↓,5,0.544 ± 0.010,0.544,0.010,none
+MT,7949,32,R,Self-guidance + Stitching,MSE,↓,5,0.512 ± 0.009,0.512,0.009,none
+MT,7949,32,I,RePaint,MSE,↓,5,0.439 ± 0.037,0.439,0.037,none
+MT,7949,32,I,Self-guidance,MSE,↓,5,0.470 ± 0.048,0.470,0.048,none
+MT,7949,32,I,Self-guidance + Stitching,MSE,↓,5,0.396 ± 0.019,0.396,0.019,best_bold
+MT,7949,32,B,RePaint,MSE,↓,5,0.140 ± 0.011,0.140,0.011,none
+MT,7949,32,B,Self-guidance,MSE,↓,5,0.127 ± 0.007,0.127,0.007,none
+MT,7949,32,B,Self-guidance + Stitching,MSE,↓,5,0.111 ± 0.008,0.111,0.008,best_bold
+BQ,8496,32,R,RePaint,MSE,↓,5,1.525 ± 0.017,1.525,0.017,none
+BQ,8496,32,R,Self-guidance,MSE,↓,5,1.541 ± 0.018,1.541,0.018,none
+BQ,8496,32,R,Self-guidance + Stitching,MSE,↓,5,1.481 ± 0.019,1.481,0.019,best_bold
+BQ,8496,32,I,RePaint,MSE,↓,5,1.027 ± 0.015,1.027,0.015,none
+BQ,8496,32,I,Self-guidance,MSE,↓,5,1.050 ± 0.017,1.050,0.017,none
+BQ,8496,32,I,Self-guidance + Stitching,MSE,↓,5,0.981 ± 0.015,0.981,0.015,best_bold
+BQ,8496,32,B,RePaint,MSE,↓,5,0.111 ± 0.005,0.111,0.005,none
+BQ,8496,32,B,Self-guidance,MSE,↓,5,0.102 ± 0.010,0.102,0.010,none
+BQ,8496,32,B,Self-guidance + Stitching,MSE,↓,5,0.099 ± 0.009,0.099,0.009,best_bold
+RS,1757,32,R,RePaint,MSE,↓,5,0.616 ± 0.005,0.616,0.005,none
+RS,1757,32,R,Self-guidance,MSE,↓,5,0.615 ± 0.005,0.615,0.005,none
+RS,1757,32,R,Self-guidance + Stitching,MSE,↓,5,0.598 ± 0.006,0.598,0.006,best_bold
+RS,1757,32,I,RePaint,MSE,↓,5,0.570 ± 0.020,0.570,0.020,none
+RS,1757,32,I,Self-guidance,MSE,↓,5,0.561 ± 0.022,0.561,0.022,none
+RS,1757,32,I,Self-guidance + Stitching,MSE,↓,5,0.537 ± 0.023,0.537,0.023,best_bold
+RS,1757,32,B,RePaint,MSE,↓,5,0.208 ± 0.005,0.208,0.005,none
+RS,1757,32,B,Self-guidance,MSE,↓,5,0.168 ± 0.003,0.168,0.003,none
+RS,1757,32,B,Self-guidance + Stitching,MSE,↓,5,0.149 ± 0.002,0.149,0.002,best_bold
+PE,12819,32,R,RePaint,MSE,↓,5,1.016 ± 0.013,1.016,0.013,none
+PE,12819,32,R,Self-guidance,MSE,↓,5,1.063 ± 0.013,1.063,0.013,none
+PE,12819,32,R,Self-guidance + Stitching,MSE,↓,5,1.006 ± 0.013,1.006,0.013,best_bold
+PE,12819,32,I,RePaint,MSE,↓,5,0.511 ± 0.102,0.511,0.102,best_bold
+PE,12819,32,I,Self-guidance,MSE,↓,5,0.847 ± 0.134,0.847,0.134,none
+PE,12819,32,I,Self-guidance + Stitching,MSE,↓,5,0.587 ± 0.128,0.587,0.128,none
+PE,12819,32,B,RePaint,MSE,↓,5,0.177 ± 0.002,0.177,0.002,none
+PE,12819,32,B,Self-guidance,MSE,↓,5,0.178 ± 0.003,0.178,0.003,none
+PE,12819,32,B,Self-guidance + Stitching,MSE,↓,5,0.165 ± 0.003,0.165,0.003,best_bold

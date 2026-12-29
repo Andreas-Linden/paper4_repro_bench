@@ -1,0 +1,14 @@
+Design_Parameter,Value
+Residual Layer Channels,256
+Skip Channels,16
+Diffusion step embedding input channels,128
+Diffusion step embedding mid channels,512
+Diffusion step embedding output channels,512
+S4 layer State dimension,64
+S4 layer dropout,0.0
+Is S4 layer bidirectional,True
+Use layer normalization,True
+Metadata encoder (theta_condn) embedding size,256
+Metadata encoder (theta_condn) attention heads,8
+Metadata encoder (theta_condn) Self-attention layers,2
+Learning rate,10^-4

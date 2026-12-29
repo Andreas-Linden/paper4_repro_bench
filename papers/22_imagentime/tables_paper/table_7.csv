@@ -1,0 +1,11 @@
+Section,Hyperparameter,Fred-MD,Temperature Rain,NN5 Daily
+General,image size,32 × 32,32 × 32,32 × 32
+General,learning rate,10^-4,10^-4,10^-4
+General,batch size,32,64,32
+DE,embedding(n),-,-,-
+DE,delay(m),-,-,-
+STFT,n_fft,63,63,63
+STFT,hop_length,23,23,25
+Diffusion,U-net channels,128,128,128
+Diffusion,in channels,"[1, 2, 4, 4]","[1, 2, 4, 4]","[1, 2, 4, 4]"
+Diffusion,sampling steps,18,18,18

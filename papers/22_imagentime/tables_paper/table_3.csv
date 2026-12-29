@@ -1,0 +1,4 @@
+Method,Traffic pred↓,Traffic class↑,Traffic marg↓,KDD-Cup pred↓,KDD-Cup class↑,KDD-Cup marg↓
+Latent-ODE,1.01,.000,.180,.079,.013,.009
+LS4,.170,.630,.002,.049,.488,.002
+Ours,.138,.684,.001,.001,.842,.001

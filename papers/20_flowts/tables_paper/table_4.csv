@@ -1,0 +1,4 @@
+Metric,Direction,Configuration,ETTh,Energy
+FID (Context-FID),Lower Better,Base model,0.9053 ± 0.1611,0.3489 ± 0.0586
+FID (Context-FID),Lower Better,+Rope,0.2053 ± 0.0191,0.3367 ± 0.0352
+FID (Context-FID),Lower Better,+Rope +Register,0.1981 ± 0.0073,0.1173 ± 0.0134

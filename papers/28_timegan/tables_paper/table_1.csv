@@ -1,0 +1,15 @@
+Metric,Direction,Method,"Temporal Correlations (fixing σ = 0.8): φ = 0.2","Temporal Correlations (fixing σ = 0.8): φ = 0.5","Temporal Correlations (fixing σ = 0.8): φ = 0.8","Feature Correlations (fixing φ = 0.8): σ = 0.2","Feature Correlations (fixing φ = 0.8): σ = 0.5","Feature Correlations (fixing φ = 0.8): σ = 0.8"
+Discriminative Score,Lower the better,TimeGAN,.175±.006,.174±.012,.105±.005,.181±.006,.152±.011,.105±.005
+Discriminative Score,Lower the better,RCGAN,.177±.012,.190±.011,.133±.019,.186±.012,.190±.012,.133±.019
+Discriminative Score,Lower the better,C-RNN-GAN,.391±.006,.227±.017,.220±.016,.198±.011,.202±.010,.220±.016
+Discriminative Score,Lower the better,T-Forcing,.500±.000,.500±.000,.499±.001,.499±.001,.499±.001,.499±.001
+Discriminative Score,Lower the better,P-Forcing,.498±.002,.472±.008,.396±.018,.460±.003,.408±.016,.396±.018
+Discriminative Score,Lower the better,WaveNet,.337±.005,.235±.009,.229±.013,.217±.010,.226±.011,.229±.013
+Discriminative Score,Lower the better,WaveGAN,.336±.011,.213±.013,.230±.023,.192±.012,.205±.015,.230±.023
+Predictive Score,Lower the better,TimeGAN,.640±.003,.412±.002,.251±.002,.282±.005,.261±0.002,.251±.002
+Predictive Score,Lower the better,RCGAN,.652±.003,.435±.002,.263±.003,.292±.003,.279±.002,.263±.003
+Predictive Score,Lower the better,C-RNN-GAN,.696±.002,.490±.005,.299±.002,.293±.005,.280±.006,.299±.002
+Predictive Score,Lower the better,T-Forcing,.737±.022,.732±.012,.503±.037,.515±.034,.543±.023,.503±.037
+Predictive Score,Lower the better,P-Forcing,.665±.004,.571±.005,.289±.003,.406±.005,.317±.001,.289±.003
+Predictive Score,Lower the better,WaveNet,.718±.002,.508±.003,.321±.005,.331±.004,.297±.003,.321±.005
+Predictive Score,Lower the better,WaveGAN,.712±.003,.489±.001,.290±.002,.325±.003,.353±.001,.290±.002

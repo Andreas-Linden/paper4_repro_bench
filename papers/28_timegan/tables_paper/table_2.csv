@@ -1,0 +1,16 @@
+Metric,Direction,Method,Sines,Stocks,Energy,Events
+Discriminative Score,Lower the Better,TimeGAN,.011±.008,.102±.021,.236±.012,.161±.018
+Discriminative Score,Lower the Better,RCGAN,.022±.008,.196±.027,.336±.017,.380±.021
+Discriminative Score,Lower the Better,C-RNN-GAN,.229±.040,.399±.028,.499±.001,.462±.011
+Discriminative Score,Lower the Better,T-Forcing,.495±.001,.226±.035,.483±.004,.387±.012
+Discriminative Score,Lower the Better,P-Forcing,.430±.027,.257±.026,.412±.006,.489±.001
+Discriminative Score,Lower the Better,WaveNet,.158±.011,.232±.028,.397±.010,.385±.025
+Discriminative Score,Lower the Better,WaveGAN,.277±.013,.217±.022,.363±.012,.357±.017
+Predictive Score,Lower the Better,TimeGAN,.093±.019,.038±.001,.273±.004,.303±.006
+Predictive Score,Lower the Better,RCGAN,.097±.001,.040±.001,.292±.005,.345±.010
+Predictive Score,Lower the Better,C-RNN-GAN,.127±.004,.038±.000,.483±.005,.360±.010
+Predictive Score,Lower the Better,T-Forcing,.150±.022,.038±.001,.315±.005,.310±.003
+Predictive Score,Lower the Better,P-Forcing,.116±.004,.043±.001,.303±.006,.320±.008
+Predictive Score,Lower the Better,WaveNet,.117±.008,.042±.001,.311±.005,.333±.004
+Predictive Score,Lower the Better,WaveGAN,.134±.013,.041±.001,.307±.007,.324±.006
+Predictive Score,Lower the Better,Original,.094±.001,.036±.001,.250±.003,.293±.000

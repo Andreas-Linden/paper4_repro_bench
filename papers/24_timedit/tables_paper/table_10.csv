@@ -1,0 +1,4 @@
+model,parameter_size,model_architecture,channel_setting,task_type,pretrain_dataset,data_size
+Lag-LLama,-,Transformer,Univariate,Forecasting,Monash,300 Million Time Points
+Moriai,S: 14M; B: 91M; L: 311M,Transformer,Univariate,Forecasting,LOTSA,27 Billion Time Points
+TimeDiT,S: 33M; B: 130M; L: 460M; XL: 680M,Transformer + Diffusion,Multivariate,"Forecasting, Imputation, Anomaly Detection, Data Generation",Chronos,About 5 Billion Time Points

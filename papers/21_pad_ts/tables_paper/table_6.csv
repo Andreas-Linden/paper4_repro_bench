@@ -1,0 +1,4 @@
+Metric,Direction,Dataset,Seq_Length,Eval_Iterations,PaD-TS,Diffusion-TS
+Training Time,↓,Sines,,,77min,17min
+Training Time,↓,Stocks,,,75min,15min
+Training Time,↓,Energy,,,117min,60min

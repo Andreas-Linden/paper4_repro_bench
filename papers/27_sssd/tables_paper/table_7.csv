@@ -1,0 +1,10 @@
+Scenario,Model,MAE,RMSE
+50% RM on PTB-XL,CSDI,9.00e-3±1.00e-4,7.20e-2±2.30e-3
+50% RM on PTB-XL,DiffWave,9.10e-3±5.77e-5,4.25e-2±4.58e-4
+50% RM on PTB-XL,SSSD^S4,8.00e-3±8.81e-5,3.53e-2±6.82e-4
+50% RBM on PTB-XL,CSDI,6.25e-2±1.60e-3,1.54e-1±4.50e-3
+50% RBM on PTB-XL,DiffWave,4.84e-2±3.11e-3,1.40-e1±4.48e-3
+50% RBM on PTB-XL,SSSD^S4,3.73e-2±4.91e-4,1.31e-1±3.45e-3
+50% BM on PTB-XL,CSDI,1.49e-1±2.10e-3,2.95e-1±5.60e-3
+50% BM on PTB-XL,DiffWave,1.23e-1±6.80e-4,2.76e-1±3.28e-4
+50% BM on PTB-XL,SSSD^S4,1.16e-1±3.05e-3,2.66e-1±3.23e-3

@@ -1,0 +1,5 @@
+Method,solar,electricity,traffic,taxi,wiki
+GP-copula,9.8e2(5.2e1),2.4e5(5.5e4),6.9e-4(2.2e-5),3.1e1(1.4e0),4.0e7(1.6e9)
+TransMAF,9.3e2,2.0e5,5.0e-4,4.5e1,3.1e7
+TLAE,6.8e2(7.5e1),2.0e5(9.2e4),4.0e-4(2.9e-6),2.6e1(8.1e-1),3.8e7(4.2e4)
+CSDI (proposed),9.0e2(6.1e1),1.1e5(2.8e3),3.5e-4(7.0e-7),1.7e1(6.8e-2),3.5e7(4.4e4)

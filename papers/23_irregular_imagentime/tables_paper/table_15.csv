@@ -1,0 +1,4 @@
+Seq_Len,Drop_Rate,Metric,Direction,Model,Energy,Stock
+768,"avg(30%,50%,70%)",Disc.,↓,Joint training without pre-training,0.278,0.076
+768,"avg(30%,50%,70%)",Disc.,↓,Training independently,0.404,0.122
+768,"avg(30%,50%,70%)",Disc.,↓,Joint training with pre-training (Ours),0.222,0.024
