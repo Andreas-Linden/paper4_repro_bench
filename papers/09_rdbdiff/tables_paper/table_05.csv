@@ -1,0 +1,5 @@
+Database,Metric,Direction,Scale,Seeds,Unconditional,Parent Table Missing,Child Table Missing,50% Rows Missing,75% Rows Missing,50% Cells Missing,75% Cells Missing
+California,Cardinality,↑,0-100,N/A (not stated),99.78,100.0,100.0,100.0,100.0,100.0,100.0
+California,Column Shapes,↑,0-100,N/A (not stated),99.03,99.26,99.37,99.22,99.05,98.70,98.10
+California,Intra-Table Trends,↑,0-100,N/A (not stated),97.75,98.65,98.56,98.36,97.91,96.34,94.44
+California,1-Hop,↑,0-100,N/A (not stated),97.34,96.48,97.16,97.66,97.17,97.20,95.96

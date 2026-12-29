@@ -1,0 +1,5 @@
+Name,Training Rows,Holdout Rows,Categorical,Numerical
+Adult,"24,421","24,421",8,6
+ACS-income,"738,108","738,108",28,4
+Default,"15,000","15,000",10,13
+Shoppers,"6,165","6,165",8,10

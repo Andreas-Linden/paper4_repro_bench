@@ -1,0 +1,4 @@
+Dataset,Metric,Direction,Statistic,Synthetic Data (CPAR) - Open,Synthetic Data (CPAR) - Close,Synthetic Data (CPAR) - Volume,Synthetic Data (CTGAN) - Open,Synthetic Data (CTGAN) - Close,Synthetic Data (CTGAN) - Volume
+NASDAQ,MSAS Score,↑,Mean,0.641,0.631,0.728,0.641,0.631,0.661
+NASDAQ,MSAS Score,↑,Median,0.631,0.621,0.709,0.835,0.854,0.816
+NASDAQ,MSAS Score,↑,Standard Deviation,0.155,0.214,0.476,0.049,0.058,0.379

@@ -1,0 +1,37 @@
+Metric,Direction,Model,Traffic,Pollution,Hurricane,AirQuality,Bold_Columns
+Discriminative Score,↓,TimeAutoDiff,0.027(0.014),0.014(0.011),0.035(0.010),0.035(0.016),Pollution; Hurricane
+Discriminative Score,↓,only VAE,0.476 (0.010),0.491 (0.010),0.490 (0.010),0.494 (0.007),
+Discriminative Score,↓,only DDPM,0.283 (0.131),0.313 (0.163),0.252 (0.034),0.266 (0.048),
+Discriminative Score,↓,w/o Encoding (Eq. 1),0.029(0.017),0.062(0.015),0.063(0.018),0.072(0.020),
+Discriminative Score,↓,w/o Timestamps,0.095(0.016),0.105(0.012),0.171(0.085),0.074(0.013),
+Discriminative Score,↓,w/o Bi-directional RNN,0.049(0.015),0.021(0.020),0.300(0.036),0.019(0.015),AirQuality
+Discriminative Score,↓,RNN in decoder (VAE),0.186(0.019),0.185(0.020),0.198(0.031),0.124(0.018),
+Discriminative Score,↓,MLP in encoder (VAE),0.017(0.011),0.072(0.020),0.117(0.019),0.067(0.025),
+Discriminative Score,↓,Smooth Noise (DDPM),0.015(0.009),0.078(0.013),0.140(0.016),0.140 (0.016),Traffic
+Predictive Score,↓,TimeAutoDiff,0.229 (0.010),0.008(0.000),3.490(0.097),0.004(0.000),Pollution; AirQuality
+Predictive Score,↓,only VAE,0.241 (0.001),0.008(0.000),4.566 (0.041),0.019 (0.002),
+Predictive Score,↓,only DDPM,0.241 (0.012),0.016 (0.000),0.034 (0.007),0.009 (0.002),Hurricane
+Predictive Score,↓,w/o Encoding (Eq. 1),0.219(0.011),0.008(0.000),3.611(0.216),0.005(0.000),Traffic
+Predictive Score,↓,w/o Timestamps,0.241(0.003),0.008(0.000),4.228(0.248),0.004(0.000),
+Predictive Score,↓,w/o Bi-directional RNN,0.231(0.008),0.008(0.000),3.549(0.047),0.004(0.000),
+Predictive Score,↓,RNN in decoder (VAE),0.232(0.008),0.008(0.000),3.598(0.095),0.012(0.004),
+Predictive Score,↓,MLP in encoder (VAE),0.220(0.011),0.008(0.000),3.365(0.072),0.061(0.002),
+Predictive Score,↓,Smooth Noise (DDPM),0.221(0.011),0.008(0.000),0.091(0.027),0.059 (0.001),
+Temporal Discriminative Score,↓,TimeAutoDiff,0.047(0.017),0.008(0.005),0.020(0.010),0.035(0.024),Pollution; Hurricane
+Temporal Discriminative Score,↓,only VAE,0.368 (0.107),0.484(0.043),0.490 (0.014),0.493(0.006),
+Temporal Discriminative Score,↓,only DDPM,0.197 (0.127),0.135 (0.131),0.213 (0.096),0.242 (0.122),
+Temporal Discriminative Score,↓,w/o Encoding (Eq. 1),0.036(0.016),0.052(0.019),0.049(0.022),0.008(0.005),AirQuality
+Temporal Discriminative Score,↓,w/o Timestamps,0.084 (0.047),0.053(0.018),0.117(0.065),0.064(0.019),
+Temporal Discriminative Score,↓,w/o Bi-directional RNN,0.031(0.021),0.047(0.057),0.404(0.013),0.023(0.015),
+Temporal Discriminative Score,↓,RNN in decoder (VAE),0.130(0.025),0.133(0.019),0.324(0.072),0.331(0.130),
+Temporal Discriminative Score,↓,MLP in encoder (VAE),0.037(0.017),0.060(0.018),0.094(0.019),0.045(0.032),
+Temporal Discriminative Score,↓,Smooth Noise (DDPM),0.020 (0.007),0.059(0.029),0.090(0.027),0.091 (0.027),Traffic
+Feature Correlation Score,↓,TimeAutoDiff,0.022(0.014),1.104(0.900),0.069(0.027),0.147(0.230),Traffic; Pollution; Hurricane; AirQuality
+Feature Correlation Score,↓,only VAE,0.404 (0.339),1.329(0.757),0.427 (0.371),0.702 (1.001),
+Feature Correlation Score,↓,only DDPM,2.238 (1.530),2.020 (1.460),2.380 (1.513),0.198 (0.298),
+Feature Correlation Score,↓,w/o Encoding (Eq. 1),0.029(0.021),1.148(0.850),0.077(0.034),0.266(0.405),
+Feature Correlation Score,↓,w/o Timestamps,0.247(0.521),1.303(0.793),0.097(0.044),0.231(0.349),
+Feature Correlation Score,↓,w/o Bi-directional RNN,0.048(0.024),1.227(0.863),0.090(0.043),0.155(0.256),
+Feature Correlation Score,↓,RNN in decoder (VAE),0.413(0.544),1.187(0.820),0.247(0.123),0.913(1.302),
+Feature Correlation Score,↓,MLP in encoder (VAE),0.025(0.015),1.240(0.853),0.122(0.058),1.217(1.745),
+Feature Correlation Score,↓,Smooth Noise (DDPM),0.059 (0.037),1.246 (0.843),0.882(1.271),1.215(1.345),

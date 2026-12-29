@@ -1,0 +1,9 @@
+Model Component,Hyperparameter,Age2,Age1,Leaving,PKDD'99 Financial,Rossmann,Airbnb,Large Scale Bank Data
+TabDiT VAE,Training epochs,50,5,100,50,"2,000",300,3
+TabDiT VAE,Training iterations,"175,950","215,100","43,200","49,150","120,000","40,800","378,800"
+TabDiT Denoising network,Training epochs,150,150,"2,000","2,000","4,000",800,180
+TabDiT Denoising network,Training iterations,"45,750","52,800","64,000","58,000","28,000","50,400","118,400"
+SR-TabDiT VAE,Training epochs,"1,000",-,-,"5,000","6,000","20,000",-
+SR-TabDiT VAE,Training iterations,"39,000",-,-,"20,000","6,000","180,000",-
+SR-TabDiT Denoising network,Training epochs,"1,000",-,-,"3,000","6,000","3,000",-
+SR-TabDiT Denoising network,Training iterations,"170,000",-,-,"54,000","54,000","120,000",-

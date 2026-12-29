@@ -1,0 +1,19 @@
+Datasets,Has_Grandparent_Table,Metrics,Direction,SDV,RC-TGAN-1,RC-TGAN-2,Paper_Bold
+Rossman,No,LD,↑,62.67%,72.06%,72.06%,RC-TGAN-1;RC-TGAN-2
+Rossman,No,P-C LD,↑,44.44%,56.52%,56.52%,RC-TGAN-1;RC-TGAN-2
+Telstra,No,LD,↑,82.80%,95.93%,95.93%,RC-TGAN-1;RC-TGAN-2
+Telstra,No,P-C LD,↑,75.52%,88.08%,88.08%,RC-TGAN-1;RC-TGAN-2
+Walmart,No,LD,↑,33.34%,46.79%,46.79%,RC-TGAN-1;RC-TGAN-2
+Walmart,No,P-C LD,↑,00.03%,15.67%,15.67%,RC-TGAN-1;RC-TGAN-2
+World-indicators,No,LD,↑,31.90%,42.78%,42.78%,RC-TGAN-1;RC-TGAN-2
+World-indicators,No,P-C LD,↑,19.22%,26.26%,26.26%,RC-TGAN-1;RC-TGAN-2
+Airbnb,No,LD,↑,50.03%,51.62%,51.62%,RC-TGAN-1;RC-TGAN-2
+Airbnb,No,P-C LD,↑,08.63%,06.50%,06.50%,SDV
+Coupon,No,LD,↑,41.95%,50.00%,50.00%,RC-TGAN-1;RC-TGAN-2
+Coupon,No,P-C LD,↑,19.06%,20.50%,20.50%,RC-TGAN-1;RC-TGAN-2
+Biodegradability*,Yes,LD,↑,45.83%,47.20%,49.30%,RC-TGAN-2
+Biodegradability*,Yes,P-C LD,↑,27.45%,08.92%,31.74%,RC-TGAN-2
+Mutagenesis*,Yes,LD,↑,42.30%,40.80%,46.93%,RC-TGAN-2
+Mutagenesis*,Yes,P-C LD,↑,26.50%,24.20%,29.36%,RC-TGAN-2
+Average,All (8 DBs),LD,↑,48.85%,55.90%,56.93%,RC-TGAN-2
+Average,All (8 DBs),P-C LD,↑,27.61%,30.83%,34.33%,RC-TGAN-2

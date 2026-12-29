@@ -1,0 +1,9 @@
+Method,MLD-TS ↓
+Parallel VAE,62.2
+No cross-att VAE,51.2
+Fixed digit seq,64.0
+Quantize,83.8
+Linear transf,83.7
+W/o length pred,61.0
+AR Baseline,68.3
+TabDiT,50.8

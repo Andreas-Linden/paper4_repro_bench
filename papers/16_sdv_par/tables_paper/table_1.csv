@@ -1,0 +1,6 @@
+Dataset,Property,Count
+NASDAQ,Unique Sequences,103
+NASDAQ,Total Rows,"25,784"
+NASDAQ,Total Columns,8
+NASDAQ,Context Columns,3
+NASDAQ,Time-Varying Columns,3

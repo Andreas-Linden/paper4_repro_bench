@@ -1,0 +1,10 @@
+Model,Hetero.,Single-Seq.,Multi-Seq.,Cond. Gen.,Domain-Agnostic,Code,Sampling Time Rank (↓)
+TimeAutoDiff,Yes,Yes,Yes,Yes,Yes,Yes,3
+TimeDiff,Yes,Yes,No,No,No,No,--
+Diffusion-ts,No,Yes,No,No,Yes,Yes,5
+TSGM,No,Yes,No,No,Yes,Yes,6
+TimeGAN,No,Yes,No,No,Yes,Yes,2
+DoppelGANger,No,Yes,No,No,Yes,Yes,1
+EHR-M-GAN,Yes,Yes,No,No,No,Yes,--
+CPAR,Yes,No,Yes,No,Yes,Yes,4
+TabGPT,Yes,No,Yes,No,No,Yes,--

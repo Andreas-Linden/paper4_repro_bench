@@ -1,0 +1,37 @@
+Metric,Direction,Model,Baseball,Berka,California
+Accuracy,↑,ClavaDDPM,"0.79 [0.79, 0.80]","0.49 [0.49, 0.49]","0.77 [0.77, 0.78]"
+Accuracy,↑,REaLTabFormer,"0.77 [0.77, 0.78]","0.74 [0.73, 0.75]","0.89 [0.88, 0.92]"
+Accuracy,↑,RC-TGAN,"0.70 [0.69, 0.71]",-,"0.72 [0.69, 0.74]"
+Accuracy,↑,SDV/PARSynthesizer,"0.30 [0.29, 0.30]","0.27 [0.26, 0.28]",-
+Accuracy,↑,TabularARGN,"0.88 [0.87, 0.89]","0.79 [0.77, 0.80]","0.99 [0.98, 0.99]"
+Accuracy,↑,TabularARGN-DP,"0.79 [0.78, 0.80]","0.45 [0.44, 0.47]","0.94 [0.94, 0.94]"
+Univariate Accuracy,↑,ClavaDDPM,"0.88 [0.88, 0.88]","0.63 [0.63, 0.63]","0.83 [0.83, 0.83]"
+Univariate Accuracy,↑,REaLTabFormer,"0.83 [0.82, 0.84]","0.81 [0.80, 0.81]","0.92 [0.91, 0.93]"
+Univariate Accuracy,↑,RC-TGAN,"0.80 [0.79, 0.81]",-,"0.80 [0.79, 0.81]"
+Univariate Accuracy,↑,SDV/PARSynthesizer,"0.40 [0.40, 0.41]","0.34 [0.33, 0.35]",-
+Univariate Accuracy,↑,TabularARGN,"0.95 [0.94, 0.96]","0.87 [0.85, 0.88]","0.99 [0.98, 0.99]"
+Univariate Accuracy,↑,TabularARGN-DP,"0.92 [0.92, 0.93]","0.56 [0.55, 0.59]","0.97 [0.97, 0.97]"
+Bivariate Accuracy,↑,ClavaDDPM,"0.84 [0.84, 0.85]","0.63 [0.63, 0.64]","0.80 [0.80, 0.80]"
+Bivariate Accuracy,↑,REaLTabFormer,"0.70 [0.69, 0.71]","0.63 [0.62, 0.64]","0.90 [0.89, 0.91]"
+Bivariate Accuracy,↑,RC-TGAN,"0.71 [0.70, 0.72]",-,"0.71 [0.70, 0.72]"
+Bivariate Accuracy,↑,SDV/PARSynthesizer,"0.28 [0.27, 0.29]","0.23 [0.22, 0.24]",-
+Bivariate Accuracy,↑,TabularARGN,"0.77 [0.76, 0.78]","0.68 [0.66, 0.69]","0.98 [0.98, 0.98]"
+Bivariate Accuracy,↑,TabularARGN-DP,"0.74 [0.73, 0.74]","0.36 [0.35, 0.38]","0.95 [0.95, 0.95]"
+DCR Share,≈0.5,ClavaDDPM,"0.50 [0.50, 0.50]","0.50 [0.49, 0.50]","0.50 [0.50, 0.50]"
+DCR Share,≈0.5,REaLTabFormer,"0.50 [0.50, 0.50]","0.52 [0.51, 0.53]","0.50 [0.50, 0.50]"
+DCR Share,≈0.5,RC-TGAN,"0.49 [0.47, 0.51]",-,"0.50 [0.50, 0.50]"
+DCR Share,≈0.5,SDV/PARSynthesizer,"0.50 [0.50, 0.50]","0.51 [0.51, 0.52]",-
+DCR Share,≈0.5,TabularARGN,"0.50 [0.49, 0.50]","0.50 [0.49, 0.50]","0.50 [0.50, 0.50]"
+DCR Share,≈0.5,TabularARGN-DP,"0.50 [0.50, 0.50]","0.50 [0.50, 0.51]","0.50 [0.50, 0.50]"
+Coherence,↑,ClavaDDPM,"0.66 [0.66, 0.67]","0.38 [0.38, 0.39]","0.70 [0.70, 0.70]"
+Coherence,↑,REaLTabFormer,"0.79 [0.79, 0.79]","0.76 [0.75, 0.76]","0.85 [0.84, 0.85]"
+Coherence,↑,RC-TGAN,"0.59 [0.58, 0.61]",-,"0.59 [0.58, 0.61]"
+Coherence,↑,SDV/PARSynthesizer,"0.20 [0.20, 0.20]","0.23 [0.22, 0.24]",-
+Coherence,↑,TabularARGN,"0.91 [0.90, 0.92]","0.82 [0.81, 0.83]","0.98 [0.98, 0.98]"
+Coherence,↑,TabularARGN-DP,"0.72 [0.72, 0.73]","0.42 [0.41, 0.43]","0.89 [0.88, 0.89]"
+Generation Time,↓,ClavaDDPM,"196.05 [192.76, 197.87]","1299.56 [1269.92, 1319.62]","2419.92 [2408.43, 2434.85]"
+Generation Time,↓,REaLTabFormer,"1058.41 [1044.54, 1091.67]","17169.53 [15366.52, 18395.99]","23950.47 [16713.84, 27232.35]"
+Generation Time,↓,RC-TGAN,"16.69 [12.30, 21.92]",-,"249.29 [239.07, 259.08]"
+Generation Time,↓,SDV/PARSynthesizer,"1010.61 [984.48, 1044.59]","1162.28 [881.63, 1774.27]",-
+Generation Time,↓,TabularARGN,"48.55 [48.29, 48.99]","64.91 [64.10, 66.81]","520.21 [519.57, 521.01]"
+Generation Time,↓,TabularARGN-DP,"35.17 [35.08, 35.33]","70.30 [68.46, 71.69]","620.31 [618.81, 622.32]"

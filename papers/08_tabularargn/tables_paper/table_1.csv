@@ -1,0 +1,5 @@
+Layer,Flat,Sequential,Heuristic
+Embeddings,yes,yes,"3 · (d_in)^0.25"
+Regressors,yes,yes,"16 · max(1, ln(d_in))"
+Context Compressor,no,yes,"64 · max(1, ln(d_ctx))"
+History Compressor,no,yes,"32 · max(1, ln(d_tgt · s_q50))"

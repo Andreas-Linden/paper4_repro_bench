@@ -1,0 +1,7 @@
+Abbr,Name,# Train,# Validation,# Test,# Num,# Cat,Task type
+AB,Abalone,2672,669,836,7,1,Regression
+AD,Adult ROC,26048,6513,16281,6,8,Binclass
+BU,Buddy,12053,3014,3767,4,5,Multiclass
+CA,California Housing,13209,3303,4128,8,0,Regression
+DI,Diabetes,491,123,154,8,0,Binclass
+FB,Facebook Comments Volume,157638,19722,19720,50,1,Regression

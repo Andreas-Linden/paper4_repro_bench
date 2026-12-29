@@ -1,0 +1,12 @@
+Database,Metric,Direction,Scale,Seeds,ClavaDDPM,GRDM (Ours)
+Berka,Cardinality,↑,0-100,3,96.75 ± 0.26,99.65 ± 0.05
+Berka,Correlations,↑,0-100,3,93.07 ± 2.67,93.64 ± 0.18
+Berka,1-Hop,↑,0-100,3,98.35 ± 0.08,98.57 ± 0.13
+Berka,2-Hop,↑,0-100,3,97.87 ± 0.46,99.17 ± 0.51
+Instacart 05,Cardinality,↑,0-100,3,94.91 ± 1.50,99.96 ± 0.01
+Instacart 05,Correlations,↑,0-100,3,76.51 ± 0.34,95.06 ± 0.09
+Instacart 05,1-Hop,↑,0-100,3,97.99 ± 0.16,100.0 ± 0.00
+Movie Lens,Cardinality,↑,0-100,3,98.79 ± 0.13,98.80 ± 0.36
+Movie Lens,Correlations,↑,0-100,3,97.02 ± 0.37,94.56 ± 0.31
+CCS,Cardinality,↑,0-100,3,98.96 ± 0.79,99.79 ± 0.03
+CCS,Correlations,↑,0-100,3,98.00 ± 0.25,95.73 ± 0.18

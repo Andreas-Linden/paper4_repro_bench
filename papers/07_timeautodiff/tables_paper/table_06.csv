@@ -1,0 +1,10 @@
+Dataset,# of Rows,#-Cont.,#-Disc.,Seq. Type,Pred Score Col.
+Traffic,48205,3,5,Single,traffic volume
+Pollution,43825,5,3,Single,lr
+Hurricane,9937,4,4,Single,seasonal
+AirQuality,9358,1,12,Single,AH
+ETTh1,17431,7,0,Single,OT
+Energy,19736,27,1,Single,rv2
+Bike Sharing,731,6,6,Single,N.a.N
+Card Transaction,20000,2,6,Multi,Is Fraud?
+nasdaq100,18231,3,4,Multi,Industry

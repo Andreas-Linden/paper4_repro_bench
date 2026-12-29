@@ -1,0 +1,7 @@
+Table Section,Dataset,Train Rows,Avg. Train Len.,Holdout Rows,Avg. Holdout Len.,Num. Feat.,Cat. Feat.
+Sequential Data,Baseball,"71,095",7.11,"70,747",7.16,8,3
+Sequential Data,California,"844,641",2.74,"846,001",2.75,15,0
+Sequential Data,Berka,"526,442",234,"529,878",236,9,2
+Flat Context Data,Baseball,"10,000",-,"9,878",-,2,5
+Flat Context Data,California,"308,057",-,"308,058",-,10,0
+Flat Context Data,Berka,"2,250",-,"2,250",-,4,1

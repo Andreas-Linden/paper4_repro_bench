@@ -1,0 +1,7 @@
+Dataset,Table,Detector,Metric,Direction,SDV,RTF,Bold_Best
+Rossmann,Parent,Logistic Regression,LD,↑,78.67 ± 6.79,92.75 ± 4.28,
+Rossmann,Child,Logistic Regression,LD,↑,16.62 ± 0.86,59.00 ± 2.92,
+Rossmann,Merged,Logistic Regression,LD,↑,12.00 ± 0.73,50.69 ± 2.41,
+Airbnb,Parent,Logistic Regression,LD,↑,98.66 ± 1.34,99.68 ± 0.38,
+Airbnb,Child,Logistic Regression,LD,↑,0.00 ± 0.00,26.33 ± 0.78,
+Airbnb,Merged,Logistic Regression,LD,↑,96.71 ± 2.79,98.93 ± 0.82,

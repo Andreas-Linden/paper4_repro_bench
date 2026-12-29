@@ -1,0 +1,29 @@
+Database,Metric,Direction,Scale,Seeds,SDV,SingleTable,Denorm,ClavaDDPM,GRDM (Ours),Improvement (%),Highlighted_Best
+Berka,Cardinality,↑,0-100,3,> 5 tables,97.06 ± 0.80,96.06 ± 1.15,96.75 ± 0.26,99.65 ± 0.05,+2.67,GRDM (Ours)
+Berka,Column Shapes,↑,0-100,3,> 5 tables,94.58 ± 0.01,83.28 ± 0.97,94.60 ± 0.41,96.84 ± 0.14,+2.37,GRDM (Ours)
+Berka,Intra-Table Trends,↑,0-100,3,> 5 tables,91.72 ± 0.23,72.12 ± 0.73,90.53 ± 1.93,98.23 ± 0.03,+7.10,GRDM (Ours)
+Berka,Inter-Table Trends (1-hop),↑,0-100,3,> 5 tables,81.77 ± 1.19,55.77 ± 2.80,83.79 ± 4.21,91.41 ± 0.11,+9.09,GRDM (Ours)
+Berka,Inter-Table Trends (2-hop),↑,0-100,3,> 5 tables,78.09 ± 0.53,57.68 ± 1.67,85.87 ± 2.72,95.57 ± 0.04,+11.30,GRDM (Ours)
+Berka,Inter-Table Trends (3-hop),↑,0-100,3,> 5 tables,75.56 ± 0.34,55.59 ± 1.48,80.98 ± 3.12,92.43 ± 0.69,+14.14,GRDM (Ours)
+Instacart 05,Cardinality,↑,0-100,3,> 5 tables,94.73 ± 0.14,94.98 ± 0.84,94.91 ± 1.50,99.96 ± 0.01,+5.24,GRDM (Ours)
+Instacart 05,Column Shapes,↑,0-100,3,> 5 tables,89.30 ± 0.00,71.83 ± 0.32,90.18 ± 0.43,98.39 ± 0.18,+9.10,GRDM (Ours)
+Instacart 05,Intra-Table Trends,↑,0-100,3,> 5 tables,99.70 ± 0.00,88.74 ± 0.00,99.68 ± 0.02,97.59 ± 0.09,-2.12,SingleTable
+Instacart 05,Inter-Table Trends (1-hop),↑,0-100,3,> 5 tables,66.93 ± 0.07,62.58 ± 0.05,75.84 ± 0.36,88.49 ± 0.93,+16.68,GRDM (Ours)
+Instacart 05,Inter-Table Trends (2-hop),↑,0-100,3,> 5 tables,16.22 ± 13.41,0.00 ± 0.00,14.40 ± 20.37,92.95 ± 0.07,+473.06,GRDM (Ours)
+RelBench-F1,Cardinality,↑,0-100,3,> 5 tables,94.94 ± 1.06,93.39 ± 1.56,94.04 ± 2.33,98.44 ± 0.16,+3.69,GRDM (Ours)
+RelBench-F1,Column Shapes,↑,0-100,3,> 5 tables,95.93 ± 0.16,89.25 ± 0.28,95.19 ± 0.75,95.71 ± 0.05,-0.23,SingleTable
+RelBench-F1,Intra-Table Trends,↑,0-100,3,> 5 tables,95.80 ± 0.29,90.30 ± 0.56,94.71 ± 0.63,95.00 ± 0.11,-0.84,SingleTable
+RelBench-F1,Inter-Table Trends (1-hop),↑,0-100,3,> 5 tables,79.61 ± 0.65,65.60 ± 0.45,88.19 ± 0.27,90.85 ± 0.15,+3.02,GRDM (Ours)
+RelBench-F1,Inter-Table Trends (2-hop),↑,0-100,3,> 5 tables,74.10 ± 2.71,62.21 ± 0.38,83.17 ± 1.39,93.67 ± 0.03,+12.62,GRDM (Ours)
+Movie Lens,Cardinality,↑,0-100,3,> 5 tables,98.99 ± 0.16,98.87 ± 0.26,98.79 ± 0.13,98.80 ± 0.36,-0.19,SingleTable
+Movie Lens,Column Shapes,↑,0-100,3,> 5 tables,99.19 ± 0.00,78.03 ± 0.17,99.11 ± 0.09,97.22 ± 0.48,-1.99,SingleTable
+Movie Lens,Intra-Table Trends,↑,0-100,3,> 5 tables,98.56 ± 0.01,57.33 ± 0.10,98.52 ± 0.05,95.25 ± 0.35,-3.36,SingleTable
+Movie Lens,Inter-Table Trends (1-hop),↑,0-100,3,> 5 tables,92.72 ± 0.09,77.45 ± 1.93,92.11 ± 2.12,94.34 ± 0.89,+1.75,GRDM (Ours)
+CCS,Cardinality,↑,0-100,3,74.36 ± 8.40,99.37 ± 0.16,26.70 ± 0.20,98.96 ± 0.79,99.79 ± 0.03,+0.42,GRDM (Ours)
+CCS,Column Shapes,↑,0-100,3,69.04 ± 4.38,95.20 ± 0.00,79.29 ± 0.13,92.64 ± 3.93,97.30 ± 0.36,+2.21,GRDM (Ours)
+CCS,Intra-Table Trends,↑,0-100,3,94.84 ± 1.00,98.96 ± 0.00,86.60 ± 0.14,97.75 ± 1.70,94.82 ± 1.20,-4.18,SingleTable
+CCS,Inter-Table Trends (1-hop),↑,0-100,3,21.74 ± 9.62,51.62 ± 0.22,57.77 ± 0.69,72.65 ± 8.10,85.38 ± 3.03,+17.52,GRDM (Ours)
+California,Cardinality,↑,0-100,3,71.45 ± 0.00,99.89 ± 0.04,99.87 ± 0.02,98.99 ± 0.69,99.96 ± 0.01,+0.07,GRDM (Ours)
+California,Column Shapes,↑,0-100,3,72.32 ± 0.00,99.51 ± 0.04,94.99 ± 0.02,98.76 ± 0.27,98.75 ± 0.00,-0.76,SingleTable
+California,Intra-Table Trends,↑,0-100,3,50.23 ± 0.00,98.69 ± 0.08,94.17 ± 0.01,97.65 ± 0.39,97.35 ± 0.02,-1.36,SingleTable
+California,Inter-Table Trends (1-hop),↑,0-100,3,54.89 ± 0.00,92.96 ± 0.05,87.24 ± 0.10,95.34 ± 0.48,96.16 ± 0.05,+0.86,GRDM (Ours)

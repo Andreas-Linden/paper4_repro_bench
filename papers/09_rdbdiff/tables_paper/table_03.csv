@@ -1,0 +1,7 @@
+Database,# Tables,# Foreign Key Pairs,Depth,Total # Attributes,# Rows in Largest Table,# Dimension Tables
+Berka,8,8,4,41,"1,056,320",1
+Intacart 05,6,6,3,12,"1,616,315",3
+RelBench-F1,9,13,3,21,"28,115",3
+Movie Lens,7,6,2,14,"996,159",0
+CCS,5,4,2,11,"383,282",1
+California,2,1,2,15,"1,690,642",0

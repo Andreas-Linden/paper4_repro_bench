@@ -1,0 +1,11 @@
+Method,Repository,Note
+TabularARGN,https://github.com/mostly-ai/mostlyai-engine,
+TabSyn,https://github.com/amazon-science/tabsyn,
+STaSY,https://github.com/amazon-science/tabsyn,
+TabMT,https://github.com/fangliancheng/TabDAR*,"*As of January 2025, the TabDAR repo is not publicly available. We thank (Zhang et al., 2024a) for providing their code upfront."
+CT-GAN,https://github.com/vanderschaarlab/synthcity,
+UnmaskingTrees,https://github.com/calvinmccarter/unmasking-trees,
+SDV,https://github.com/sdv-dev/SDV,
+RC-TGAN,https://github.com/croesuslab/RCTGAN,
+REaLTabFormer,https://github.com/worldbank/REaLTabFormer,
+ClavaDDPM,https://github.com/weipang142857/ClavaDDPM,

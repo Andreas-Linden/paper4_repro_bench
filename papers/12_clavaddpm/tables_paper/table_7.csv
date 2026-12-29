@@ -1,0 +1,3 @@
+Method,Direction,Metric,Household,Individual,Transaction,Order,Best_Highlighted_In_Paper
+DCR-SMOTE,↑ (higher = farther from real record / better privacy),Median DCR,0.0295,0.0304,0.0082,0.0029,None
+DCR-ClavaDDPM,↑ (higher = farther from real record / better privacy),Median DCR,0.0647,0.0407,0.0097,0.0101,"All 4 tables (Household; Individual; Transaction; Order)"

@@ -1,0 +1,3 @@
+Method,Rossmann | MLD-TS ↓,Rossmann | LD-SR ↑,Airbnb | MLD-TS ↓,Airbnb | LD-SR ↑,PKDD'99 Financial | MLD-TS ↓,PKDD'99 Financial | LD-SR ↑
+AR Baseline (ours),97.80 ± 2.20,49.97 ± 3.26,77.23 ± 1.46,56.43 ± 2.80,92.87 ± 1.68,71.93 ± 1.34
+TabDiT (ours),82.60 ± 3.92,77.07 ± 5.37,55.07 ± 3.52,78.07 ± 2.77,85.53 ± 4.18,79.10 ± 6.09

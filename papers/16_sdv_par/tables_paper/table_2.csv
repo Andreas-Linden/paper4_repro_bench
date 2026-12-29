@@ -1,0 +1,8 @@
+Dataset,Metric,Direction,Statistic,Synthetic Data (CPAR),Synthetic Data (CTGAN)
+NASDAQ,MSAS Score,↑,Sequence Length,0.486,0.311
+NASDAQ,MSAS Score,↑,Column Mean,0.667,0.644
+NASDAQ,MSAS Score,↑,Column Median,0.654,0.835
+NASDAQ,MSAS Score,↑,Column Standard Deviation,0.282,0.162
+NASDAQ,MSAS Score,↑,"Inter-Row Difference (rows n, n+1)",0.684,0.673
+NASDAQ,MSAS Score,↑,"Inter-Row Difference (rows n, n+5)",0.712,0.707
+NASDAQ,MSAS Score,↑,Inter-Row Difference (average),0.729,0.725

@@ -1,0 +1,13 @@
+Metric,Direction,Method,Traffic,Pollution,Hurricane,AirQuality
+MMD Score,↓,TimeAutoDiff,0.000629,0.000895,0.000891,0.001531
+MMD Score,↓,TimeGAN,0.001738,0.009791,0.002775,0.042986
+MMD Score,↓,DoppelGANer,0.000644,0.000960,0.005489,0.017038
+MMD Score,↓,Diffusion-TS,0.005099,0.037102,0.078387,0.004144
+MMD Score,↓,TSGM,0.001484,0.006322,0.031971,0.013777
+MMD Score,↓,real vs. real,0.000000,0.000000,0.000000,0.000000
+Entropy Score,Context-dependent (higher=more diverse; evaluate with fidelity),TimeAutoDiff,6419.404,8472.642,7129.152,16570.016
+Entropy Score,Context-dependent (higher=more diverse; evaluate with fidelity),TimeGAN,6714.156,11021.597,7804.343,15343.967
+Entropy Score,Context-dependent (higher=more diverse; evaluate with fidelity),DoppelGANer,3941.083,8656.403,6946.678,8708.616
+Entropy Score,Context-dependent (higher=more diverse; evaluate with fidelity),Diffusion-TS,9763.042,7372.591,9861.151,15934.365
+Entropy Score,Context-dependent (higher=more diverse; evaluate with fidelity),TSGM,11899.225,11854.764,6535.306,15766.673
+Entropy Score,Context-dependent (higher=more diverse; evaluate with fidelity),Real,5983.576,6976.253,6613.284,14952.996

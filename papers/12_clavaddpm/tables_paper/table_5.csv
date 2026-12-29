@@ -1,0 +1,4 @@
+Hyperparameter,California,Instacart 05,Berka,Movie Lens,CCS
+Num Clusters k,25,50,20,50,25
+Parent Scale λ,1,1,1.5,1,1
+Classifier Scale η,1,1,1,1,1

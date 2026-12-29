@@ -1,0 +1,4 @@
+Method,MLD-TS ↓,LD-SR ↑,MLE-TS ↑
+Original,-,-,73.22
+AR Baseline (ours),58.03,83.33,70.41
+TabDiT (ours),56.77,83.72,71.38

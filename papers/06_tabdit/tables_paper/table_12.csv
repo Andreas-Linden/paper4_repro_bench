@@ -1,0 +1,13 @@
+Hyperparameter,Value
+Optimizer,AdamW
+Positional encoding,frequency-based
+Learning rate,1e-04
+Dropout,0.1
+Batch size,128
+Model size (parameters),140M
+DiT depth,12
+DiT num heads,12
+Hidden size (d),792
+Diffusion steps,200
+p_d,0.005
+s,4

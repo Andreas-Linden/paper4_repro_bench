@@ -1,0 +1,13 @@
+Database,Metric,Direction,Scale,Seeds,GRDM,Real Graph
+Movie Lens,Cardinality,↑,0-100,3,98.80 ± 0.36,100.0 ± 0.00
+Movie Lens,Column Shapes,↑,0-100,3,97.22 ± 0.48,97.31 ± 0.33
+Movie Lens,Intra-Table Trends,↑,0-100,3,95.25 ± 0.35,95.50 ± 0.35
+Movie Lens,1-Hop,↑,0-100,3,94.34 ± 0.89,94.71 ± 0.82
+CCS,Cardinality,↑,0-100,3,99.79 ± 0.03,100.0 ± 0.00
+CCS,Column Shapes,↑,0-100,3,97.30 ± 0.36,97.08 ± 0.31
+CCS,Intra-Table Trends,↑,0-100,3,94.82 ± 1.20,93.35 ± 2.02
+CCS,1-Hop,↑,0-100,3,85.38 ± 3.03,87.87 ± 2.70
+California,Cardinality,↑,0-100,3,99.96 ± 0.01,100.0 ± 0.00
+California,Column Shapes,↑,0-100,3,98.75 ± 0.00,98.75 ± 0.01
+California,Intra-Table Trends,↑,0-100,3,97.35 ± 0.02,97.36 ± 0.02
+California,1-Hop,↑,0-100,3,96.16 ± 0.05,96.14 ± 0.08

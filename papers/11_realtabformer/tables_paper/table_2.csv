@@ -1,0 +1,7 @@
+Dataset,Table,Detector,Metric,Direction,SDV,RTF,Bold_Best
+Rossmann,Parent,Random Forest,LD,↑,31.77 ± 3.41,81.04 ± 4.54,RTF
+Rossmann,Child,Random Forest,LD,↑,6.53 ± 0.39,52.08 ± 0.89,RTF
+Rossmann,Merged,Random Forest,LD,↑,2.80 ± 0.25,28.33 ± 2.31,RTF
+Airbnb,Parent,Random Forest,LD,↑,7.37 ± 0.72,89.65 ± 1.92,RTF
+Airbnb,Child,Random Forest,LD,↑,0.00 ± 0.00,30.48 ± 0.79,RTF
+Airbnb,Merged,Random Forest,LD,↑,0.00 ± 0.00,21.43 ± 1.10,RTF

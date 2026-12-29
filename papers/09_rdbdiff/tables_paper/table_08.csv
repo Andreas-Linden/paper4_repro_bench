@@ -1,0 +1,5 @@
+Database,Metric,Direction,Scale,Seeds,0.5x (1.037M),1x (2.076M),2x (4.154M),5x (10.381M),10x (20.755M)
+California,Cardinality,↑,0-100,N/A (not stated),99.89,99.96,99.96,99.99,99.97
+California,Column Shapes,↑,0-100,N/A (not stated),97.67,97.67,97.69,97.68,97.67
+California,Intra-Table Trends,↑,0-100,N/A (not stated),95.12,95.12,95.15,95.14,95.14
+California,1-Hop,↑,0-100,N/A (not stated),94.67,94.64,94.64,94.63,94.64

@@ -1,0 +1,4 @@
+Metric / Method,Direction,Seeds,California (Household),California (Individual),Berka (Transaction),Instacart 05 (Order),Bold_Highest
+Mean DCR - Holdout Set,↑ (L1 dist; reference),N/A (not stated),0.094,0.206,0.012,0.012,Instacart 05 (Order)
+Mean DCR - ClavaDDPM,↑ (L1 dist),N/A (not stated),0.104,0.177,0.019,0.007,
+Mean DCR - GRDM (Ours),↑ (L1 dist),N/A (not stated),0.119,0.259,0.028,0.009,California (Household); California (Individual); Berka (Transaction)
