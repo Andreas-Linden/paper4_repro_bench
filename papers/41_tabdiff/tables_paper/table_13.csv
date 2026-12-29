@@ -1,0 +1,4 @@
+Method,"Shape (%, ↓)","Trend (%, ↓)",Shape Std. (↓),Trend Std. (↓)
+TabSyn,0.81,1.93,1.01,0.88
+TabDiff-Fixed,0.74,1.73,0.42,0.75
+TabDiff-Learn.,0.63,1.49,0.29,0.64

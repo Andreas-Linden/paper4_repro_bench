@@ -1,0 +1,29 @@
+Dataset,Pre-processing,C2ST (XGB)
+Adult,Base,0.0080
+Adult,IV,0.6239
+Adult,QN,0.7544
+Adult,IV + QN,0.8910
+Beijing,Base,0.0068
+Beijing,IV,0.0072
+Beijing,QN,0.6088
+Beijing,IV + QN,0.5744
+Default,Base,0.0103
+Default,IV,0.0200
+Default,QN,0.2719
+Default,IV + QN,0.2799
+Diabetes,Base,0.7968
+Diabetes,IV,0.7915
+Diabetes,QN,0.7884
+Diabetes,IV + QN,0.7889
+Magic,Base,0.7721
+Magic,IV,0.7743
+Magic,QN,0.8585
+Magic,IV + QN,0.8627
+News,Base,0.0000
+News,IV,0.0000
+News,QN,0.1588
+News,IV + QN,0.1132
+Shoppers,Base,0.0022
+Shoppers,IV,0.5822
+Shoppers,QN,0.8194
+Shoppers,IV + QN,0.8866

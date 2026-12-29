@@ -1,0 +1,7 @@
+Category,Metric,Direction,Zero-Shot,Real + Noise,Real,SBBTS
+Classification metrics,Accuracy,Higher is better,0.494,0.518 (0.008),0.521 (0.006),0.532 (0.005)
+Classification metrics,Log Loss,Lower is better,0.756,0.695 (0.004),0.693 (0.003),0.691 (0.002)
+Classification metrics,ROC AUC,Higher is better,0.486,0.494 (0.012),0.497 (0.008),0.521 (0.007)
+Financial metrics,Avg Daily Return (%),Higher is better,-0.020,0.086 (0.035),0.112 (0.020),0.143 (0.015)
+Financial metrics,Std Daily Return (%),Lower is better,0.103,0.105 (0.003),0.110 (0.002),0.108 (0.002)
+Financial metrics,Sharpe Ratio,Higher is better,-0.254,1.300 (0.44),1.613 (0.33),2.113 (0.20)

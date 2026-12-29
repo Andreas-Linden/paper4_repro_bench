@@ -1,0 +1,8 @@
+Dataset,# Rows,# Num,# Cat,# Max Cat,# Train,# Test,Task
+Adult,"48,842",6,9,42,"32,561","16,281",Classification
+Beijing,"43,824",7,5,31,"39,441","4,383",Regression
+Default,"30,000",14,11,11,"27,000","3,000",Classification
+Diabetes,"101,766",9,27,716,"81,412","20,354",Classification
+Magic,"19,019",10,1,2,"17,117","1,902",Classification
+News,"39,644",46,2,7,"35,679","3,965",Regression
+Shoppers,"12,330",10,8,20,"11,097","1,233",Classification

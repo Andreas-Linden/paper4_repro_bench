@@ -2,12 +2,14 @@ schema_version: 1
 project: paper4_repro_bench
 description: Master machine-readable index of all audited papers, repositories, pipelines, and reproducibility verdicts.
 roster_total: 43
-audited_count: 39
+newly_discovered_count: 1
+audited_count: 44
 completed_categories:
   - A
   - B
   - C
   - D
+  - E
 
 papers:
   - paper_id: 01_seq2synth
@@ -1423,6 +1425,162 @@ papers:
         shared_pipeline: null
       - dataset: "Colored MNIST 3<->2, CelebA 128x128 VQ-GAN (Table 2), Latent DSBM (App. C.3), Amazon Reviews Text (Tables 3-4) & External Baselines"
         task: "Pre-fix t==1 ICML bug, invalid Amazon NLL-vs-PPL & self-BLEU-vs-ref-BLEU Table 3 + Yelp overwrite bug, 96-480 A100 GPU-h/run & eval drift"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 40_tabpc
+    roster_index: 40
+    category: E
+    short_name: TabPC
+    title: "A Sobering Look at Tabular Data Generation via Probabilistic Circuits"
+    authors: [Davide Scassola, Dylan Ponsford, Adrián Javaloy, Sebastiano Saccani, Luca Bortolussi, Henry Gouk, Antonio Vergari]
+    year: 2026
+    venue: "UAI 2026 (PMLR 337)"
+    arxiv_id: "2603.23016"
+    arxiv_version: "v2"
+    bibtex_key: scassola2026tabpc
+    repo_url: "https://github.com/april-tools/tabpc"
+    repo_branch: main
+    repo_commit_sha: "b821a47a9ca9f674f1083d1309b1e7e548657c0d"
+    submodules:
+      cirkit: "https://github.com/dylanponsford/cirkit.git@cc02ed2964308a2e3d009ca71bb5548920d18891"
+    license: Apache-2.0
+    tables_extracted: 22
+    figures_extracted: 18
+    audit_path: papers/40_tabpc/audit.md
+    figures_path: papers/40_tabpc/figures_paper.md
+    tables_dir: papers/40_tabpc/tables_paper
+    split_topologies:
+      - STATIC_IID_ROW_SPLIT (Adult 66.7/33.3, Diabetes 60/20/20 discarding val, 5 UCI 90/10; fidelity scored against train.csv, conditional against test.csv)
+    experiments:
+      - dataset: "7 UCI static tables (Adult, Beijing, Default, Diabetes, Magic, News, Shoppers) — Main, TabPFN v3, BPD-vs-C2ST, Conditional 0-100%, Ablations (Tables 1-22)"
+        task: "Category E static mixed-type boundary reference (codec, Theorem 2.1 C2ST-LR, wNMIS, OneClass alpha-Precision/beta-Recall; 0 temporal P01-P07 overlap)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: null
+
+  - paper_id: 41_tabdiff
+    roster_index: 41
+    category: E
+    short_name: TabDiff
+    title: "TabDiff: a Mixed-type Diffusion Model for Tabular Data Generation"
+    authors: [Juntong Shi, Minkai Xu, Harper Hua, Hengrui Zhang, Stefano Ermon, Jure Leskovec]
+    year: 2025
+    venue: "ICLR 2025"
+    arxiv_id: "2410.20626"
+    arxiv_version: "v3"
+    bibtex_key: shi2025tabdiff
+    repo_url: "https://github.com/MinkaiXu/TabDiff"
+    repo_branch: main
+    repo_commit_sha: "5ecdb3356261aea72716cc9a779f31d7ad083bf4"
+    license: MIT
+    tables_extracted: 14
+    figures_extracted: 11
+    audit_path: papers/41_tabdiff/audit.md
+    figures_path: papers/41_tabdiff/figures_paper.md
+    tables_dir: papers/41_tabdiff/tables_paper
+    split_topologies:
+      - STATIC_IID_ROW_SPLIT (90/10 UCI i.i.d. row split, 50/50 DCR split; fidelity scored in-sample vs train real.csv)
+    experiments:
+      - dataset: "7 UCI static tables (Adult, Default, Shoppers, Magic, Beijing, News, Diabetes) — Unconditional (Tables 1-3, 5, 7-9, 11-14) & 6-Dataset DCR (Table 10)"
+        task: "Category E static mixed-type boundary reference (joint VE + absorbing [MASK] diffusion + Gumbel-Softmax schedules; 0 temporal P01-P07 overlap)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: null
+      - dataset: "7 UCI Missing Value Imputation + CFG (Table 4), Magic DCR & External Baselines"
+        task: "Invalid micro-AUC 2-col one-hot vs macro-AUC, /4 vs /7 average inflation, broken y_only schedule load & absent baseline/magic_dcr code"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 42_tabsyn
+    roster_index: 42
+    category: E
+    short_name: TabSyn
+    title: "Mixed-Type Tabular Data Synthesis with Score-based Diffusion in Latent Space"
+    authors: [Hengrui Zhang, Jiani Zhang, Balasubramaniam Srinivasan, Zhengyuan Shen, Xiao Qin, Christos Faloutsos, Huzefa Rangwala, George Karypis]
+    year: 2024
+    venue: "ICLR 2024 (Oral)"
+    arxiv_id: "2310.09656"
+    arxiv_version: "v3"
+    bibtex_key: zhang2024tabsyn
+    repo_url: "https://github.com/amazon-science/tabsyn"
+    repo_branch: main
+    repo_commit_sha: "cb5ac0f74ec36ee88e7a974a393dfbef50d42da7"
+    license: Apache-2.0
+    tables_extracted: 13
+    figures_extracted: 10
+    audit_path: papers/42_tabsyn/audit.md
+    figures_path: papers/42_tabsyn/figures_paper.md
+    tables_dir: papers/42_tabsyn/tables_paper
+    split_topologies:
+      - STATIC_IID_ROW_SPLIT (90/10 UCI i.i.d. row split; VAE validates directly on X_test; Shape/Trend/C2ST/alpha-Precision/beta-Recall scored vs 90% train real.csv)
+    experiments:
+      - dataset: "6 UCI static tables (Adult, Default, Shoppers, Magic, Beijing, News) — Unconditional Quality & MLE (Tables 1-5, 8-11) & DCR (Table 13)"
+        task: "Category E static mixed-type boundary reference (Transformer VAE latent codec + Karras EDM MLP & canonical eval origin; 0 temporal P01-P07 overlap)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: null
+      - dataset: "6 UCI Zero-Shot Target Imputation (Table 12)"
+        task: "Unconditional args.epoch crash, 'bin_class' vs 'binclass' unmasked target leak, micro-AUC inflation & missing regression evaluator"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 43_cdtd
+    roster_index: 43
+    category: E
+    short_name: CDTD
+    title: "Continuous Diffusion for Mixed-Type Tabular Data"
+    authors: [Markus Mueller, Kathrin Gruber, Dennis Fok]
+    year: 2025
+    venue: "ICLR 2025"
+    arxiv_id: "2312.10431"
+    arxiv_version: "v7"
+    bibtex_key: mueller2025cdtd
+    repo_url: "https://github.com/muellermarkus/cdtd"
+    repo_branch: main
+    repo_commit_sha: "673ff190e4baed651809db6b18174ecebe93bd11"
+    license: "MIT (vendored synthcity/ & experiments/tabsyn/ are Apache-2.0)"
+    tables_extracted: 29
+    figures_extracted: 25
+    audit_path: papers/43_cdtd/audit.md
+    figures_path: papers/43_cdtd/figures_paper.md
+    tables_dir: papers/43_cdtd/tables_paper
+    split_topologies:
+      - STATIC_IID_ROW_SPLIT (60/20/20 random split, random_state=42 across 11 bundled static CSVs)
+    experiments:
+      - dataset: "11 static tables (bundled in data/raw_data/) — CDTD (single/per-type/per-feature), Ablations A-D, Sensitivity & Bundled Baselines (Tables 1-29)"
+        task: "Category E static mixed-type boundary reference (continuous score interpolation + entropy calibration + per-type Logistic timewarping; 0 temporal P01-P07 overlap)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: null
+
+  - paper_id: 44_sbbts
+    roster_index: 44
+    category: D
+    newly_discovered: true
+    short_name: SBBTS
+    title: "SBBTS: A Unified Schrödinger–Bass Framework for Synthetic Financial Time Series"
+    authors: [Alexandre Alouadi, Grégoire Loeper, Célian Marsala, Othmane Mazhar, Huyên Pham]
+    year: 2026
+    venue: "arXiv preprint (2026)"
+    arxiv_id: "2604.07159"
+    arxiv_version: "v1"
+    bibtex_key: alouadi2026sbbts
+    repo_url: "https://github.com/alexouadi/SBBTS"
+    repo_branch: master
+    repo_commit_sha: "a76cadea519a6b7e2d1d2ee5762f277a619d3dfc"
+    license: "UNSPECIFIED (no LICENSE or COPYING file in repository; All Rights Reserved by default)"
+    tables_extracted: 5
+    figures_extracted: 7
+    audit_path: papers/44_sbbts/audit.md
+    figures_path: papers/44_sbbts/figures_paper.md
+    tables_dir: papers/44_sbbts/tables_paper
+    split_topologies:
+      - NO_HOLDOUT_POPULATION (synthetic 2D Heston L=252)
+      - CHRONOLOGICAL_SPLIT (S&P 500 433 assets: 2263 train / 377 val / 380 test; global std & m=16 full-period PCA leakage signals)
+    experiments:
+      - dataset: "Synthetic Heston 2D L=252 (Fig. 2, Table 3), S&P 500 PCA/Cluster Generation (Figs. 5-7) & Optional P01 Algorithmic Adaptation"
+        task: "Neural Schrödinger-Bass TSG (after fixing live-grad moving targets, inference causal mask, 4 import/path crashes, train-only scale & missing-LICENSE caveat)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: "P01_uncond_ts_w24 (optional Category D adaptation only)"
+      - dataset: "S&P 500 TabICL Forecasting & Augmentation (Tables 1 & 5, Figs. 3-4), Table 4 VaR/ES vs SBTS & External Baselines"
+        task: "0% TabICL/baseline/metric code in repo, 252-day 99.6% NaN synthetic feature bomb, 10x Table 1 Std Daily Return error & insignificant Sharpe gain"
         verdict: BLACK_BOX_AVOID
         shared_pipeline: null
 

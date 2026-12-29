@@ -1,0 +1,12 @@
+Dataset,Source_URL,License,Prediction_Task,Total_Observations,Num_Categorical_Features,Num_Continuous_Features,Min_Categories,Max_Categories
+acsincome,https://fairlearn.org/main/user_guide/datasets/acs_income.html,CC0,regression,1664500,8,3,2,529
+adult,https://www.kaggle.com/datasets/wenruliu/adult-income-dataset,CC BY 4.0,binary class.\,48842,9,6,2,42
+bank,https://archive.ics.uci.edu/dataset/222/bank+marketing,CC BY 4.0,binary class.,41188,11,10,2,12
+beijing,https://archive.ics.uci.edu/dataset/381/beijing+pm2+5+data,CC BY 4.0,regression,41757,1,10,4,4
+churn,https://archive.ics.uci.edu/dataset/563/iranian+churn+dataset,CC BY 4.0,binary class.,3150,5,9,2,5
+covertype,https://archive.ics.uci.edu/dataset/31/covertype,CC BY 4.0,binary class.,581012,44,10,2,2
+default,https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients,CC BY 4.0,binary class.,30000,10,14,2,11
+diabetes,https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008,CC BY 4.0,binary class.,101766,28,9,2,716
+lending,https://www.kaggle.com/datasets/joebeachcapital/lending-club,DbCL 1.0,regression,9182,10,34,2,3151
+news,https://archive.ics.uci.edu/dataset/332/online+news+popularity,CC BY 4.0,regression,39644,14,46,2,2
+nmes,https://vincentarelbundock.github.io/Rdatasets/doc/AER/NMES1988.html,unknown,regression,4406,8,11,2,4

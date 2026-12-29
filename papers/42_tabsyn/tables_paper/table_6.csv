@@ -1,0 +1,7 @@
+Dataset,# Rows,# Num,# Cat,# Train,# Validation,# Test,Task
+Adult,"48,842",6,9,"28,943","3,618","16,281",Classification
+Default,"30,000",14,11,"24,000","3,000","3,000",Classification
+Shoppers,"12,330",10,8,"9,864","1,233","1,233",Classification
+Magic,"19,019",10,1,"15,215","1,902","1,902",Classification
+Beijing,"43,824",7,5,"35,058","4,383","4,383",Regression
+News,"39,644",46,2,"31,714","3,965","3,965",Regression

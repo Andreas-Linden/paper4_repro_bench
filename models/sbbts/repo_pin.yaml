@@ -1,0 +1,19 @@
+model_id: sbbts
+role: "Newly discovered 2026 Schrödinger-Bass Bridge time-series generator (direct successor to Robust SBTS / Nonparametric SBTS; optional Category D continuous companion on P01_uncond_ts_w24 after 5 core fixes)"
+source_paper: 44_sbbts
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+published_sp500_tabicl_and_table4_tier: BLACK_BOX_AVOID
+p01_to_p07_overlap: "P01_uncond_ts_w24 (optional algorithmic adaptation only; published Heston/S&P500 experiments have 0 overlap with P01-P07)"
+git_url: "https://github.com/alexouadi/SBBTS"
+branch: master
+commit_sha: "a76cadea519a6b7e2d1d2ee5762f277a619d3dfc"
+license: "UNSPECIFIED (no LICENSE or COPYING file in repository; All Rights Reserved by default — pin externally only)"
+python_requires: ">=3.10,<3.12"
+hardware_requirements:
+  training_and_sampling: "Pure PyTorch + Numba JIT (0 custom C++/CUDA extensions); 1x CUDA GPU recommended (paper used A100 40 GB; 1,224 NFE at W=24 / 15,372 NFE at L=252); clean_memory (training_sbbts_dsbm.py:161-163) crashes on MPS."
+required_patches:
+  - "Wrap outer-iteration Bass target evaluation (training/training_sbbts_dsbm.py:94-105,121-128) in torch.no_grad() / .detach() — upstream differentiates straight through live moving targets y_0_, y_T_ for k >= 1 and mutates validation targets every epoch."
+  - "Fix inference causal-mask leakage in models/encoder_only.py:75-77: pass mask=self.mask at inference too (upstream passes mask=None when training=False, causing bidirectional Layer-1 leakage on n_layers >= 2)."
+  - "Fix 4 out-of-the-box crashes: bare imports encoder_only (models/sbbts_model.py:7) and early_stopping (training_sbbts_dsbm.py:8), dead BNPP import gmlab_projects (run_augmentation.py:6), and .pkl vs .npy cluster path mismatch (run_augmentation.py:15)."
+  - "Fix global std scaler scope (run_heston.py:27, run_augmentation.py:27 fit scale before 80/20 split), sample initial state empirically instead of hardcoding x_0[:1,:1] (training_sbbts_dsbm.py:146), fix seaborn shade=True (utils/get_params.py:239-244), and pin requirements.txt."
+  - "Never reproduce published S&P 500 TabICL / Table 1 / Table 4 / Table 5 from this repo: 0% TabICL/baseline/metric code exists, 252-day synthetic feature builder emits 99.6% NaNs, Table 1 misprints Std Daily Return off by 10x (0.108% vs 1.08%), Table 5 Sharpe gains are statistically insignificant, and plot_metrics.py:106 plots only 3 windows per cluster."

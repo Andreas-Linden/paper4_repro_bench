@@ -1,0 +1,9 @@
+Method,Base Model,Compatibility,Robustness,Quality,Efficiency
+CTGAN,GAN,✓,✗,✗,✓
+TVAE,VAE,✓,✓,✗,✓
+GOGGLE,VAE,✗,✗,✗,✓
+GReaT,AR,✓,✗,✗,✗
+STaSy,Diffusion,✗,✓,✓,✗
+CoDi,Diffusion,✓,✗,✗,✗
+TabDDPM,Diffusion,✓,✗,✓,✗
+TabSyn,Diffusion,✓,✓,✓,✓

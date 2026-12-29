@@ -1,0 +1,4 @@
+Method,Train.T (min),Sample.T (sec),NFE (per step)
+TabDDPM,112,125.1 ± 0.01,1
+TabSyn,45+40=85,8.8 ± 0.005,2
+TabDiff,94,15.2 ± 0.007,2

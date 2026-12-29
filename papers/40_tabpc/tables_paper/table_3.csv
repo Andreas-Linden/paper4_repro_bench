@@ -1,0 +1,8 @@
+Dataset,TabPC_Num_Units,TabPC_Batch_Size,TabPC_Learning_Rate,Shallow_Mixture_Num_Components_K
+Adult,4096,512,0.25,20000
+Beijing,4096,512,0.25,50000
+Default,512,512,0.10,20000
+Diabetes,2048,512,0.25,20000
+Magic,2048,256,0.10,10000
+News,1024,512,0.10,10000
+Shoppers,2048,512,0.10,20000

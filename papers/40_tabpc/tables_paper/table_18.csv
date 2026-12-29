@@ -1,0 +1,8 @@
+Dataset,TabPC_BPD_Training,TabPC_BPD_Validation,TabPC_BPD_Test
+Adult,1.1227,1.0476,1.0500
+Beijing,1.3615,1.3582,1.4655
+Default,0.3431,0.3458,0.5583
+Diabetes,1.2901,1.1650,1.2906
+Magic,0.5294,0.5283,0.9391
+News,0.3894,0.3884,0.5832
+Shoppers,0.9056,0.8978,1.0208

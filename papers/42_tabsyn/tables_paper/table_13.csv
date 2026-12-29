@@ -1,0 +1,6 @@
+Method,Default (DCR %; closer to 50% is better),Shoppers (DCR %; closer to 50% is better)
+SMOTE,91.41%±3.42,96.40%±4.70
+STaSy,50.23%±0.09,51.53%±0.16
+CoDi,51.82%±0.26,51.06%±0.18
+TabDDPM,52.15%±0.20,63.23%±0.25
+TabSyn,51.20%±0.18,52.90%±0.22

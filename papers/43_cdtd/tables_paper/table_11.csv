@@ -1,0 +1,9 @@
+Metric,Direction,SMOTE,ARF,CTGAN,TVAE,TabDDPM,CoDi,TabSyn,CDTD (single),CDTD (per type),CDTD (per feature)
+RMSE (abs. diff.),Lower the Better,0.366,0.091,0.635,0.868,0.674,0.278,0.309,0.086,0.091,0.102
+F1 (abs. diff.),Lower the Better,0.068,0.053,0.130,0.074,0.020,0.048,0.111,0.020,0.015,0.014
+AUC (abs. diff.),Lower the Better,0.043,0.020,0.080,0.065,0.023,0.039,0.066,0.015,0.014,0.015
+L2 distance of corr.,Lower the Better,1.287,1.321,2.190,2.707,3.001,2.383,2.097,0.792,0.684,0.920
+Detection score,Lower the Better,0.869,0.933,0.986,0.977,0.790,0.947,0.858,0.761,0.739,0.770
+JSD,Lower the Better,0.077,0.011,0.101,0.135,0.086,0.073,0.052,0.015,0.016,0.018
+WD,Lower the Better,0.011,0.011,0.024,0.023,0.050,0.059,0.017,0.010,0.008,0.009
+DCR (abs. diff. to test),Lower the Better,1.813,1.588,3.317,1.602,2.061,2.838,2.648,0.927,0.867,0.760

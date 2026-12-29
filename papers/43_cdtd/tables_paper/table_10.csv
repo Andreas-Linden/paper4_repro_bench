@@ -1,0 +1,5 @@
+Model,Defined_in_Feature_Space,Avoids_One_Hot_Encoding,Balances_Feature_Types,Adaptive_Noise_Schedule,Type_or_Feature_Specific_Noise_Schedules,Diffusion_in_Continuous_Space
+CoDi,Yes,No,No,No,No,No
+TabDDPM,Yes,No,No,No,No,No
+TabSyn,No,Yes,*,No,No,Yes
+CDTD (ours),Yes,Yes,Yes,Yes,Yes,Yes

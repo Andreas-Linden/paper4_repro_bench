@@ -1,0 +1,9 @@
+Method,Training,Sampling
+CTGAN,1029.8s,0.8621s
+TVAE,352.6s,0.5118s
+GOGGLE,1h 34min,5.342s
+GReaT,2h 27min,2min 19s
+STaSy,2283s,8.941s
+CoDi,2h 56min,4.616s
+TabDDPM,1031s,28.92s
+TabSyn,1758s + 664s,1.784s

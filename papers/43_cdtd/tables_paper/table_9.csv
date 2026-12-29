@@ -1,0 +1,4 @@
+Model_or_Comparison,Detection_score,L2_dist_corr,JSD_min,JSD_mean,JSD_max,WD_min,WD_mean,WD_max,Abs_diff_corr_min,Abs_diff_corr_max
+TabSyn,0.859,0.919,0.004,0.044,0.141,0.002,0.012,0.025,0.000,0.261
+CDTD (per type),0.701,0.444,0.002,0.011,0.025,0.001,0.006,0.010,0.000,0.088
+Improv. over TabSyn,18.4\%,51.7\%,50.0\%,75.0\%,82.3\%,50.0\%,50.0\%,60.0\%,-,66.3\%

@@ -1,0 +1,16 @@
+model_id: cdtd
+role: "Category E static mixed-type tabular reference (continuous EDM diffusion with categorical score interpolation, entropy calibration & adaptive timewarping; ICLR 2025 — 0 overlap with temporal P01-P07)"
+source_paper: 43_cdtd
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+p01_to_p07_overlap: null
+git_url: "https://github.com/muellermarkus/cdtd"
+branch: main
+commit_sha: "673ff190e4baed651809db6b18174ecebe93bd11"
+license: "MIT (LICENSE:1-21; vendored synthcity/ & experiments/tabsyn/ are Apache-2.0)"
+python_requires: ">=3.10,<3.12"
+hardware_requirements:
+  training_and_sampling: "Pure PyTorch (0 custom C++/CUDA ops; ~3M-param MLP, 201 NFE deterministic Euler ODE; <4 GB VRAM, 5.8-28.2 min on RTX 4090; all 11 raw CSVs bundled in data/raw_data/). Requires 1.2 <= scikit-learn < 1.6 pin and device override if non-CUDA."
+codec_and_metric_notes:
+  - "Single-stage continuous mixed-type codec: train-only QuantileTransformer(normal) + z-standardization for numericals; jointly learned d=16 categorical embeddings normalized to radius 4 with float64 probability-weighted score interpolation, empirical entropy loss calibration, log-prior logit bias init, and per-type Logistic timewarping."
+  - "Static-vs-temporal boundary: strictly static i.i.d. 60/20/20 single-row synthesis (even UCI Beijing drops day and randomly splits hourly rows); zero overlap with temporal P01-P07."
+  - "Key upstream bugs: mixed_type_diffusion.py:185,190-192 (B,1)-(B,) broadcasting turns WeightNetwork loss into a (B,B) all-pairs matrix defeating time-dependent normalization; data/data_prep.py:453-461 scales X_gen with standardizer_gen.fit(X_gen) in DCR; evaluation/eval_ml_efficiency.py:233-237,371-374 fits StandardScaler on y_gen and transforms y_test by y_gen's std (shrinking RMSE when synthetic target variance is inflated); configs/cdtd/*.yaml:19 sets y_cond=False on all classification datasets contradicting Fig. 5 caption; Fig. 25 RMSE averages unmatched 4/5-dataset nanmean."

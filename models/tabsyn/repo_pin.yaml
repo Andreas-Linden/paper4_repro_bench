@@ -1,0 +1,18 @@
+model_id: tabsyn
+role: "Category E static mixed-type tabular reference (Transformer VAE latent codec + Karras EDM MLP & canonical Shape/Trend/MLE/C2ST/DCR eval suite; ICLR 2024 Oral — 0 overlap with temporal P01-P07)"
+source_paper: 42_tabsyn
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+published_imputation_table12_tier: BLACK_BOX_AVOID
+p01_to_p07_overlap: null
+git_url: "https://github.com/amazon-science/tabsyn"
+branch: main
+commit_sha: "cb5ac0f74ec36ee88e7a974a393dfbef50d42da7"
+license: "Apache-2.0 (LICENSE, NOTICE)"
+python_requires: ">=3.10,<3.12"
+hardware_requirements:
+  training_and_sampling: "Pure PyTorch (0 custom C++/CUDA ops; ~8.5K-param VAE + ~10.6M-10.9M-param EDM MLP; single CUDA GPU, ~40 min Adult; 99 NFE hardcoded). Separate synthcity env required for eval_quality.py; hardcodes cuda:0 & gpu_hist."
+codec_and_metric_notes:
+  - "Two-stage latent mixed-type codec: QuantileTransformer(normal) + OrdinalEncoder + nn.Embedding + [CLS] -> 2-layer pre-norm Transformer VAE (d=4, D=128) -> flatten & rescale (z-mean)/2 -> 5-layer SiLU MLP with Karras EDM (sigma_data=0.5, S_churn=1, hardcoded 50-step Heun = 99 NFE at tabsyn/sample.py:39, NOT <20 Euler NFEs)."
+  - "Canonical eval origin (inherited by ClavaDDPM/RelDiff/TabDiff): scores decoded observation-space CSVs, but Shape/Trend/C2ST/alpha-Precision/beta-Recall compare against 90% train real.csv (NOT test.csv) and eval_quality.py runs Synthcity *_naive on unscaled raw numericals + OHE; eval_dcr.py computes L1 distance on 90/10 (null ~90%)."
+  - "Static-vs-temporal boundary: strictly i.i.d. W=1 (hourly Beijing randomly shuffled); zero overlap with temporal P01-P07."
+  - "Table 12 Imputation is BLACK_BOX_AVOID: impute.py:68 crashes on args.epoch, lines 112/168 check 'bin_class' vs 'binclass' silently leaking true y_test unmasked into the VAE, and eval_impute.py:44 uses average='micro' on 2-col one-hot labels. Also tabsyn/vae/main.py:169 validates on X_test with val_mse_loss*0 + val_ce_loss, and eval/mle/mle.py:189-199,655-675 is the upstream origin of the col-0 cmin/cmax & missing y_valid log-transform bugs."

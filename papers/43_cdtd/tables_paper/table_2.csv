@@ -1,0 +1,9 @@
+Metric,Direction,Config A,Config B,Config C,Config D,CDTD (per type)
+RMSE (abs. diff.),Lower the Better,0.090,0.069,0.060,0.058,0.055
+F1 (abs. diff.),Lower the Better,0.015,0.011,0.010,0.006,0.009
+AUC (abs. diff.),Lower the Better,0.008,0.005,0.005,0.005,0.006
+L2 distance of corr.,Lower the Better,0.483,0.421,0.457,0.450,0.444
+Detection score,Lower the Better,0.762,0.739,0.774,0.662,0.701
+JSD,Lower the Better,0.010,0.013,0.011,0.011,0.011
+WD,Lower the Better,0.008,0.006,0.007,0.005,0.006
+DCR (abs. diff. to test),Lower the Better,0.639,0.552,0.574,0.350,0.544
