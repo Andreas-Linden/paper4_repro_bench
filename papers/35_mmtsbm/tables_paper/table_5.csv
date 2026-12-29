@@ -1,0 +1,3 @@
+Metric,Direction,t=1,t=2,t=3,t=4,t=5,t=6,all_times
+KID mean,Lower is better (↓),11.1,13.0,20.1,23.5,26.0,27.7,17.1
+KID std,,±0.23,±0.20,±0.23,±0.25,±0.29,±0.31,±0.32

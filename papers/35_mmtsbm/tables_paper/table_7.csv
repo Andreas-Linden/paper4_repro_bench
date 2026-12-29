@@ -1,0 +1,4 @@
+Group,Number_of_runs,Mean,Std
+Leave-out & test t=1,3,37.026,0.822
+Leave-out & test t=2,3,52.059,0.367
+Global,6,44.542,0.637

@@ -1,0 +1,5 @@
+Block,sigma_squared,Baseline_Method,Baseline_FID,Iterative_Method,Iterative_FID,Bold_Cell
+Flow,0,FM,4.931,RF,6.010,
+Bridge,0.2,BM,5.427,DSBM-IMF,4.511,Iterative_FID
+Bridge,0.5,BM,8.274,DSBM-IMF,6.896,
+Bridge,1,BM,12.749,DSBM-IMF,9.881,

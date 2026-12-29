@@ -1,0 +1,6 @@
+Row_Index,3gaussians_sigma,3gaussians_W2,moons_8gaussians_sigma,moons_8gaussians_W2,Bold_Columns,Italic_Columns
+1,0,0.646+/-0.028,0,1.459+/-0.008,,
+2,0.1,0.724+/-0.039,1.0,1.285+/-0.346,,
+3,0.3,0.546+/-0.169,2.0,0.916+/-0.292,,moons_8gaussians_W2
+4,1.0,0.439+/-0.072,4.0,0.818+/-0.249,3gaussians_W2;moons_8gaussians_W2,
+5,3.0,0.543+/-0.078,8.0,0.989+/-0.179,,3gaussians_W2

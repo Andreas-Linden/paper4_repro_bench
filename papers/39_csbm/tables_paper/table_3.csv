@@ -1,0 +1,4 @@
+Metric,Direction,CSBM_alpha_0.005,CSBM_alpha_0.01,CAAE†,Del.&Ret.†,Seq2SentiSeq†,BST†,FGIM†,PST†,SCT1†
+Accuracy,Higher the Better,79.3,76.5,88.6,69.9,92.4,93.5,79.3,91.5,82.0
+NLL,Lower the Better,5.4,5.4,74.0,85.1,42.0,61.0,116.8,65.9,79.6
+BLEU,Higher the Better,72.5,74.8,3.2,14.7,0.0,0.9,10.6,9.5,13.7

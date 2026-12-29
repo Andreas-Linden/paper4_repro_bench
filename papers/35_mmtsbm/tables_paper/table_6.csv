@@ -1,0 +1,5 @@
+Metric,Model_Header_Verbatim,Citation,Num_Marginals_4,Num_Marginals_5,Note
+Train time,DSBM,"Chen et al. (2023a)",33min,44 min,"Paper prints DSBM instead of DMSB (Chen et al., 2023a)"
+Train time,MMtSBM (ours),,20 min,32 min,
+Sampling time,DSBM,"Chen et al. (2023a)",2.00s,2.02s,"Paper prints DSBM instead of DMSB (Chen et al., 2023a)"
+Sampling time,MMtSBM (ours),,2.00 s,2.00 s,

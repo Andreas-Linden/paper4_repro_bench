@@ -1,0 +1,15 @@
+Subtable,Time_or_Scope,Algorithm,Citation,MMD_Down,SWD_Down,MMD_Highlight,SWD_Highlight
+Top_Per_Marginal,t_1,DMSB,"Chen et al. (2023a)",0.021,0.114,,
+Top_Per_Marginal,t_1,MMtSBM (ours),,0.016,0.104,bold,bold
+Top_Per_Marginal,t_2,DMSB,"Chen et al. (2023a)",0.029,0.155,,
+Top_Per_Marginal,t_2,MMtSBM (ours),,0.020,0.139,bold,bold
+Top_Per_Marginal,t_3,DMSB,"Chen et al. (2023a)",0.038,0.190,,
+Top_Per_Marginal,t_3,MMtSBM (ours),,0.020,0.127,bold,bold
+Top_Per_Marginal,t_4,DMSB,"Chen et al. (2023a)",0.034,0.155,,
+Top_Per_Marginal,t_4,MMtSBM (ours),,0.020,0.143,bold,bold
+Top_Per_Marginal,Average,DMSB,"Chen et al. (2023a)",0.032±3e-3,0.160±2e-2,,
+Top_Per_Marginal,Average,MMtSBM (ours),,0.019±4e-4,0.130±2e-3,bold,bold
+Bottom_Overall_Average,Average,NLSB,"Koshizuka & Sato (2023)",0.66,0.54,,
+Bottom_Overall_Average,Average,MIOFlow,"Huguet et al. (2022)",0.23,0.35,,
+Bottom_Overall_Average,Average,DMSB,"Chen et al. (2023a)",0.032±3e-3,0.16±2e-2,,
+Bottom_Overall_Average,Average,MMtSBM (ours),,0.019±4e-4,0.130±2e-3,bold,bold

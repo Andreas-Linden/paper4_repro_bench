@@ -1,0 +1,6 @@
+Name,Displayed_Link_Text,URL,Citation,License
+Colored MNIST,GitHub Link,https://github.com/ngushchin/EntropicNeuralOptimalTransport,"Gushchin et al. (2023b)",MIT
+CelebA,Dataset Link,http://mmlab.ie.cuhk.edu.hk/projects/CelebA.html,"Liu et al. (2015a)",Non-commercial research only
+SB Benchmark,GitHub Link,https://github.com/ngushchin/schrodinger-bridge-benchmark,"Gushchin et al. (2023b)",MIT
+ASBM Code,GitHub Link,https://github.com/Daniil-Selikhanovych/ASBM,"Gushchin et al. (2024b)",MIT
+DSBM Code,GitHub Link,https://github.com/yuyang-shi/dsbm-pytorch,"Shi et al. (2023)",MIT

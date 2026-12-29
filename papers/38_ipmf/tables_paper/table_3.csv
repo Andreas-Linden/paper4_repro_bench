@@ -1,0 +1,3 @@
+Coupling,FID (Lower is better),MSE (Lower is better),CMMD (Lower is better)
+DSBM-IMF-OT,53.42,0.085,0.591
+DSBM-Identity,65.19,0.054,0.731

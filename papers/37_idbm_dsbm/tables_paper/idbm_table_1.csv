@@ -1,0 +1,6 @@
+limit_regime,D_KL_M1_01_to_Sstar_01,D_KL_F1_01_to_Sstar_01,footnote_note
+"mu_{0,1} -> +/-inf",k,inf,"D_KL(M^(1)_{0,1} || S*_{0,1}) is independent of mu_{0,1}"
+"Sigma_{0,1} -> inf",K_Pi,inf,K_Pi := (1/4)*(pi + log[4] - 2*(1 + log[pi]))
+"Sigma_{0,1} -> 0",0,k,
+sigma -> inf,0,0,
+sigma -> 0,k,inf,

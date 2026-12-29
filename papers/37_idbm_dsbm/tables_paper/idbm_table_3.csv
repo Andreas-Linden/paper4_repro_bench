@@ -1,0 +1,41 @@
+Section_Block,Notation,Description
+General,"[0, tau]",Time interval
+General,d,Dimension of state space
+General,"P, Q, ...",Probability measure (PM)
+General,P_C,"PMs over C([0,tau], R^d)"
+General,P_n,PMs over R^{d x n}
+General,"P_C(Gamma, Upsilon)","PMs with initial-terminal distributions Gamma, Upsilon; P_C(Gamma, Upsilon) subseteq P_C"
+General,"P_2(Gamma, Upsilon)","PMs with marginal distributions Gamma, Upsilon; P_2(Gamma, Upsilon) subseteq P_2"
+General,"U(0, tau)","Uniform distribution on (0, tau)"
+General,"N_d(mu, Sigma)",d-variate normal distribution with mean mu and covariance Sigma
+General,dP/dQ,Density of PM P with respect to PM Q
+General,p,Lebesgue density of PM P
+General,"P_{t_1,...,t_n}","Marginalization of P in P_C at t_1,...,t_n"
+General,"P_{.|t_1,...,t_n}","Conditioning of P in P_C given values at t_1,...,t_n"
+General,"P = P_{t_1,...,t_n} P_{.|t_1,...,t_n}",Marginal-conditional decomposition of P in P_C
+General,"Q = Psi P_{.|t_1,...,t_n}","Mixing of P in P_C via Psi in P_n at times t_1,...,t_n; Q in P_C"
+General,D_KL(S || R),Kullback-Leibler divergence from PM S to PM R
+General,I,Identity matrix
+General,A^T,Transposition of a square matrix A
+General,||V||,Euclidean norm of a vector V
+General,bar{X},Time reversal of stochastic process X
+General,bar{P},Time reversal of PM P; P in P_C
+General,r,Reverse timescale; r := tau - t
+General,W,d-dimensional standard Brownian motion
+SB_and_IDBM,"Gamma, Upsilon","Target PMs; Gamma, Upsilon in P_1"
+SB_and_IDBM,R,Reference PM; R in P_C
+SB_and_IDBM,"mu_R(x,t), sigma_R(x,t)",Reference SDE drift and diffusion coefficients
+SB_and_IDBM,"Sigma_R(x,t)",Reference SDE covariance coefficient; Sigma_R := sigma_R sigma_R^T
+SB_and_IDBM,"S*(Gamma, Upsilon, R, P_C)",Solution (S_dyn) (dynamic)
+SB_and_IDBM,"S*(Gamma, Upsilon, R_{0,tau}, P_2)",Solution to (S_sta) (static) (corresponding to (S_dyn))
+SB_and_IDBM,"S*(Gamma, ., Q, P)","Solution to forward (H_dyn) (P=P_C), (H_sta) (P=P_2); Q in P"
+SB_and_IDBM,"S*(., Upsilon, Q, P)","Solution to backward (H_dyn) (P=P_C), (H_sta) (P=P_2); Q in P"
+SB_and_IDBM,F^(i),"i-th IPF iteration; F^(i) in P_C union P_2, i >= 0"
+SB_and_IDBM,mu_{F^(i)},Drift corresponding to F^(i) in P_C
+SB_and_IDBM,"Pi(C, R_{.|0,tau})","Diffusion mixture; C in P_2(Gamma, Upsilon), Pi in P_C(Gamma, Upsilon)"
+SB_and_IDBM,"M(Pi(C, R_{.|0,tau}))","Forward DBM based on C; C in P_2(Gamma, Upsilon), M in P_C(Gamma, Upsilon)"
+SB_and_IDBM,"bar{M}(Pi(C, R_{.|0,tau}))","Backward DBM based on C; C in P_2(Gamma, Upsilon), bar{M} in P_C(Upsilon, Gamma)"
+SB_and_IDBM,M^(i),"i-th (forward) IDBM iteration; M^(i) in P_C, i >= 0"
+SB_and_IDBM,C^(i),"i-th IDBM coupling; C^(i) in P_2(Gamma, Upsilon), C^(i) := M^(i)_{0,tau}"
+SB_and_IDBM,Pi^(i),"i-th IDBM diffusion mixture; Pi^(i) in P_C, Pi^(i) := Pi(C^(i-1), R_{.|0,tau})"
+SB_and_IDBM,mu_{M^(i)},Drift corresponding to M^(i) in P_C

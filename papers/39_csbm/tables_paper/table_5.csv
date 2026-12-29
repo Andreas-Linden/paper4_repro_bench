@@ -1,0 +1,5 @@
+Experiment,Initial_coupling,D_IMF_outer_iterations,D_IMF_1_grad_updates,D_IMF_grad_updates,N,Batch_size,Lr,Params
+2D,Ind,10,400 000,40 000,10,512,0.0004,46588
+Colored MNIST,MB,3,200 000,40 000,"2, 4, 10, 25, 50, 100",128,0.0002,34m
+CelebA,Ind,4,800 000,40 000,100,32,0.0004,93m + 70m
+Amazon Reviews,Ind,5,800 000,40 000,100,32,0.0004,100m

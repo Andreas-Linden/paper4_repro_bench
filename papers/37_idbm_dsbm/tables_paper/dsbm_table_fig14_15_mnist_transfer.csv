@@ -1,0 +1,7 @@
+Figure,Direction,Method,FID,MSD,Bold_Columns
+Figure 14,EMNIST->MNIST (backward),Bridge Matching,17.14,0.579,
+Figure 14,EMNIST->MNIST (backward),DSBM-IPF,15.27,0.354,MSD
+Figure 14,EMNIST->MNIST (backward),DSBM-IMF,10.59,0.375,FID
+Figure 15,MNIST->EMNIST (forward),Bridge Matching,9.402,0.561,
+Figure 15,MNIST->EMNIST (forward),DSBM-IPF,13.59,0.359,MSD
+Figure 15,MNIST->EMNIST (forward),DSBM-IMF,8.990,0.375,FID

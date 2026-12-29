@@ -1,0 +1,8 @@
+Statistic,Value
+Dataset,Biotine
+Dimension,"128 × 128 × 3 = 49,152"
+Number of marginals,7
+Training time,5 h
+Number of epochs,5
+Sampling time,32 s
+Generated frames,602

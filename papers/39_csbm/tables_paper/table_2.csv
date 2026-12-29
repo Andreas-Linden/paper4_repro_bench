@@ -1,0 +1,4 @@
+Metric,Direction,Low_Stochasticity_CSBM_alpha_0.005,Low_Stochasticity_ASBM_eps_1,Low_Stochasticity_DSBM_eps_1,High_Stochasticity_CSBM_alpha_0.01,High_Stochasticity_ASBM_eps_10,High_Stochasticity_DSBM_eps_10
+FID,Lower the Better,10.60,16.86,24.06,14.68,17.44,92.15
+CMMD,Lower the Better,0.165,0.216,0.365,0.212,0.231,1.140
+LPIPS,Lower the Better,0.175,0.242,0.246,0.170,0.294,0.386

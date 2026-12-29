@@ -1,0 +1,19 @@
+Panel,Category,Method,Citation,W1_Down,Highlight
+Left,Schrödinger Bridge,WLF-SB,"(Neklyudov et al., 2024)",55.065±5.499,
+Left,Schrödinger Bridge,[SF]^2M-Exact,"(Tong et al., 2024b)",52.888±1.986,
+Left,Schrödinger Bridge,[SF]^2M-Geo,"(Tong et al., 2024b)",52.203±1.957,
+Left,Schrödinger Bridge,MMtSBM,(ours),44.542±0.637,underline
+Left,No precomputed OT conditioning,I-CFM,"(Tong et al., 2024a)",57.262±3.855,
+Left,No precomputed OT conditioning,I-MFM_RBF,"(Kapuśniak et al., 2024)",54.197±1.408,
+Left,No precomputed OT conditioning,WLF-UOT,"(Neklyudov et al., 2024)",54.222±5.827,
+Left,No precomputed OT conditioning,I-CDC-FM,"(Bamberger et al., 2026)",54.419±0.629,
+Left,No precomputed OT conditioning,MMtSBM,(ours),44.542±0.637,underline
+Right,Wasserstein Gradient Flows (WGF),WLF-SB,"(Neklyudov et al., 2024)",55.065±5.499,
+Right,Wasserstein Gradient Flows (WGF),WLF-OT,"(Neklyudov et al., 2024)",55.416±6.097,
+Right,Wasserstein Gradient Flows (WGF),WLF-UOT,"(Neklyudov et al., 2024)",54.222±5.827,
+Right,WGF with knowledge of the left-out marginal,WLF-(OT+potential),"(Neklyudov et al., 2024)",47.365±0.051,
+Right,WGF with knowledge of the left-out marginal,WLF-(UOT+potential),"(Neklyudov et al., 2024)",45.231±0.010,
+Right,Flow Matching with exact OT conditioning,OT-CFM,"(Tong et al., 2024a)",54.814±5.858,
+Right,Flow Matching with exact OT conditioning,OT-MFM_RBF,"(Kapuśniak et al., 2024)",50.906±4.627,
+Right,Flow Matching with exact OT conditioning,OT-CDC-FM,"(Bamberger et al., 2026)",52.043±1.948,
+Right,Metric-aware interpolation with exact OT conditioning,GAGA,"(Sun et al., 2025)",27.04±2.95,bold

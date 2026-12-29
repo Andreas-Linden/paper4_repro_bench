@@ -1,0 +1,4 @@
+Method,View_of_bidirectional_procedure,Convergence_guarantees,Starting_coupling
+"DSBM (Shi et al., 2023)",A heuristic approach for mitigating error accumulation,Only for one-directional continuous-time procedure with IMF and IPF starting couplings,Only IMF and IPF
+"ASBM (Gushchin et al., 2024b)",A heuristic approach for mitigating error accumulation,Only for one-directional discrete-time procedure with IMF starting couplings,Only IMF
+IPMF (our work),"A theoretically grounded approach for mitigating error accumulation and managing the trade-off between input–output similarity and generative quality","For Gaussian marginals in discrete and continuous time (Theorem 3.2), and convergence for bounded-support distributions in discrete and continuous time (Theorem 3.3).",Arbitrary

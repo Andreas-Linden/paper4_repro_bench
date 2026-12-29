@@ -1,0 +1,9 @@
+Method,Algorithm_Type,Metric,Direction,eps_0.1_D2,eps_0.1_D16,eps_0.1_D64,eps_0.1_D128,eps_1_D2,eps_1_D16,eps_1_D64,eps_1_D128,eps_10_D2,eps_10_D16,eps_10_D64,eps_10_D128
+Best algorithm on benchmark†,Varies,cBW2^2-UVP (%),Lower is better,1.94,13.67,11.74,11.4,1.04,9.08,18.05,15.23,1.40,1.27,2.36,1.31
+DSBM-IMF,IPMF,cBW2^2-UVP (%),Lower is better,1.21,4.61,9.81,19.8,0.68,0.63,5.8,29.5,0.23,5.45,68.9,362
+DSBM-IPF,IPMF,cBW2^2-UVP (%),Lower is better,2.55,17.4,15.85,17.45,0.29,0.76,4.05,29.59,0.35,3.98,83.2,210
+DSBM-Identity,IPMF,cBW2^2-UVP (%),Lower is better,1.23,18.86,24.71,21.39,0.26,0.69,7.46,29.5,0.13,3.99,88.2,347
+ASBM-IMF†,IPMF,cBW2^2-UVP (%),Lower is better,0.89,8.2,13.5,53.7,0.19,1.6,5.8,10.5,0.13,0.4,1.9,4.7
+ASBM-IPF,IPMF,cBW2^2-UVP (%),Lower is better,3.06,14.37,44.35,32.5,0.18,1.68,9.25,20.47,0.13,0.36,2.28,4.97
+ASBM-Identity,IPMF,cBW2^2-UVP (%),Lower is better,0.58,24.9,29.1,85.2,0.19,2.44,8.28,11.61,0.12,0.35,1.66,2.86
+SF^2M-Sink†,Bridge Matching,cBW2^2-UVP (%),Lower is better,0.54,3.7,9.5,10.9,0.2,1.1,9,23,0.31,4.9,319,819

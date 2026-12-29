@@ -1,0 +1,3 @@
+State_Space,Continuous_Time_Theory_N_inf,Continuous_Time_Practice_N_inf,Discrete_Time_Theory_N_finite,Discrete_Time_Practice_N_finite
+"Continuous space X = R^D","Theorem 3.2 (Léonard et al., 2014)","DSBM §4 (Shi et al., 2023)","Theorem 3.1 (Gushchin et al., 2024b)","ASBM §3.5 (Gushchin et al., 2024b)"
+"Discrete space X = S^D","Theorem 3.2 (Léonard et al., 2014)","DDSBM §3.1 (Kim et al., 2024)","Our work (§3)","Our work (§3)"
