@@ -1,0 +1,7 @@
+Metric,Direction,Method,SWD t_1,SWD t_3,SWD t_5,SWD t_7,Rest SWD
+SWD,Lower is better,MIOFlow,0.83±0.06,0.34±0.03,1.23±0.09,0.96±0.06,0.19±0.03
+SWD,Lower is better,SBIRR,0.15±0.03,0.11±0.02,0.11±0.03,0.09±0.04,0.13±0.04
+SWD,Lower is better,MMFM,0.23±0.04,0.25±0.08,0.10±0.03,0.19±0.04,0.14±0.03
+SWD,Lower is better,DMSB,0.22±0.02,0.54±0.04,0.39±0.02,0.28±0.04,0.09±0.03
+SWD,Lower is better,Smooth SB,0.17±0.02,0.14±0.04,0.10±0.02,0.13±0.02,0.08±0.01
+SWD,Lower is better,3MSBM,0.14±0.02,0.14±0.02,0.08±0.01,0.06±0.01,0.05±0.01

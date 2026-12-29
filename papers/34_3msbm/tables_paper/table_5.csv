@@ -1,0 +1,5 @@
+Dataset,Direction,Method,MMD t_1,SWD t_1,MMD t_3,SWD t_3,Rest MMD,Rest SWD
+Embryoid Body (EB),Lower is better,SBIRR,0.71±0.08,0.80±0.06,0.73±0.06,0.91±0.05,0.47±0.05,0.66±0.07
+Embryoid Body (EB),Lower is better,MMFM,0.37±0.02,0.59±0.04,0.35±0.04,0.76±0.04,0.22±0.02,0.52±0.07
+Embryoid Body (EB),Lower is better,DMSB,0.38±0.04,0.58±0.06,0.36±0.07,0.54±0.06,0.14±0.03,0.45±0.04
+Embryoid Body (EB),Lower is better,3MSBM(ours),0.18±0.01,0.48±0.04,0.14±0.04,0.38±0.03,0.11±0.02,0.36±0.05

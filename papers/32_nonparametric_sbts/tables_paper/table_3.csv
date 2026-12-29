@@ -1,0 +1,3 @@
+Metric,Direction,Settings,"Temporal correlation (fixing σ = 0.8): φ = 0.2","Temporal correlation (fixing σ = 0.8): φ = 0.5","Temporal correlation (fixing σ = 0.8): φ = 0.8","Feature correlation (fixing φ = 0.8): σ = 0.2","Feature correlation (fixing φ = 0.8): σ = 0.5","Feature correlation (fixing φ = 0.8): σ = 0.8"
+Predictive score,lower the better,SBTS,.161 ± .016,.180 ± .026,.244 ± .014,.325 ± .052,.295 ± .038,.244 ± .014
+Predictive score,lower the better,,.640 ± 0.003,0.412 ± 0.002,.251 ± .002,.282 ± .005,.261 ± .002,.251 ± .002

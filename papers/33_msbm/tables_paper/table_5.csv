@@ -1,0 +1,9 @@
+Dataset,Learning Rate,Iteration (N),Training step (S),# of Discretization,Batch Size,T
+Petal,1e-3,20,1000,30,256,4
+hESC,1e-3,100,1000,30,256,5
+EB(100-dim),2e-4,10,1000,100,256,4
+EB(5-dim),2e-4,3,50000,100,256,4
+CITE(5-dim),1e-4,50,2000,100,256,3
+CITE(100-dim),1e-4,50,2000,100,256,3
+MUITI(5-dim),1e-4,50,2000,100,256,3
+MULTI(5-dim),1e-4,50,2000,100,256,3

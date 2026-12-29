@@ -1,0 +1,11 @@
+Dataset,Metric,Direction,RCGAN,TimeGAN,PCFGAN,SBTS
+fBM,Auto-C.,Lower the Better,.105±.001,.459±.003,.125±.003,.017±.004
+fBM,Cross-C.,Lower the Better,.051±.001,.092±.001,.047±.001,.005±.000
+fBM,Disc. score,Lower the Better,.207±.008,.480±.002,.265±.006,.005±.005
+fBM,Pred. score,Lower the Better,.456±.004,.686±.013,.474±.003,.423±.000
+fBM,ONND,Lower the Better,.622±.002,.632±.002,.654±.002,.471±.004
+Stock,Auto-C.,Lower the Better,.239±.016,.228±.010,.198±.003,.192±.008
+Stock,Cross-C.,Lower the Better,.067±.011,.056±.002,.055±.004,.032±.001
+Stock,Disc. score,Lower the Better,.134±.058,.020±.021,.028±.017,.012±.010
+Stock,Pred. score,Lower the Better,.010±.000,.009±.000,.009±.000,.008±.000
+Stock,ONND,Lower the Better,.017±.001,.017±.000,.016±.000,.025±.000

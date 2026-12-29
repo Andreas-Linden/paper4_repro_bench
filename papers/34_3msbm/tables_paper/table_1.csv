@@ -1,0 +1,7 @@
+Method,Citation,Simulation-Free Training,Smooth Trajectories,Global Coupling
+DMSB,"Chen et al. (2023)",No,Yes,Yes
+MMFM,"Rohbeck et al. (2024)",Yes,Yes,No
+SBIRR,"Shen et al. (2024)",Yes,No,No
+MMSFM,"Lee et al. (2025)",Yes,No,No
+Smooth SB,"Hong et al. (2025)",No,Yes,Yes
+3MSBM (Ours),,Yes,Yes,Yes

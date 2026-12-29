@@ -1,0 +1,6 @@
+Method,Source_Note,W1_t1_LowerBetter,W1_t2_LowerBetter,W1_t3_LowerBetter,W1_t4_LowerBetter,W1_Mean_LowerBetter
+NLSB (Koshizuka & Sato 2022),† result from Koshizuka & Sato (2022),0.68,0.84,0.81,0.79,0.78
+IPF (GP) (Vargas et al. 2021),† result from Koshizuka & Sato (2022),0.70,1.04,0.94,0.98,0.92
+IPF (NN) (Bortoli et al. 2021),† result from Koshizuka & Sato (2022),0.74,0.89,0.84,0.83,0.82
+SB-FBSDE (Chen et al. 2022a),† result from Koshizuka & Sato (2022),0.56,0.80,1.00,1.00,0.84
+MSBM (Ours),,0.64,0.73,0.72,0.73,0.71

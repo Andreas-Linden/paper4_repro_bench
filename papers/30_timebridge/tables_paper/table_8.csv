@@ -1,0 +1,3 @@
+Dataset,"Unconditional N(0, I)","Unconditional N(μ, Σ) (Ours)","Imputation N(0, I)",Imputation Linear Spline (Ours)
+ETTh,14.285,2.387,8.000,0.485
+Energy,28.128,6.376,16.113,1.494

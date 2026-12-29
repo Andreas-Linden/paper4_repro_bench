@@ -1,0 +1,5 @@
+Model,Sampler,Steps,Uncond. Gen.,Constrained Gen.,Decomp. Layer,Bridge,Flexible Prior
+SSSD,DDPM,1000,○,△,×,×,×
+DiffTime,DDPM,1000,△,○,×,×,×
+Diffusion-TS,Langevin,"500, 1000",○,△,○,×,×
+TimeBridge,DDBM,119 (↓),○,○,○,○,○

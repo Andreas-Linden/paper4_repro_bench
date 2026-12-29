@@ -1,0 +1,9 @@
+Metric,Direction,Methods,ETTh,Energy
+Context-FID score,Lower is better,TimeBridge-GP,0.067±.007,0.064±.007
+Context-FID score,Lower is better,VE scheduler,0.256±.028,0.184±.003
+Context-FID score,Lower is better,F-matching,0.087±.010,0.081±.006
+Context-FID score,Lower is better,w/o Fourier,0.087±.010,0.093±.011
+Discriminative score,Lower is better,TimeBridge-GP,0.052±.002,0.165±.009
+Discriminative score,Lower is better,VE scheduler,0.089±.009,0.236±.012
+Discriminative score,Lower is better,F-matching,0.052±.012,0.170±.007
+Discriminative score,Lower is better,w/o Fourier,0.060±.004,0.216±.007

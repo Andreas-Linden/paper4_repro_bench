@@ -1,0 +1,11 @@
+Setup,Hyper-parameter,Search space,Sines,MuJoCo,ETTh,Stocks,Energy,fMRI
+Base setup [54],Batch size,-,128,128,128,64,64,64
+Base setup [54],Training steps,-,12000,14000,18000,10000,25000,15000
+Base setup [54],Attention heads / head dim,-,4/16,4/16,4/16,4/16,4/24,4/24
+Base setup [54],Layers of encoder / decoder,-,1/2,3/2,3/2,2/2,4/3,4/4
+Base setup [54],Warmup Learning rate,-,0.008,0.008,0.008,0.008,0.008,0.008
+Base setup [54],Optimizer,-,Adam,Adam,Adam,Adam,Adam,Adam
+TimeBridge,β_min,"{0.1, 0.2}",0.2,0.1,0.2,0.2,0.2,0.1
+TimeBridge,β_d,"{1, 2, 5, 10}",10,5,10,10,10,2
+TimeBridge,σ_data,"{0.05, 0.1, 0.5}",0.5,0.5,0.1,0.1,0.05,0.5
+TimeBridge-GP,Kernel parameter η,"{0.1, 0.3, 0.5, 1}",1,0.1,0.5,0.3,1,0.1

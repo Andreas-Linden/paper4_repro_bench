@@ -1,0 +1,25 @@
+Subtable,Metric,Direction,Method,t_1,t_3,t_5,t_7
+(a),SWD,Lower is better,DeepRUOT,13.67,52.60,71.34,84.67
+(a),SWD,Lower is better,MIOFlow,46.64,79.06,76.06,60.87
+(a),SWD,Lower is better,Smooth SB,28.61,28.81,35.79,32.90
+(a),SWD,Lower is better,DMSB,21.10,21.92,35.53,35.75
+(a),SWD,Lower is better,MMFM,17.51,23.94,32.56,39.98
+(a),SWD,Lower is better,3MSBM,17.70,9.78,22.23,32.23
+(b),MMD,Lower is better,DeepRUOT,0.36,0.34,0.99,1.67
+(b),MMD,Lower is better,MIOFlow,0.58,0.92,0.38,0.51
+(b),MMD,Lower is better,Smooth SB,0.41,0.43,0.39,0.48
+(b),MMD,Lower is better,DMSB,0.76,0.79,0.54,0.47
+(b),MMD,Lower is better,MMFM,0.44,0.56,0.59,0.55
+(b),MMD,Lower is better,3MSBM,0.35,0.85,0.28,0.32
+(c),W_1,Lower is better,DeepRUOT,10.49,39.82,51.00,68.97
+(c),W_1,Lower is better,MIOFlow,31.79,56.35,57.89,45.36
+(c),W_1,Lower is better,Smooth SB,23.73,23.88,24.70,28.61
+(c),W_1,Lower is better,DMSB,58.79,32.70,40.22,42.06
+(c),W_1,Lower is better,MMFM,28.08,26.40,37.73,51.12
+(c),W_1,Lower is better,3MSBM,12.71,57.44,26.02,29.61
+(d),W_2,Lower is better,DeepRUOT,13.67,52.59,71.35,84.67
+(d),W_2,Lower is better,MIOFlow,46.64,79.06,76.06,60.87
+(d),W_2,Lower is better,Smooth SB,28.61,28.81,35.79,32.90
+(d),W_2,Lower is better,DMSB,60.19,38.77,41.38,43.25
+(d),W_2,Lower is better,MMFM,26.42,29.95,43.49,49.96
+(d),W_2,Lower is better,3MSBM,12.87,79.36,27.89,32.26

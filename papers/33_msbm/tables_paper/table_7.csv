@@ -1,0 +1,5 @@
+Method,Source_Note,W2_t1_LowerBetter,W2_t3_LowerBetter,Runtime_hours_LowerBetter
+TrajectoryNet,† result from Shen et al. (2024),1.30,1.93,10.19
+DMSB,† result from Shen et al. (2024),1.10,1.51,15.54
+SBIRR,† result from Shen et al. (2024),1.08,1.33,0.36 (0.38)*
+MSBM (Ours),,1.083±7e-3,1.304±3e-2,0.09±1e-2

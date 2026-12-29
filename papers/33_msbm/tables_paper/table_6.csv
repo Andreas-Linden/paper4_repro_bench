@@ -1,0 +1,5 @@
+Method,Source_Note,MMD_Full_LowerBetter,MMD_t1_LowerBetter,MMD_t2_LowerBetter,MMD_t3_LowerBetter,SWD_Full_LowerBetter,SWD_t1_LowerBetter,SWD_t2_LowerBetter,SWD_t3_LowerBetter
+NLSB (Koshizuka & Sato 2022),† result from Chen et al. (2023),0.66,0.38,0.37,0.37,0.54,0.55,0.54,0.55
+MIOFlow (Huguet et al. 2022),† result from Chen et al. (2023),0.23,0.23,0.90,0.23,0.35,0.49,0.72,0.50
+DMSB (Chen et al. 2023),† result from Chen et al. (2023),0.03,0.04,0.04,0.04,0.16,0.20,0.19,0.18
+MSBM,,0.018±4e-4,0.049±3e-2,0.038±5e-4,0.05±9e-4,0.129±3e-3,0.1895±1e-2,0.1772±2e-3,0.1997±4e-3

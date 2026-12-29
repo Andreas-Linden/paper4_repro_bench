@@ -1,0 +1,4 @@
+Metric,Direction,Method,SWD t_2,SWD t_5,SWD t_8,SWD t_11,Rest SWD
+SWD,Lower is better,MMFM,17.51±2.41,23.94±1.97,32.56±2.96,39.98±3.59,30.25±2.17
+SWD,Lower is better,DMSB,21.10±2.65,21.92±1.78,35.53±3.82,35.75±4.13,33.42±2.42
+SWD,Lower is better,3MSBM(ours),17.70±1.93,9.78±1.58,22.23±3.64,32.23±3.76,21.25±1.63

@@ -1,0 +1,11 @@
+Dataset,Method,C.-FID (↓),Corr. (↓),Disc. (↓)
+ETTh,Diffusion-TS,0.235±.011,0.061±.010,0.078±.017
+ETTh,TimeBridge-GP,0.110±.009,0.038±.011,0.045±.013
+Stocks,Diffusion-TS,0.948±.227,0.005±.005,0.149±.035
+Stocks,TimeBridge-GP,0.693±.165,0.005±.003,0.090±.018
+Energy,Diffusion-TS,0.067±.010,0.442±.077,0.065±.011
+Energy,TimeBridge-GP,0.072±.010,0.548±.102,0.149±.005
+fMRI,Diffusion-TS,3.662±.104,4.585±.068,0.245±.234
+fMRI,TimeBridge-GP,0.527±.024,1.569±.028,0.211±.184
+Average,Diffusion-TS,1.228,1.273,0.134
+Average,TimeBridge-GP,0.351,0.540,0.124

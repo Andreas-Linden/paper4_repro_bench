@@ -1,0 +1,5 @@
+Top k%,Metric,ETTh Diffusion-TS,ETTh Ours,Energy Diffusion-TS,Energy Ours,Stock Diffusion-TS,Stock Ours
+20%,C.-FID,0.153,0.103,0.128,0.093,0.788,0.257
+20%,Corr.,0.095,0.070,0.946,0.150,1.217,0.010
+50%,C.-FID,0.144,0.098,0.139,0.096,0.475,0.154
+50%,Corr.,0.062,0.048,0.886,0.021,1.028,0.012

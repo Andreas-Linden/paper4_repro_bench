@@ -1,0 +1,3 @@
+Method,Premium,Training Set: Mean,Training Set: Std,Validation Set: Mean,Validation Set: Std,Test Set: Mean,Test Set: Std
+Data,0.0488,0.000165,0.011,-0.00754,0.0193,-0.015,0.015
+SBTS,0.0506,0.0023,0.011,-0.0051,0.0186,-0.012,0.013

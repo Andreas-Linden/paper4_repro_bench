@@ -1,0 +1,4 @@
+Method,Source_Note,MMD_Full_LowerBetter,MMD_t1_LowerBetter,MMD_t2_LowerBetter,MMD_t3_LowerBetter,SWD_Full_LowerBetter,SWD_t1_LowerBetter,SWD_t2_LowerBetter,SWD_t3_LowerBetter
+NLSB,† result from Chen et al. (2023),0.66,0.38,0.37,0.37,0.54,0.55,0.54,0.55
+DMSB,† result from Chen et al. (2023),0.03,0.04,0.04,0.04,0.16,0.20,0.19,0.18
+MSBM,,0.02,0.04,0.04,0.05,0.11,0.18,0.17,0.19

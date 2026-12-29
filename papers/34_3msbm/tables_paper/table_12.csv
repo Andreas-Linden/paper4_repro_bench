@@ -1,0 +1,25 @@
+Subtable,Metric,Direction,Method,t_1,t_3
+(a),SWD,Lower is better,DeepRUOT,0.73,0.67
+(a),SWD,Lower is better,MIOFlow,0.84,0.94
+(a),SWD,Lower is better,SBIRR,0.80,0.91
+(a),SWD,Lower is better,DMSB,0.58,0.54
+(a),SWD,Lower is better,MMFM,0.59,0.76
+(a),SWD,Lower is better,3MSBM,0.48,0.38
+(b),MMD,Lower is better,DeepRUOT,0.43,0.36
+(b),MMD,Lower is better,MIOFlow,1.01,0.92
+(b),MMD,Lower is better,SBIRR,0.71,0.73
+(b),MMD,Lower is better,DMSB,0.38,0.36
+(b),MMD,Lower is better,MMFM,0.37,0.35
+(b),MMD,Lower is better,3MSBM,0.18,0.14
+(c),W_1,Lower is better,DeepRUOT,13.45,14.90
+(c),W_1,Lower is better,MIOFlow,13.20,13.57
+(c),W_1,Lower is better,SBIRR,15.09,20.39
+(c),W_1,Lower is better,DMSB,14.08,15.22
+(c),W_1,Lower is better,MMFM,13.61,14.64
+(c),W_1,Lower is better,3MSBM,13.89,13.11
+(d),W_2,Lower is better,DeepRUOT,13.64,15.10
+(d),W_2,Lower is better,MIOFlow,13.66,14.05
+(d),W_2,Lower is better,SBIRR,15.42,20.98
+(d),W_2,Lower is better,DMSB,14.83,15.49
+(d),W_2,Lower is better,MMFM,14.68,14.83
+(d),W_2,Lower is better,3MSBM,14.51,13.26

@@ -1,0 +1,19 @@
+Symbol,Description
+t,Time coordinate
+x_t,Position
+v_t,Velocity
+a_t,Acceleration
+m_t,Augmented Variable
+R,Soft marginal constraint
+q_n(x_n),n-th Positional marginal
+\xi_n(v_n),n-th Velocity marginal
+"\pi_n(x_n, v_n)",n-th Augmented marginal
+"p_t(x_t, v_t)",Augmented probability path
+\lambda^{(n)},Coefficients of impact of future pinned points of the n-th segment
+C^{(n)}(t),Functions shaping the cond. bridge of the n-th segment
+\{x_n\},Coupling over n marginals
+V_t(m_t),Value Function
+"P_t, r_t",Value function second and first order approximations
+\mu_t,Gaussian path mean vector
+\Sigma_t,Gaussian path covariance matrix
+L_t,Cholesky decomposition on the cov. matrix
