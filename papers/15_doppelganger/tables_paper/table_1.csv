@@ -1,0 +1,4 @@
+Dataset,Citation_Key,Correlated in time & metadata,Multi-dimensional measurements,Variable-length signals
+WWT,goog-web-traffic,x,—,—
+MBA,mba-data,x,x,—
+GCUT,reiss2011google,x,x,x

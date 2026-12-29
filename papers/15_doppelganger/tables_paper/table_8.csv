@@ -1,0 +1,7 @@
+Dataset,Section,Field,Description,Possible Values
+MBA,Metadata,technology,The connection technology of the unit,"cable, fiber, etc."
+MBA,Metadata,ISP,Internet service provider of the unit,"AT&T, Verizon, etc."
+MBA,Metadata,state,The state where the unit is located,"PA, CA, etc."
+MBA,Measurements,ping loss rate,UDP ping loss rate to the server that has lowest loss rate within the hour,float numbers
+MBA,Measurements,traffic byte counter,Total number of bytes sent and received in the hour (excluding the traffic due to the activate measurements),integers
+MBA,Timestamp Discription,Timestamp,The time of the measurement hour,"2015-09-01 1:00, etc."

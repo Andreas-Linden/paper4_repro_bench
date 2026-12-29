@@ -1,0 +1,12 @@
+Dataset,Section,Field,Description,Possible Values
+GCUT,Metadata,end event type,The reason that the task finishes,"FAIL, KILL, EVICT, etc."
+GCUT,Measurements,CPU rate,Mean CPU rate,float numbers
+GCUT,Measurements,maximum CPU rate,Maximum CPU rate,float numbers
+GCUT,Measurements,sampled CPU usage,The CPU rate sampled uniformly on all 1 second measurements,float numbers
+GCUT,Measurements,canonical memory usage,Canonical memory usage measurement,float numbers
+GCUT,Measurements,assigned memory usage,Memory assigned to the container,float numbers
+GCUT,Measurements,maximum memory usage,Maximum canonical memory usage,float numbers
+GCUT,Measurements,unmapped page cache,Linux page cache that was not mapped into any userspace process,float numbers
+GCUT,Measurements,total page cache,Total Linux page cache,float numbers
+GCUT,Measurements,local disk space usage,Runtime local disk capacity usage,float numbers
+GCUT,Timestamp Discription,Timestamp,"The timestamp that the measurement was conducted on. Different task may have different number of measurement records (i.e. T^i may be different)","2011-05-01 01:01, etc."

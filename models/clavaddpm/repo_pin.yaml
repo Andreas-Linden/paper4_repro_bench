@@ -1,0 +1,16 @@
+model_id: clavaddpm
+role: "Multi-relational i.i.d.-child cluster-guided TabDDPM baseline (P02 & multi-table P03)"
+source_paper: 12_clavaddpm
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+git_url: "https://github.com/weipang142857/ClavaDDPM"
+branch: main
+commit_sha: "fa6ef4d7c6d2c584b45a398c4471bb51e0bb5e17"
+license: "UNSPECIFIED (no LICENSE file in repo; pin externally only — do not vendor)"
+python_requires: ">=3.10,<3.12"
+hardware_requirements:
+  training_and_sampling: "Linux CUDA GPU recommended (pure PyTorch + faiss-cpu; zero custom CUDA kernels; avoid raw Linux CUDA 11 requirements.txt)."
+required_patches:
+  - "Force key_scale=0 in complex_pipeline.py:42 (prevents normalized parent_primary_key leakage into GMM)."
+  - "Patch pipeline_modules.py:215-216,240 (fix parent_scale one-hot slice & pure-numerical UnboundLocalError affecting PTB-XL)."
+  - "Add explicit global RNG seeding, device flag, zero-NaN export, and sample_scale = N_test / N_train on P02."
+  - "Document upstream classifier loss.backward(loss * ...) bug (pipeline_utils.py:700)."

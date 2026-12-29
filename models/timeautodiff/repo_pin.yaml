@@ -1,0 +1,17 @@
+model_id: timeautodiff
+role: "Heterogeneous mixed-type VAE + latent Bi-RNN DDPM core (clean P01/P02/P03 wrapper only)"
+source_paper: 07_timeautodiff
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+published_protocols_tier: BLACK_BOX_AVOID
+git_url: "https://github.com/namjoonsuh/TimeAutoDiff"
+branch: main
+commit_sha: "1017c9e7010432b6f5200bc15a5b70cfc5d6ec6f"
+license: "UNSPECIFIED (no top-level LICENSE; All Rights Reserved; do NOT vendor — pin externally and verify permission before redistribution)"
+python_requires: ">=3.10,<3.13"
+exclusion_of_published_protocols:
+  - "ImputeEval.py:220-237 & ForecastEval.py:230-259 mix masked MAE with unmasked F.mse_loss (133/283 Jensen violations; asymmetric 1.33x-4x deflation collapses 6/7 claimed Forecasting MSE SOTA wins)."
+  - "dataprovider_pypots.py:295-308,484-491,564-579 shuffles raw rows before sliding_window and leaks stride-1 windows across 80/10/10."
+required_patches_for_core_reuse:
+  - "Replace 66 hardcoded cuda references with configurable device."
+  - "Fix convert_to_tensor(parser, ...) signature bug; fix DIFF.py:348-351 diff_step==0 double-step; return ema_model at DIFF.py:330."
+  - "Replace DataFrameParser full-dataset fit with strictly train-only P01/P02/P03 loaders, set RNG seeds, and evaluate exclusively with canonical masked evaluators."

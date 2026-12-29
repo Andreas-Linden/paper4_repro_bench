@@ -1,0 +1,9 @@
+Dataset,Method,Training_Samples,Metric,Direction,Average training time (hrs)
+WWT,Naive GAN,50000,Average training time (hrs),↓,5
+WWT,Market Simulator,50000,Average training time (hrs),↓,6
+WWT,HMM,50000,Average training time (hrs),↓,8
+WWT,RNN,50000,Average training time (hrs),↓,22
+WWT,RCGAN,50000,Average training time (hrs),↓,29
+WWT,AR,50000,Average training time (hrs),↓,93
+WWT,TimeGAN,50000,Average training time (hrs),↓,258
+WWT,DoppelGANger,50000,Average training time (hrs),↓,17

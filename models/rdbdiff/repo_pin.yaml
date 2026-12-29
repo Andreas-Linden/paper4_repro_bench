@@ -1,0 +1,15 @@
+model_id: rdbdiff
+role: "Joint graph-conditional relational diffusion baseline (P02 & P03)"
+source_paper: 09_rdbdiff
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+git_url: "https://github.com/ketatam/rdb-diffusion"
+branch: main
+commit_sha: "bc0fb67b9cc6fc9a074e4c346cb2b717521f5444"
+license: "MIT declared in pyproject.toml:40 (no root LICENSE file)"
+python_requires: ">=3.11,<3.13"
+hardware_requirements:
+  training_and_sampling: "Linux CUDA GPU required (torch==2.5.1+cu124 + compiled pyg-lib + numpy>=2.0 for np.concat)."
+required_patches:
+  - "Force dimension_tables=[] and fixed_structure=False on P02/P03 (prevents verbatim copying of real PKs/FKs/in-degrees in random_graph_sampler.py:75-83)."
+  - "Train strictly on train-only P02 data_path, set size_multiplier = N_test / N_train, and enforce zero-NaN contiguous 0..C-1 categorical codes."
+  - "Pin numpy>=2.0 and sdmetrics==0.18.0; evaluate strictly via canonical P02/P03 evaluate.py."

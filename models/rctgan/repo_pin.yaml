@@ -1,0 +1,13 @@
+model_id: rctgan
+role: "Legacy relational non-temporal conditional GAN baseline (P02 & P03)"
+source_paper: 14_rctgan
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+git_url: "https://github.com/croesuslab/RCTGAN"
+branch: main
+commit_sha: "e4e92cdca626709c3f95ecffa2fe401bf02df008"
+license: "Apache-2.0 (with MIT CTGAN portions)"
+python_requires: ">=3.8,<3.10 (strict legacy Python 3.9 venv required)"
+known_upstream_bugs_and_patches:
+  - "CRITICAL upstream modeling flaw: Discriminator never receives parent_data and G-step pairs fresh c1 with stale D-step real_parent (ctganpc.py:772-882)."
+  - "Install 8 omitted runtime deps (torch, scikit-learn, scipy, copulas, matplotlib, psutil, joblib, packaging) alongside pandas<2, numpy<2, rdt<0.7."
+  - "Import `from rctgan.relational import RCTGAN` (top-level import crashes), map booleans to categorical (otherwise silently dropped), supply explicit datetime format, and guard zero-child parents."

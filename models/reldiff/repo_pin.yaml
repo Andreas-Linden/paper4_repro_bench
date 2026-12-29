@@ -1,0 +1,15 @@
+model_id: reldiff
+role: "Graph-based hybrid continuous+masked-categorical relational diffusion baseline (P02 & multi-table P03)"
+source_paper: 10_reldiff
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+git_url: "https://github.com/ValterH/RelDiff"
+branch: main
+commit_sha: "792f4982c9c82c1944dee7099e9fe5dc6eda1094"
+license: MIT
+python_requires: "3.10 (diffusion core; structure.yaml graph-tool requires conda Python 3.13)"
+hardware_requirements:
+  training_and_sampling: "Linux CUDA GPU required (NeighborLoader disjoint=True hard-requires compiled pyg-lib omitted from reldiff.yaml)."
+required_patches:
+  - "Bypass fixed-1x 2K+SBM (graph-tool) on P02 with train-empirical entity star sampling sized to N_test (2K+SBM is locked to 1x train size and degenerates to exact identity on 1-parent trees)."
+  - "Force dimension_tables=[] (prevents verbatim real dimension-table copying) and ablate order_cols on Rossmann/Walmart."
+  - "Install compiled pyg-lib; fix _graph__gen.pkl double-underscore (generate_d2k_plus_sbm.py:377), hardcoded .cuda(), and sample_joint_diffusion.py:136 K+2 off-by-one."

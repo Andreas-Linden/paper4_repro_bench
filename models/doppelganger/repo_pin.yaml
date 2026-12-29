@@ -1,0 +1,13 @@
+model_id: doppelganger
+role: "Excluded historical baseline (EOL TensorFlow 1.x / tf.contrib; cite historically only)"
+source_paper: 15_doppelganger
+reproducibility_tier: BLACK_BOX_AVOID
+git_url: "https://github.com/fjxmlzn/DoppelGANger"
+branch: master
+commit_sha: "05f36ec6c3850863751d4f3f88d180e9b12cb3eb"
+license: "The Clear BSD License (plus MIT for gan/op.py portions)"
+exclusion_summary:
+  - "Strictly EOL TensorFlow 1.4-1.15 (tf.Session, tf.contrib.layers, legacy tensorflow_privacy); Python 3 float-division bug at gan/network.py:494; unbuildable on modern Python 3.10+/CUDA 11-12/Ampere."
+  - "Zero raw data, split, evaluation, baseline, or LOGAN MIA scripts; opaque pre-split Google Drive binaries; proprietary IBM dataset."
+  - "example_training/config.py:45-46,65-66 sets aux_disc=False & self_norm=False on BOTH GCUT and FCC_MBA, contradicting Paper Sec. 5.2."
+  - "gan/util.py:139,218 assumes fixed max length for normalize_per_sample and requires W % sample_len == 0."

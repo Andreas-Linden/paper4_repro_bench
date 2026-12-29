@@ -1,0 +1,3 @@
+Dataset,Subgroup,Metric,Direction,DoppelGANger,AR,RNN,HMM,Naive GAN,Best_Highlighted_In_Paper
+MBA,DSL,Wasserstein-1 distance of total bandwidth distribution (2 weeks; GB),↓,0.68,1.34,2.33,3.46,1.14,DoppelGANger
+MBA,Cable,Wasserstein-1 distance of total bandwidth distribution (2 weeks; GB),↓,0.74,6.57,2.46,7.98,0.87,DoppelGANger

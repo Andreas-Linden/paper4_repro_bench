@@ -1,0 +1,10 @@
+Dataset,Method,Training_Samples,Metric,Direction,MSE
+WWT,RNN,50000,Autocorrelation MSE (median across independent runs),↓,0.1222
+WWT,AR,50000,Autocorrelation MSE (median across independent runs),↓,0.2777
+WWT,HMM,50000,Autocorrelation MSE (median across independent runs),↓,0.6030
+WWT,Naive GAN,50000,Autocorrelation MSE (median across independent runs),↓,0.0190
+WWT,TimeGAN,50000,Autocorrelation MSE (median across independent runs),↓,0.2384
+WWT,RCGAN,50000,Autocorrelation MSE (median across independent runs),↓,0.0103
+WWT,MarketSimulator,50000,Autocorrelation MSE (median across independent runs),↓,0.0324
+WWT,DoppelGANger,50000,Autocorrelation MSE (median across independent runs),↓,0.0009
+WWT,DoppelGANger (500 training samples),500,Autocorrelation MSE (median across independent runs),↓,0.0024

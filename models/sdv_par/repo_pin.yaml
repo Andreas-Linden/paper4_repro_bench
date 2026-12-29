@@ -1,0 +1,18 @@
+model_id: sdv_par
+role: "Sequential Probabilistic Auto-Regressive GRU baseline (P02 & single-table P03)"
+source_paper: 16_sdv_par
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+git_url: "https://github.com/sdv-dev/SDV"
+branch: main
+commit_sha: "917f6fed7850668ba22b50c490cc514a32f6f969"
+version: "2.2.2.dev0"
+companion_repos:
+  deepecho: "https://github.com/sdv-dev/DeepEcho@836f7c48e098c4adc84b2a60b9d6e26f52c0aa5b (v0.9.1.dev0)"
+license: "BSL 1.1 (BUSL-1.1, DataCebo Inc., NOT OSI Open Source; academic/non-service use only; 4-yr Change Date to MIT)"
+python_requires: ">=3.10,<3.14"
+unsupported_tasks:
+  - "Native multi-child P03 Walmart (sdv/sequential/par.py:163-164 rejects multi-table metadata)"
+known_upstream_bugs_to_document:
+  - "deepecho/models/par.py:404 slices X_padded[-seq_len[i]:] (trailing zero padding on variable-length sequences < max_length)."
+  - "sdv/sequential/par.py:348,486-493 + deepecho/sequences.py:92-93 sorts irregular sequences by inter-row delta-t, scrambling chronological order."
+  - "Zero built-in RNG seed API; seed torch/numpy/random externally and denormalize train-only parents into context_columns."

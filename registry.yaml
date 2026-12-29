@@ -2,9 +2,10 @@ schema_version: 1
 project: paper4_repro_bench
 description: Master machine-readable index of all audited papers, repositories, pipelines, and reproducibility verdicts.
 roster_total: 43
-audited_count: 5
+audited_count: 16
 completed_categories:
   - A
+  - B
 
 papers:
   - paper_id: 01_seq2synth
@@ -255,7 +256,476 @@ papers:
         verdict: BLACK_BOX_AVOID
         shared_pipeline: null
 
+  - paper_id: 06_tabdit
+    roster_index: 6
+    category: B
+    short_name: TabDiT
+    title: "Diffusion Transformers for Tabular Data Time Series Generation"
+    authors: [Fabrizio Garuti, Enver Sangineto, Simone Luetto, Lorenzo Forni, Rita Cucchiara]
+    year: 2025
+    venue: "ICLR 2025"
+    arxiv_id: "2504.07566"
+    arxiv_version: "v2"
+    bibtex_key: garuti2025tabdit
+    repo_url: "https://github.com/fabriziogaruti/TabDiT"
+    repo_branch: main
+    repo_commit_sha: "cbb2b9a4866b0071ed9150a552704db188c33d4b"
+    license: Apache-2.0
+    tables_extracted: 13
+    figures_extracted: 19
+    audit_path: papers/06_tabdit/audit.md
+    figures_path: papers/06_tabdit/figures_paper.md
+    tables_dir: papers/06_tabdit/tables_paper
+    split_topologies:
+      - ENTITY_HOLDOUT (Rossmann 892/223, Airbnb 8k/2k, Berka 3.6k/900, Age1/Age2/Leaving 90/10)
+    experiments:
+      - dataset: "All 6 public datasets + SR-TabDiT + AR Baseline"
+        task: "TabDiT VAE/DiT training and sampling from scratch"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+      - dataset: "Large Scale Bank Data (bbpm_categorizzato)"
+        task: "Private banking sequential generation"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+      - dataset: "SharePoint pre-generated outputs (*_s0)"
+        task: "Primary reproducible baseline comparison"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+      - dataset: "Rossmann, Airbnb, Berka (P02)"
+        task: "Repaired evaluation suite (MLD-TS, LD-SR, MLE-TS)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: P02_entity_mixed_holdout
+
+  - paper_id: 07_timeautodiff
+    roster_index: 7
+    category: B
+    short_name: TimeAutoDiff
+    title: "TimeAutoDiff: A Unified Framework for Generation, Imputation, Forecasting, and Time-Varying Metadata Conditioning of Heterogeneous Time Series Tabular Data"
+    authors: [Namjoon Suh, Yuning Yang, Din-Yin Hsieh, Qiaofeng Luan, Shirong Xu, Shixiang Zhu, Guang Cheng]
+    year: 2025
+    venue: "TMLR 12/2025"
+    arxiv_id: "2406.16028"
+    arxiv_version: "v3"
+    bibtex_key: suh2025timeautodiff
+    repo_url: "https://github.com/namjoonsuh/TimeAutoDiff"
+    repo_branch: main
+    repo_commit_sha: "1017c9e7010432b6f5200bc15a5b70cfc5d6ec6f"
+    license: "UNSPECIFIED (no top-level LICENSE; All Rights Reserved; vendored unused BenchPOTS is BSD-3)"
+    tables_extracted: 14
+    figures_extracted: 16
+    audit_path: papers/07_timeautodiff/audit.md
+    figures_path: papers/07_timeautodiff/figures_paper.md
+    tables_dir: papers/07_timeautodiff/tables_paper
+    split_topologies:
+      - NO_HOLDOUT_POPULATION (unconditional generation; buggy pre-window row shuffle in dataprovider_pypots.py)
+      - RANDOM_WINDOW_SPLIT (80/20 TV-MCG & 80/10/10 ForePypots after stride-1 windowing)
+    experiments:
+      - dataset: "Traffic, Pollution, Hurricane, AirQuality, ETTh1, Energy, Bike Sharing, Card Transaction, NASDAQ100 (Tables 2-14)"
+        task: "Published Unconditional Gen, TV-MCG, Imputation, Forecasting protocols"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+      - dataset: "Clean P01 / P02 / P03 / TV-MCG pipelines"
+        task: "Standalone VAE.py + DIFF.py model core (after 6 documented bug fixes; missing-LICENSE legal caveat)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: "P01 / P02_entity_mixed_holdout / P03_reference_cohorts"
+
+  - paper_id: 08_tabularargn
+    roster_index: 8
+    category: B
+    short_name: TabularARGN
+    title: "TabularARGN: A Flexible and Efficient Auto-Regressive Framework for Generating High-Fidelity Synthetic Data"
+    authors: [Paul Tiwald, Ivona Krchova, Andrey Sidorenko, Mariana Vargas-Vieyra, Mario Scriminaci, Michael Platzer]
+    year: 2025
+    venue: "arXiv preprint"
+    arxiv_id: "2501.12012"
+    arxiv_version: "v2"
+    bibtex_key: tiwald2025tabularargn
+    repo_url: "https://github.com/mostly-ai/mostlyai-engine"
+    repo_branch: main
+    repo_commit_sha: "ba62fd28cbd3ed676d7292c5c90dd631c8295b8a"
+    companion_repos:
+      mostlyai_qa: "https://github.com/mostly-ai/mostlyai-qa@99979faef80a7929a1172602dde244d78324e57a"
+      paper_tabular_argn: "https://github.com/mostly-ai/paper-tabular-argn@97781f9cab4ef91e347dfc31650e38ef8dcf2e56"
+    license: "Apache-2.0 (mostlyai-engine & mostlyai-qa; no LICENSE on paper-tabular-argn)"
+    tables_extracted: 8
+    figures_extracted: 5
+    audit_path: papers/08_tabularargn/audit.md
+    figures_path: papers/08_tabularargn/figures_paper.md
+    tables_dir: papers/08_tabularargn/tables_paper
+    split_topologies:
+      - ENTITY_HOLDOUT (50/50 parent holdout on Baseball, California, Berka; fidelity scored vs train, holdout for DCR)
+      - RANDOM_ROW_SPLIT (50/50 flat tables)
+    experiments:
+      - dataset: "Rossmann, Airbnb, Berka (P02) & CMAPSS, PTB-XL, Citi Bike, Walmart (P03)"
+        task: "Standalone mostlyai-engine sequential mixed-type baseline (Non-DP & DP-SGD)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: "P02_entity_mixed_holdout / P03_reference_cohorts"
+      - dataset: "Adult, ACS-Income, Default, Shoppers, Baseball, California, Berka (Tables 5-8 TabularARGN rows)"
+        task: "TabularARGN-only benchmark reproduction & mostlyai-qa"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: null
+      - dataset: "All 7 datasets (Tables 5-7 full multi-baseline comparison)"
+        task: "Full multi-baseline comparison (private TabMT, shuffled SDV PAR, corrupted Table 7)"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 09_rdbdiff
+    roster_index: 9
+    category: B
+    short_name: RDBDiff
+    title: "Joint Relational Database Generation via Graph-Conditional Diffusion Models"
+    authors: [Mohamed Amine Ketata, David Luedke, Leo Schwinn, Stephan Guennemann]
+    year: 2025
+    venue: "NeurIPS 2025"
+    arxiv_id: "2505.16527"
+    arxiv_version: "v3"
+    bibtex_key: ketata2025joint
+    repo_url: "https://github.com/ketatam/rdb-diffusion"
+    repo_branch: main
+    repo_commit_sha: "bc0fb67b9cc6fc9a074e4c346cb2b717521f5444"
+    license: "MIT declared in pyproject.toml:40 (no root LICENSE file)"
+    tables_extracted: 9
+    figures_extracted: 2
+    audit_path: papers/09_rdbdiff/audit.md
+    figures_path: papers/09_rdbdiff/figures_paper.md
+    tables_dir: papers/09_rdbdiff/tables_paper
+    split_topologies:
+      - RELATIONAL_RDB / NO_HOLDOUT_POPULATION (Tables 1-2, 6-9; bundled California is 90% train split)
+      - ENTITY_HOLDOUT (Tables 4-5 privacy & imputation, unimplemented in repo)
+    experiments:
+      - dataset: "California, Movie Lens, RelBench-F1, Berka, Instacart 05, CCS (Tables 1, 2, 6, 8-9 GRDM rows)"
+        task: "GRDM relational diffusion & size extrapolation (Linux CUDA + pyg-lib + numpy>=2.0)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: null
+      - dataset: "Rossmann, Airbnb, Berka (P02) & PTB-XL, Walmart, 2-table CMAPSS/Citi Bike (P03)"
+        task: "Clean relational baseline reuse (dimension_tables=[], fixed_structure=False, train-only)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: "P02_entity_mixed_holdout / P03_reference_cohorts"
+      - dataset: "All 6 DBs (Table 1 baselines, Table 2 Sequential, Table 4 DCR, Table 5 RePaint, Table 7 Graph Metrics)"
+        task: "Missing baseline, ablation, privacy, imputation, and graph-metric evaluations"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 10_reldiff
+    roster_index: 10
+    category: B
+    short_name: RelDiff
+    title: "RelDiff: Relational Data Generative Modeling with Graph-Based Diffusion Models"
+    authors: [Valter Hudovernik, Minkai Xu, Juntong Shi, Lovro Subelj, Stefano Ermon, Erik Strumbelj, Jure Leskovec]
+    year: 2025
+    venue: "arXiv preprint"
+    arxiv_id: "2506.00710"
+    arxiv_version: "v1"
+    bibtex_key: hudovernik2025reldiff
+    repo_url: "https://github.com/ValterH/RelDiff"
+    repo_branch: main
+    repo_commit_sha: "792f4982c9c82c1944dee7099e9fe5dc6eda1094"
+    license: MIT
+    tables_extracted: 7
+    figures_extracted: 4
+    audit_path: papers/10_reldiff/audit.md
+    figures_path: papers/10_reldiff/figures_paper.md
+    tables_dir: papers/10_reldiff/tables_paper
+    split_topologies:
+      - RELATIONAL_RDB / NO_HOLDOUT_POPULATION (SyntheRela & ClavaDDPM fidelity)
+      - CHRONOLOGICAL_SPLIT (Table 3 RDL Utility, unimplemented in repo)
+      - ENTITY_HOLDOUT (Table 7 DCR, broken 1-repeat + 100% real-copy SMOTE)
+    experiments:
+      - dataset: "11 DBs SyntheRela fidelity & 2K+SBM structure generator (Tables 1 & 6)"
+        task: "RelDiff_ORIG diffusion core, 2K+SBM graph-tool, SyntheRela eval"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: null
+      - dataset: "Rossmann, Airbnb, Berka (P02) & Walmart, PTB-XL (P03)"
+        task: "Clean standalone RelDiff baseline (bypassing 1x 2K+SBM, dimension_tables=[], order_cols ablated)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: "P02_entity_mixed_holdout / P03_reference_cohorts"
+      - dataset: "ClavaDDPM Table 2, RDL Utility Table 3, Privacy DCR vs SMOTE Table 7, Figs 2-4"
+        task: "Missing ClavaDDPM/RDL/baseline scripts & invalid 1-repeat/SMOTE DCR"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 11_realtabformer
+    roster_index: 11
+    category: B
+    short_name: REaLTabFormer
+    title: "REaLTabFormer: Generating Realistic Relational and Tabular Data using Transformers"
+    authors: [Aivin V. Solatorio, Olivier Dupriez]
+    year: 2023
+    venue: "arXiv preprint"
+    arxiv_id: "2302.02041"
+    arxiv_version: "v1"
+    bibtex_key: solatorio2023realtabformer
+    repo_url: "https://github.com/worldbank/REaLTabFormer"
+    repo_branch: main
+    repo_commit_sha: "73f239643f9ea5abc877f685ce927e986302ac2d"
+    license: MIT
+    tables_extracted: 4
+    figures_extracted: 14
+    audit_path: papers/11_realtabformer/audit.md
+    figures_path: papers/11_realtabformer/figures_paper.md
+    tables_dir: papers/11_realtabformer/tables_paper
+    split_topologies:
+      - ENTITY_HOLDOUT (Rossmann 80/20 stores, Airbnb 8k/2k users)
+      - TABDDPM_STANDARD_SPLIT (6 flat datasets)
+    experiments:
+      - dataset: "6 flat datasets (Table 1) & Rossmann/Airbnb (Tables 2, 4)"
+        task: "Published paper experiment & evaluation reproduction"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+      - dataset: "Rossmann, Airbnb, Berka (P02) & PTB-XL, length-capped Citi Bike, 2-table Walmart (P03)"
+        task: "Standalone sequential AR baseline (after 4 documented v0.2.4 crash + datetime-folding fixes)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: "P02_entity_mixed_holdout / P03_reference_cohorts"
+      - dataset: "Full P03 CMAPSS & native 3-table Walmart"
+        task: "Long-sequence / 3-table sequential generation (O(L^2) token wall / 2-table API cap)"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 12_clavaddpm
+    roster_index: 12
+    category: B
+    short_name: ClavaDDPM
+    title: "ClavaDDPM: Multi-relational Data Synthesis with Cluster-guided Diffusion Models"
+    authors: [Wei Pang, Masoumeh Shafieinejad, Lucy Liu, Stephanie Hazlewood, Xi He]
+    year: 2024
+    venue: "NeurIPS 2024"
+    arxiv_id: "2405.17724"
+    arxiv_version: "v2"
+    bibtex_key: pang2024clavaddpm
+    repo_url: "https://github.com/weipang142857/ClavaDDPM"
+    repo_branch: main
+    repo_commit_sha: "fa6ef4d7c6d2c584b45a398c4471bb51e0bb5e17"
+    license: "UNSPECIFIED (no LICENSE file in repo)"
+    tables_extracted: 7
+    figures_extracted: 4
+    audit_path: papers/12_clavaddpm/audit.md
+    figures_path: papers/12_clavaddpm/figures_paper.md
+    tables_dir: papers/12_clavaddpm/tables_paper
+    split_topologies:
+      - RELATIONAL_RDB / NO_HOLDOUT_POPULATION (Berka, CCS, Instacart 05, Movie Lens)
+      - ENTITY_HOLDOUT (California 90/10 parent split)
+    experiments:
+      - dataset: "California, Movie Lens, Berka, Instacart 05, CCS (Tables 1-2 ClavaDDPM/ST/D rows)"
+        task: "Multi-relational diffusion benchmark"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: null
+      - dataset: "Rossmann, Airbnb, Berka (P02) & Walmart, PTB-XL (P03)"
+        task: "Standalone i.i.d.-child multi-relational diffusion baseline (key_scale=0 + 5 fixes)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: "P02_entity_mixed_holdout / P03_reference_cohorts"
+      - dataset: "PrivLava & SDV baselines (Tables 1/6), California Table 6 MLE protocol, Table 7 / Fig 4 Median L2 DCR"
+        task: "Missing baseline/DCR code & buggy eval/mle/mle.py protocol"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 13_rgcld
+    roster_index: 13
+    category: B
+    short_name: RGCLD
+    title: "Relational Data Generation with Graph Neural Networks and Latent Diffusion Models"
+    authors: [Valter Hudovernik]
+    year: 2024
+    venue: "NeurIPS 2024 TRL Workshop (OpenReview MNLR2NYN2Z)"
+    arxiv_id: null
+    arxiv_version: null
+    openreview_id: "MNLR2NYN2Z"
+    bibtex_key: hudovernik2024relational
+    repo_url: "https://github.com/ValterH/relational-graph-conditioned-diffusion"
+    repo_branch: main
+    repo_commit_sha: "7d1c93b1ce548f4a669e668e3cba1c91168de89e"
+    license: MIT
+    tables_extracted: 0
+    figures_extracted: 0
+    stage1_access_note: "OpenReview PDF returned HTTP 403; Stage 1 built from OpenReview API v2 metadata + secondary cross-references (RelDiff, Seq2Synth) with zero fabrication."
+    audit_path: papers/13_rgcld/audit.md
+    figures_path: papers/13_rgcld/figures_paper.md
+    tables_dir: papers/13_rgcld/tables_paper
+    split_topologies:
+      - RELATIONAL_RDB / NO_HOLDOUT_POPULATION (100% stacked VAE latents for GNN+diffusion; invalid 50/50 split in privacy_check.py)
+    experiments:
+      - dataset: "6 NeurIPS TRL Workshop datasets & bundled eval scripts"
+        task: "Original workshop paper tables & privacy/utility eval scripts"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+      - dataset: "Rossmann, Airbnb, Berka (P02) & Walmart, PTB-XL (P03)"
+        task: "Standalone Linux CUDA generator baseline (positional_enc=False + 6 fixes)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: "P02_entity_mixed_holdout / P03_reference_cohorts"
+      - dataset: "Unpatched macOS/CPU & single-table P03 (CMAPSS, Citi Bike)"
+        task: "CPU/macOS execution or single-table generation"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 14_rctgan
+    roster_index: 14
+    category: B
+    short_name: RCTGAN
+    title: "Row Conditional-TGAN for Generating Synthetic Relational Databases"
+    authors: [Mohamed Gueye, Yazid Attabi, Maxime Dumas]
+    year: 2023
+    venue: "IEEE ICASSP 2023"
+    arxiv_id: "2211.07588"
+    arxiv_version: "v1"
+    bibtex_key: gueye2023rctgan
+    repo_url: "https://github.com/croesuslab/RCTGAN"
+    repo_branch: main
+    repo_commit_sha: "e4e92cdca626709c3f95ecffa2fe401bf02df008"
+    license: "Apache-2.0 (with MIT CTGAN portions)"
+    tables_extracted: 1
+    figures_extracted: 1
+    audit_path: papers/14_rctgan/audit.md
+    figures_path: papers/14_rctgan/figures_paper.md
+    tables_dir: papers/14_rctgan/tables_paper
+    split_topologies:
+      - RELATIONAL_RDB / NO_HOLDOUT_POPULATION
+    experiments:
+      - dataset: "8 relational DBs (Table 1: LD & P-C LD)"
+        task: "Published Table 1 reproduction"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+      - dataset: "Rossmann, Airbnb, Berka (P02) & Walmart, Citi Bike (P03)"
+        task: "Standalone legacy Python 3.9 relational non-temporal GAN baseline (8 omitted deps + metadata fixes)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: "P02_entity_mixed_holdout / P03_reference_cohorts"
+
+  - paper_id: 15_doppelganger
+    roster_index: 15
+    category: B
+    short_name: DoppelGANger
+    title: "Using GANs for Sharing Networked Time Series Data: Challenges, Initial Promise, and Open Questions"
+    authors: [Zinan Lin, Alankar Jain, Chen Wang, Giulia Fanti, Vyas Sekar]
+    year: 2020
+    venue: "ACM IMC 2020"
+    arxiv_id: "1909.13403"
+    arxiv_version: "v5"
+    bibtex_key: lin2020using
+    repo_url: "https://github.com/fjxmlzn/DoppelGANger"
+    repo_branch: master
+    repo_commit_sha: "05f36ec6c3850863751d4f3f88d180e9b12cb3eb"
+    license: "The Clear BSD License (plus MIT for gan/op.py portions)"
+    tables_extracted: 8
+    figures_extracted: 26
+    audit_path: papers/15_doppelganger/audit.md
+    figures_path: papers/15_doppelganger/figures_paper.md
+    tables_dir: papers/15_doppelganger/tables_paper
+    split_topologies:
+      - ENTITY_HOLDOUT (50/50 entity split A/A' on WWT, GCUT, MBA; pre-split opaque Google Drive binaries)
+    experiments:
+      - dataset: "WWT, GCUT, FCC MBA, IBM cloud container (all paper experiments)"
+        task: "Published IMC 2020 experiments & evaluations"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+      - dataset: "P02 / P03 canonical pipelines"
+        task: "Official fjxmlzn/DoppelGANger TF 1.x repo reuse"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 16_sdv_par
+    roster_index: 16
+    category: B
+    short_name: SDV-PAR
+    title: "Sequential Models in the Synthetic Data Vault"
+    authors: [Kevin Zhang, Neha Patki, Kalyan Veeramachaneni]
+    year: 2022
+    venue: "arXiv preprint"
+    arxiv_id: "2207.14406"
+    arxiv_version: "v1"
+    bibtex_key: zhang2022sequential
+    repo_url: "https://github.com/sdv-dev/SDV"
+    repo_branch: main
+    repo_commit_sha: "917f6fed7850668ba22b50c490cc514a32f6f969"
+    companion_repos:
+      deepecho: "https://github.com/sdv-dev/DeepEcho@836f7c48e098c4adc84b2a60b9d6e26f52c0aa5b"
+    license: "BSL 1.1 (BUSL-1.1, DataCebo Inc., non-OSI; prohibits commercial Synthetic Data Service)"
+    tables_extracted: 4
+    figures_extracted: 8
+    audit_path: papers/16_sdv_par/audit.md
+    figures_path: papers/16_sdv_par/figures_paper.md
+    tables_dir: papers/16_sdv_par/tables_paper
+    split_topologies:
+      - NO_HOLDOUT_POPULATION (NASDAQ100 103 sequences, 1 draw, no holdout)
+    experiments:
+      - dataset: "NASDAQ100 (Tables 2-4, MSAS vs CTGAN)"
+        task: "Published paper benchmark reproduction"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+      - dataset: "Rossmann, Airbnb, Berka (P02) & CMAPSS, PTB-XL, Citi Bike (P03)"
+        task: "Standalone SDV PARSynthesizer sequential GRU baseline (BSL 1.1 academic non-service terms)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: "P02_entity_mixed_holdout / P03_reference_cohorts"
+      - dataset: "Multi-child P03 Walmart (stores -> features + depts)"
+        task: "Native multi-child sequential synthesis"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
 pipelines:
+  - pipeline_id: P02_entity_mixed_holdout
+    status: PACKAGED_CATEGORY_B
+    tier: ALMOST_SURELY_REPRODUCIBLE
+    datasets:
+      - Rossmann
+      - Airbnb
+      - Berka
+    task: "Entity-level mixed-type sequential tabular generation (disjoint entity holdout: 892/223, 8k/2k, 3.6k/900)"
+    split_topology: ENTITY_HOLDOUT
+    source_papers:
+      - 01_seq2synth
+      - 06_tabdit
+      - 08_tabularargn
+      - 09_rdbdiff
+      - 10_reldiff
+      - 11_realtabformer
+      - 12_clavaddpm
+      - 13_rgcld
+      - 14_rctgan
+      - 16_sdv_par
+    models_comparable_to_1_disb_run:
+      - TabularARGN
+      - REaLTabFormer
+      - SDV-PAR
+      - ClavaDDPM
+      - RDBDiff_GRDM
+      - RelDiff
+      - RGCLD
+      - RCTGAN
+      - TimeAutoDiff_core
+    excluded_models:
+      - "TabDiT (no training/sampling code in fabriziogaruti/TabDiT)"
+      - "DoppelGANger official repo (EOL TensorFlow 1.x / tf.contrib)"
+    path: pipelines/P02_entity_mixed_holdout
+
+  - pipeline_id: P03_reference_cohorts
+    status: PACKAGED_CATEGORY_B
+    tier: ALMOST_SURELY_REPRODUCIBLE
+    datasets:
+      - CMAPSS
+      - PTB-XL
+      - Citi_Bike
+      - Walmart
+    task: "Fixed reference cohort mixed-type sequential/multi-table generation (in-population temporal & structural fidelity)"
+    split_topology: NO_HOLDOUT_POPULATION
+    source_papers:
+      - 01_seq2synth
+      - 08_tabularargn
+      - 09_rdbdiff
+      - 10_reldiff
+      - 11_realtabformer
+      - 12_clavaddpm
+      - 13_rgcld
+      - 14_rctgan
+      - 16_sdv_par
+    models_comparable_to_1_disb_run:
+      - TabularARGN
+      - REaLTabFormer (PTB-XL / capped Citi Bike / 2-table Walmart)
+      - SDV-PAR (CMAPSS / PTB-XL / Citi Bike)
+      - ClavaDDPM (multi-table Walmart / PTB-XL)
+      - RDBDiff_GRDM
+      - RelDiff (multi-table Walmart / PTB-XL)
+      - RGCLD (multi-table Walmart / PTB-XL)
+      - RCTGAN (multi-table Walmart / Citi Bike)
+      - TimeAutoDiff_core
+    path: pipelines/P03_reference_cohorts
+
   - pipeline_id: P06_contsg_synth
     status: PACKAGED_CATEGORY_A
     tier: ALMOST_SURELY_REPRODUCIBLE

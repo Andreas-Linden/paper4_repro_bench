@@ -1,0 +1,76 @@
+pipeline_id: P03_reference_cohorts
+name: "Fixed Mixed-Type Reference Cohorts (CMAPSS / PTB-XL / Citi Bike / Walmart)"
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+source_papers:
+  - 01_seq2synth
+  - 08_tabularargn
+  - 09_rdbdiff
+  - 10_reldiff
+  - 11_realtabformer
+  - 12_clavaddpm
+  - 13_rgcld
+  - 14_rctgan
+  - 16_sdv_par
+
+datasets:
+  cmapss:
+    raw_source: "NASA C-MAPSS FD001-FD004 turbofan engine degradation"
+    schema_type: single_table_sequential
+    variable_length: true
+    max_W: 362
+    continuous_cols: ["s_2", "s_3", "s_4", "s_7", "s_11", "s_12"]
+    categorical_cols: ["op_regime"]
+    parent_cols: ["engine_cluster"]
+    notes: "REaLTabFormer hits O(L^2) token wall on full CMAPSS (~12k-55k tokens/engine); TabularARGN, SDV-PAR, DISB, and TimeBridge (continuous-only) scale cleanly."
+  ptbxl:
+    raw_source: "PhysioNet PTB-XL 12-lead ECG (CC BY 4.0)"
+    schema_type: two_table_parent_child
+    variable_length: false
+    max_W: 100
+    continuous_cols: ["lead_I", "lead_II", "lead_V1", "lead_V5"]
+    categorical_cols: []
+    parent_cols: ["age", "sex", "diagnostic_superclass"]
+    notes: >
+      Strictly forbid real parent copying (Seq2Synth shipped data/synthetic/ptbxl/REALTABFORMER/ptbxl_database.csv
+      was SHA-256 byte-identical 14175bf82aad030e to real parent!). Patch ClavaDDPM pipeline_modules.py:216
+      for pure-numerical child tables.
+  citi_bike:
+    raw_source: "NYC Citi Bike trip histories (station-level / bike-level trajectories)"
+    schema_type: single_table_sequential
+    variable_length: true
+    max_W: 120
+    continuous_cols: ["tripduration", "start_lat", "start_lng"]
+    categorical_cols: ["usertype", "gender"]
+    parent_cols: ["bike_tier"]
+    notes: "Enforce canonical ascending (entity_id, timestamp) sort before modeling & evaluation."
+  walmart:
+    raw_source: "Kaggle walmart-recruiting-store-sales-forecasting (stores + features + train/depts)"
+    schema_type: multi_child_relational_roster
+    variable_length: true
+    max_W: 143
+    continuous_cols: ["Temperature", "Fuel_Price", "CPI", "Unemployment", "Weekly_Sales"]
+    categorical_cols: ["IsHoliday"]
+    parent_cols: ["Type", "Size"]
+    notes: >
+      Use full revised weekly roster (~143 weeks, NOT Seq2Synth's 5-week Dec 2011 stub) and enforce strict
+      integer binary {0, 1} IsHoliday (Seq2Synth interp-fill corrupted IsHoliday into 7 fractional floats).
+
+split_topology: NO_HOLDOUT_POPULATION
+split_motivation: >
+  Fixed reference populations testing in-population temporal fidelity, multi-table key/roster
+  integrity, and structural constraint preservation without discarding rare regimes or sub-cohorts.
+  Downstream utility (MLE-TS) and discriminators (MLD-TS / grouped LD-SR) split internally strictly
+  by entity_id.
+
+disb_contract:
+  window_length_W: "100 (PTB-XL fixed), up to 143/362 with active_mask m (Walmart / Citi Bike / CMAPSS)"
+  encoder: "WindowAxial"
+  blockwise_recoupling: "joint dynamic block conditioned on synthesized parent design D (never real parent copy)"
+
+canonical_evaluator:
+  script: evaluate.py
+  integrity_guards:
+    - "parent_verbatim_copy_alert: checks exact row-hash & table SHA-256 identity between real & synthetic parents."
+    - "binary_flag_corruption_count: detects non-binary floats on binary columns like Walmart IsHoliday."
+    - "timestamp_monotonicity_rate & timestamp_uniqueness_rate."
+    - "Dynamic F/T/A/1-D1 strictly on time-varying child columns (never static parent columns)."

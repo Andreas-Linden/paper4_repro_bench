@@ -1,0 +1,15 @@
+Method,Attribute Modeling,Structure Modeling,SDG Class
+"SDV (Patki et al., 2016)",conditional tabular,as attributes,statistical
+"GraphVAE (Mami et al., 2022)",homogeneous graph-based,retains original structure,neural
+"RCTGAN (Gueye et al., 2023)",conditional tabular,as attributes,neural
+"IRG (Li, Tay, 2023)",conditional tabular,as attributes,neural
+"REaLTabFormer (Solatorio, Dupriez, 2023)",conditional tabular,sequential modeling,neural
+"ClavaDDPM (Pang et al., 2024)",conditional tabular,conditional modeling + matching,neural
+"RGCLD (Hudovernik, 2024)",conditional tabular,retains original structure,neural
+"TabularARGN (Tiwald et al., 2025)",conditional tabular,sequential modeling,neural
+"BayesM2M, NeuralM2M Xu et al. (2023)",conditional tabular,random graphs (BJDD),neural & marginal
+PrivLava Cai et al. (2023),conditional tabular,as attributes,marginal
+"MARE (Kapenekakis et al., 2024)",conditional tabular,sequential modeling,marginal
+"DP-Relational (Alimohammadi et al., 2025)",independent tabular,weighted bi-adjacency matrix,marginal
+"PrivPetal (Cai et al., 2025)",flattened tabular,flattening connected tables,marginal
+Ours,heterogeneous graph-based,2k+SBM random graphs,neural

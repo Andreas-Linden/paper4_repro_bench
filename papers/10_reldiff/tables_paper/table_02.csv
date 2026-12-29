@@ -1,0 +1,17 @@
+Dataset,End-to-End,Direction,Scale,Samples,PrivLava,SDV,ClavaDDPM,RelDiff,Improv.,RelDiff_ORIG,Highlighted_Best
+California,CARDINALITY,↑,0-100,3,99.90 ± 0.03,71.45 ± 0.0,99.19 ± 0.29,100.0,0.10,100.0,RelDiff
+California,Shape,↑,0-100,3,99.71 ± 0.02,72.32 ± 0.0,98.77 ± 0.02,99.52 ± 0.02,0.0,99.52 ± 0.02,PrivLava
+California,Trend,↑,0-100,3,98.49 ± 0.05,50.23 ± 0.0,97.65 ± 0.05,98.72 ± 0.01,0.24,98.73 ± 0.03,RelDiff
+California,1-HOP,↑,0-100,3,97.46 ± 0.12,54.89 ± 0.0,95.16 ± 0.39,98.72 ± 0.0,1.29,98.72 ± 0.02,RelDiff
+California,AVG 2-WAY,↑,0-100,3,97.97 ± 0.09,52.56 ± 0.0,96.41 ± 0.20,98.72 ± 0.01,0.77,98.72 ± 0.01,RelDiff
+Instacart 05,CARDINALITY,↑,0-100,3,DNC,DNC,95.30 ± 0.79,100.0,4.93,100.0,RelDiff
+Instacart 05,Shape,↑,0-100,3,DNC,DNC,89.84 ± 0.29,96.85 ± 0.85,7.80,95.61 ± 0.81,RelDiff
+Instacart 05,Trend,↑,0-100,3,DNC,DNC,99.62 ± 0.04,95.71 ± 0.42,0.0,94.92 ± 0.75,ClavaDDPM
+Instacart 05,1-HOP,↑,0-100,3,DNC,DNC,76.42 ± 0.39,85.83 ± 1.20,12.31,89.98 ± 0.06,RelDiff
+Instacart 05,2-HOP,↑,0-100,3,DNC,DNC,39.29 ± 3.38,70.74 ± 0.14,80.05,94.51 ± 0.17,RelDiff
+Instacart 05,AVG 2-WAY,↑,0-100,3,DNC,DNC,76.02 ± 0.78,85.78 ± 0.81,12.84,92.06 ± 0.26,RelDiff
+CCS,CARDINALITY,↑,0-100,3,DNC,74.36 ± 8.40,99.25 ± 0.16,100.0,0.76,100.0,RelDiff
+CCS,Shape,↑,0-100,3,DNC,69.04 ± 4.38,92.37 ± 2.30,98.29 ± 0.04,6.41,98.57 ± 0.09,RelDiff
+CCS,Trend,↑,0-100,3,DNC,94.84 ± 1.0,98.47 ± 0.79,98.74 ± 0.14,0.28,98.80 ± 0.27,RelDiff
+CCS,1-HOP,↑,0-100,3,DNC,21.74 ± 9.62,83.15 ± 4.22,89.48 ± 4.01,7.62,87.60 ± 0.40,RelDiff
+CCS,AVG 2-WAY,↑,0-100,3,DNC,41.68 ± 6.73,87.33 ± 3.12,92.01 ± 2.95,5.36,90.65 ± 0.22,RelDiff

@@ -1,0 +1,19 @@
+model_id: realtabformer
+role: "Sequential GPT-2 Seq2Seq baseline (P02 & tractable P03 subset)"
+source_paper: 11_realtabformer
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+git_url: "https://github.com/worldbank/REaLTabFormer"
+branch: main
+commit_sha: "73f239643f9ea5abc877f685ce927e986302ac2d"
+version: "0.2.4"
+license: MIT
+redirect_from: "https://github.com/avsolatorio/REaLTabFormer (HTTP 301)"
+python_requires: ">=3.10,<3.13"
+unsupported_tasks:
+  - "Full P03 CMAPSS (12k-55k tokens/engine hits O(L^2) GPT-2 wall)"
+  - "Native 3-table P03 Walmart (strict 2-table in_df/df API)"
+required_patches:
+  - "Fix 3 v0.2.4 crashes: guard gen_kwargs=None (realtabformer.py:403,542,727), assign experiment_id before save_full_every_epoch (line 812), serialize full_save_dir via .as_posix() (line 1473)."
+  - "Pin transformers>=4.46.0,<4.49 to prevent EncoderDecoderCache / 5.x breakage."
+  - "Encode dates as categorical strings or nonnegative integer offsets (avoids rtf_sampler.py:332 mirror-folding dates < mean_date)."
+  - "Set output_max_length=None, train_size=0.8, explicit seed, and pre-sort child rows ascending."

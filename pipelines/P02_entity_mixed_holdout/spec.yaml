@@ -1,0 +1,95 @@
+pipeline_id: P02_entity_mixed_holdout
+name: "Entity-Level Mixed-Type Sequential Tabular Generation (Rossmann / Airbnb / Berka)"
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+source_papers:
+  - 01_seq2synth
+  - 06_tabdit
+  - 08_tabularargn
+  - 09_rdbdiff
+  - 10_reldiff
+  - 11_realtabformer
+  - 12_clavaddpm
+  - 13_rgcld
+  - 14_rctgan
+  - 16_sdv_par
+
+datasets:
+  rossmann:
+    raw_source: "Kaggle rossmann-store-sales (train.csv + store.csv)"
+    date_window: "2015-06-01 to 2015-07-31 (61 daily steps, strictly ASCENDING)"
+    entities_total: 1115
+    split_counts: {train_entities: 892, test_entities: 223}
+    window_length_W: 61
+    variable_length: false
+    continuous_cols: ["Sales", "Customers"]
+    categorical_cols: ["DayOfWeek", "Open", "Promo", "StateHoliday", "SchoolHoliday"]
+    parent_cols: ["StoreType", "Assortment", "CompetitionDistance", "Promo2"]
+    harmonization_notes:
+      - "Enforce strictly ascending Date order (fixes TabDiT Figs. 14-16 reverse chronological display)."
+      - "Encode Date as categorical/nonnegative day offset for REaLTabFormer (avoids rtf_sampler.py:332 mirror-folding)."
+  airbnb:
+    raw_source: "Kaggle airbnb-recruiting-new-user-bookings (train_users_2.csv + sessions.csv)"
+    filter_rule: "Sample 10,000 users with 1 <= n_sessions <= 50"
+    entities_total: 10000
+    split_counts: {train_entities: 8000, test_entities: 2000}
+    window_length_W: 50
+    variable_length: true
+    continuous_cols: ["secs_elapsed"]
+    categorical_cols: ["action", "action_type", "action_detail", "device_type"]
+    parent_cols_clean: ["gender", "age", "signup_method", "language", "affiliate_channel", "first_device_type"]
+    parent_cols_tabdit_legacy_leak: ["n_sessions"]
+    harmonization_notes:
+      - "Drop `n_sessions` from parent features in clean variant (prevents TabDiT Table 6 trivial 100% MLE-TS)."
+      - "Exclude static parent columns from longitudinal dynamic metrics (fixes Seq2Synth Airbnb FirstDiff=1.000)."
+  berka:
+    raw_source: "PKDD'99 Financial / Czech Bank (account + trans + disp + client + district)"
+    entities_total: 4500
+    split_counts: {train_entities: 3600, test_entities: 900}
+    window_length_W: 50
+    variable_length: true
+    continuous_cols: ["amount", "balance", "delta_days"]
+    categorical_cols: ["type", "operation", "k_symbol"]
+    parent_cols: ["district_id", "frequency", "account_age_days"]
+    harmonization_notes:
+      - "Enforce ascending transaction date with nonnegative delta_days >= 0."
+      - "Set dimension_tables=[] on RDBDiff & RelDiff so `district` is never copied verbatim into synthetic output."
+
+split_topology: ENTITY_HOLDOUT
+split_motivation: >
+  Disjoint parent-entity holdout (80/20: 892/223 stores on Rossmann, 8,000/2,000 users on Airbnb,
+  3,600/900 accounts on Berka) prevents entity memorization and tests out-of-sample entity-level
+  sequential synthesis (both unconditional parent+child generation and ground-truth-parent conditional
+  generation). All scalers, vocabularies, and category encoders are fitted strictly on train entities.
+
+disb_contract:
+  window_length_W: "61 (Rossmann), 50 (Airbnb & Berka)"
+  active_mask_m: "all-ones (Rossmann); 1 for t < L_i and 0 for padding (Airbnb, Berka)"
+  supplied_design_D: "static parent attributes broadcast over active steps (+ deterministic calendar on Rossmann)"
+  encoder: "WindowAxial"
+  blockwise_recoupling: "joint continuous+categorical dynamic block conditioned on parent design D"
+  conditioning_mode: "direct paired conditional training (child | parent) + unconditional parent prior"
+
+canonical_evaluator:
+  script: evaluate.py
+  repaired_bugs_vs_tabdit_and_seq2synth:
+    - "Explicit entity_id alignment in MLD-TS (fixes TabDiT discriminator_MLD_TS.py:61,68,87 lexicographic label scrambling)."
+    - "Order-sensitive temporal features (lag-1 ACF, first-diff mean/std, trend slope, Sunday persistence) replacing order-blind MinimalFCParameters()."
+    - "Entity-grouped 3-fold GroupKFold LD-SR with strictly in-fold encoding, reporting LR and RF separately (fixes TabDiT 2-fold same-entity leak & RF/LR mixing)."
+    - "Single shared LabelEncoder fitted on real train in MLE-TS without discarding 20% of synthetic entities."
+    - "Dynamic F/T/A/1-D1 metrics computed strictly on time-varying child columns (never static parent cols)."
+
+comparable_models_1_disb_run:
+  sequential_mixed_type:
+    - TabularARGN (mostlyai-engine@ba62fd28, Apache-2.0)
+    - REaLTabFormer (worldbank/REaLTabFormer@73f23964, MIT, +4 fixes)
+    - SDV-PAR (sdv-dev/SDV@917f6fed, BSL 1.1 academic non-service)
+    - TimeAutoDiff_core (namjoonsuh/TimeAutoDiff@1017c9e7, +6 fixes, no LICENSE caveat)
+  relational_iid_child:
+    - ClavaDDPM (weipang142857/ClavaDDPM@fa6ef4d7, key_scale=0 +5 fixes, no LICENSE caveat)
+    - RDBDiff_GRDM (ketatam/rdb-diffusion@bc0fb67b, dimension_tables=[], Linux CUDA pyg-lib)
+    - RelDiff (ValterH/RelDiff@792f4982, bypass 1x 2K+SBM, dimension_tables=[], Linux CUDA pyg-lib)
+    - RGCLD (ValterH/relational-graph-conditioned-diffusion@7d1c93b1, positional_enc=False, Linux CUDA)
+    - RCTGAN (croesuslab/RCTGAN@e4e92cdc, isolated Python 3.9 venv)
+  excluded_black_box:
+    - "TabDiT (no model/training/sampling code in fabriziogaruti/TabDiT@cbb2b9a4)"
+    - "DoppelGANger official repo (EOL TensorFlow 1.x / tf.contrib)"

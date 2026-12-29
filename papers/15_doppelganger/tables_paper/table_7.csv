@@ -1,0 +1,6 @@
+Dataset,Section,Field,Description,Possible Values
+WWT,Metadata,Wikipedia domain,The main domain name of the Wikipedia page,"zh.wikipedia.org, commons.wikimedia.org, etc."
+WWT,Metadata,access type,The access method,"mobile-web, desktop, all-access, etc."
+WWT,Metadata,agent,The agent type,"spider, all-agent, etc."
+WWT,Measurements,views,The number of views,integers
+WWT,Timestamp Discription,Timestamp,The date that the page view is counted on,"2015-07-01, etc."

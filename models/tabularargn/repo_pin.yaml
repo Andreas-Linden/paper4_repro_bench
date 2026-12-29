@@ -1,0 +1,19 @@
+model_id: tabularargn
+role: "Flagship open sequential mixed-type autoregressive baseline (P02 & P03)"
+source_paper: 08_tabularargn
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+git_url: "https://github.com/mostly-ai/mostlyai-engine"
+branch: main
+commit_sha: "ba62fd28cbd3ed676d7292c5c90dd631c8295b8a"
+version: "2.8.2"
+license: Apache-2.0
+companion_repos:
+  mostlyai_qa: "https://github.com/mostly-ai/mostlyai-qa@99979faef80a7929a1172602dde244d78324e57a"
+  paper_tabular_argn: "https://github.com/mostly-ai/paper-tabular-argn@97781f9cab4ef91e347dfc31650e38ef8dcf2e56"
+python_requires: ">=3.11,<3.14"
+hardware_requirements:
+  training_and_sampling: "Pure PyTorch (zero custom C++/CUDA kernels); runs on Linux CUDA or CPU (no MPS auto-select)."
+required_adapter_rules:
+  - "Set max_sequence_window >= W (61 Rossmann, 50 Airbnb/Berka, 100 PTB-XL, 143 Walmart)."
+  - "Call set_random_state(seed) and train fresh parent + child models per seed (do NOT reuse 1 parent table across seeds)."
+  - "Disable value_protection or document trn_val_split=0.8 explicitly; evaluate via canonical P02/P03 evaluate.py."
