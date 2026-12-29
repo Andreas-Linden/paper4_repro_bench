@@ -1,0 +1,25 @@
+model_id: time_weaver
+role: "Heterogeneous metadata-conditioned 2D CSDI Transformer DDPM baseline (TW-CSDI only on P05 Beijing Air Quality W=96)"
+source_paper: 18_time_weaver
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+tw_sssd_and_missing_datasets_tier: BLACK_BOX_AVOID
+git_url: "https://github.com/UTAustin-SwarmLab/TimeWeaver-CPS"
+branch: main
+commit_sha: "a077f552eb303a3b0fc73bc79bffcedfa458b3c1"
+license: "UNSPECIFIED root (no root LICENSE file; MIT only in vendored evaluation/Time-Series-Library/LICENSE and evaluation/TimeGAN/LICENSE — pin externally only, do not vendor)"
+python_requires: ">=3.10,<3.12 (upstream pyproject.toml pins 3.9.12; pure PyTorch CSDITSDenoiser_v4 runs cleanly on 3.10-3.11)"
+hardware_requirements:
+  training_and_sampling: "Pure PyTorch (zero custom C++/CUDA kernels or S4 ops — TW-SSSD is absent); CUDA GPU recommended (13.55M params on Air Quality, T=200 linear DDPM)."
+unsupported_paper_tasks:
+  - "Time Weaver-SSSD (sss_timeseries_denoiser_v2 / S4 / DiffWave) — 100% ABSENT from load_models.py:31-50 and entire repo"
+  - "Pulse2Pulse (p2p, p2p_v1), TimeGAN, and TTS-GAN training baselines — 100% ABSENT from load_models.py:53-60"
+  - "Electricity (W=96) and PTB-XL ECG (W=1000) — absent from Drive bundle, all Hydra YAMLs, and rejected by get_dataset_config (basic_utils.py:355-366)"
+  - "Time Weaver ResNet-1D metadata-classification ROC AUC TSTR (Table 2) — 100% ABSENT (evaluation/Time-Series-Library/ is CPS NeurIPS 2025 TimesNet imputation MSE only)"
+  - "Traffic (W=96) — excluded from DISB benchmark due to baked-in 75% (72h) overlapping-window split leakage and n_layers=10 vs paper 8 mismatch"
+required_patches:
+  - "Run TW-CSDI (CSDITSDenoiser_v4, csdi_denoiser_v4.py:169-420) ONLY; rebuild P05 Beijing Air Quality 460/58/58 station-month split deterministically from raw UCI CSVs via pipelines/P05_airquality_cond_w96/prepare_data.py (never opaque Google Drive .npy/.pkl with unverifiable full-period station-mean fill)."
+  - "Fix training shuffle=False bug in timeseries_synthesis/datasets/lightening_dataloaders/dataloader_utils.py:84 (TimeWeaverBaseDataModule.train_dataloader() hardcodes self.kwargs['shuffle'] = False, iterating training batches in static unshuffled order every epoch!)."
+  - "Remove artificial sleep(0.001) stalls inside the T=200 reverse-diffusion loop at timeseries_synthesis/utils/synthesis_utils.py:27 and constrained_synthesis_utils.py:37,166,274,361,468,615 (adds >= 0.20s/batch contaminating Table 11 latency)."
+  - "Hoist self.metadata_encoder(...) outside the T=200 reverse-diffusion loop: csdi_denoiser_v4.py:368-372 re-runs MetaDataEncoder on every single one of the 200 denoising steps, directly contradicting Paper Sec. 6 p. 9."
+  - "Replace leaky CLTSP_v3 J-FTSD evaluator with canonical pipelines/P05_airquality_cond_w96/evaluate.py: dataset_utils.py:15-29 & general_pl_dataloader.py:125-129 ignore train/val/test flags when experiment=='metrics' and load unsplit timeseries_for_metrics.npy so train == val == test (leaking 100% of test split into CLTSP representation learning & best-val checkpoint selection!)."
+  - "Resolve fork vs spawn multiprocessing clash (dataloader_utils.py:69 vs generate_constrained_synthetic_dataset.py:153), add explicit global RNG seeding, note mse_loss(..., reduction='sum') at timeseries_diffusion_trainer.py:35 & linear beta in [1e-4, 0.1] T=200, and avoid dead imports/refs in dataset_metrics.py:14, csdi_denoiser_v1.py:376, basic_utils.py:212."

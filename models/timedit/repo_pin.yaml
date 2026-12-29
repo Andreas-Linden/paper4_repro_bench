@@ -1,0 +1,13 @@
+model_id: timedit
+role: "Excluded non-open-source proposal (1-file PDF stub repository; 0 lines of code, 0 checkpoints; cite in Related Work only)"
+source_paper: 24_timedit
+reproducibility_tier: BLACK_BOX_AVOID
+git_url: "https://github.com/idevede/TimeDiT"
+branch: main
+commit_sha: "f51d6fcd9938e1d60ae558f08dbd4df5c7972c49"
+license: "UNSPECIFIED (no LICENSE file in repository)"
+exclusion_summary:
+  - "1-file PDF stub repository: idevede/TimeDiT@f51d6fcd contains ONLY TimeDiT_ICML_Tables.pdf (102,755 bytes, SHA-256 948acba8efcb6a9a30d9325d0371f9b4c2c398fff55c59023b445fe988bb750e, anonymized 2-page ICML 2025 table excerpt) — 0 lines of code, 0 .py files, 0 configs, 0 README, 0 LICENSE, and 0 pre-trained checkpoints (contradicting App. A checkpoint release promise; gh search repos '2409.02322' returns [])."
+  - "Severe paper under-specification & proof error: arXiv:2409.02322v2 omits diffusion steps T (NFE), beta_t noise schedule, exact S/B/L/XL depth/width/heads, active model size per table, mask mixture ratios, and Langevin editing hyperparameters (k, epsilon, alpha); Theorem 3.1 / App. D.1 proof drops 1/alpha between lines 43 and 45."
+  - "Direct cross-version & same-page artifact contradictions: TimeDiT_ICML_Tables.pdf p. 31 contradicts itself 10 lines apart — Table 21 reports Solar=0.457(0.002), Electricity=0.026(0.001) while Table 22 reports Solar=0.424(0.002), Electricity=0.030(0.001) (dropping Traffic) while both claim 'the same checkpoint', echoing arXiv v2 Table 2/8 vs Appendix Tables 18-21 / Fig. 2 contradictions (Traffic 0.351 vs 0.185)."
+  - "Unresolved evaluation & table integrity defects: App. E.3.1 IN_SAMPLE_80PCT_OVERLAP ('80% of all data for training and evaluation of the same data'); SMD anomaly-detection threshold leak (reports 99.5th-pct 83.28 while claiming fixed 99th-pct 82.07); Table 4 Navier-Stokes/Diffusion Sorption baseline copy-paste (TSDiff sqrt(0.399) != 0.556); Table 14 ETTm1 12.5%=25% copy-paste across 9 baselines & TimeMixer ECL bolding errors; never transcribe published numbers."

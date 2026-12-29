@@ -10,7 +10,7 @@ See [AGENT_INSTRUCTIONS.md](AGENT_INSTRUCTIONS.md) for the complete audit protoc
 | :--- | :--- | :---: | :--- |
 | **A — Benchmarks & Evaluation Frameworks** | Papers 1–5 (`01_seq2synth`–`05_marathonts`) | **5 / 5** | Packaged **`P06_contsg_synth`** (`ConTSG-Bench` `Synth-U`/`Synth-M`, 10 baselines × 3 seeds) and **`P07_marathonts_open12`** (`MarathonTS` 12 open methods, Linux CUDA). Logged root-cause exclusions for `Seq2Synth` aggregates, `TSGBench`, `SynthCity`, `ConTSG-Bench` withheld real datasets, and 18 proprietary `MarathonTS` methods. |
 | **B — Sequential & Multi-Relational Tabular Generators** | Papers 6–16 (`06_tabdit`–`16_sdv_par`) | **11 / 11** | Packaged **`P02_entity_mixed_holdout`** (`Rossmann`/`Airbnb`/`Berka` `ENTITY_HOLDOUT`, repaired `MLD-TS`/`LD-SR`/`MLE-TS` + dynamic metrics, 1 DISB run → up to 9 open baselines) and **`P03_reference_cohorts`** (`CMAPSS`/`PTB-XL`/`Citi Bike`/`Walmart` `NO_HOLDOUT_POPULATION` + `parent_verbatim_copy_alert`). Logged root-cause exclusions for `TabDiT` training (eval-only repo + `MLD-TS` label scrambling), `TimeAutoDiff` protocols (133 Jensen violations + asymmetric Forecasting MSE deflation), `DoppelGANger` (EOL TF 1.x + `aux_disc=False`), `RDBDiff`/`RelDiff` verbatim `dimension_tables` & `2K+SBM` identity collapse, `REaLTabFormer` date mirror-folding, `ClavaDDPM` PK leak, `RCTGAN` unconditioned critic, and `SDV-PAR` negative-slice & $\Delta t$-sorting bugs. |
-| **C — Continuous / Conditioned Diffusion, GAN & VAE TS Models** | Papers 17–29 | 0 / 13 | Pending |
+| **C — Continuous / Conditioned Diffusion, GAN & VAE TS Models** | Papers 17–29 (`17_wavestitch`–`29_timevae_kovae`) | **13 / 13** | Packaged **`P01_uncond_ts_w24`** (`Stocks`/`ETTh1`/`Energy`/`Sines`/`fMRI`/`MuJoCo` dual legacy + leak-free chronological tracks, 1 DISB run → 9 baselines), **`P04_electricity_forecast`** (`168→24`, 370 customers, strictly `[0,5713)` scaler fixing CSDI/TSDiff leaks), and **`P05_airquality_cond_w96`** (`460/58/58` station-month holdout + physical/channel-collapse guards + leak-free proxy J-FTSD). Logged root-cause exclusions for `TimeDiT` (1-PDF stub contradicting itself on p. 31), `WaveStitchAR` + repo re-impls (zero guidance / ground-truth tail leak), `TW-SSSD`/Electricity/ECG/ResNet-1D TSTR (absent), `Diffusion-TS` 90% masking saturation (`75%`), `FlowTS` missing `engine/` + dead registers + Solar `331.05` vs `213`, `ImagenTime` `idx+1` MSE deflation, `ImagenI2R` `iterations=2` predictive bug, `TSDiff-Cond` KDDCup future-lag leak, `SSSD` 1-window Solar, `TimeGAN` `[::-1]` flip & `rv2` noise floor, `TimeVAE` raw-logit `>0.5`, and `KoVAE` unused `Ct_prior`. |
 | **D — Time-Series Bridges & Schrödinger Bridge Literature** | Papers 30–39 | 0 / 10 | Pending |
 | **E — Static Mixed-Type Tabular Boundary Works** | Papers 40–43 | 0 / 4 | Pending |
 
@@ -20,7 +20,7 @@ See [AGENT_INSTRUCTIONS.md](AGENT_INSTRUCTIONS.md) for the complete audit protoc
 paper4_repro_bench/
 ├── README.md                                # How to reproduce every pipeline from scratch
 ├── AGENT_INSTRUCTIONS.md                    # Full audit protocol and master roster
-├── citations.bib                            # Complete, verified BibTeX for audited papers (16 entries)
+├── citations.bib                            # Complete, verified BibTeX for audited papers (30 entries)
 ├── registry.yaml                            # Master machine-readable index of papers, pipelines & verdicts
 ├── audit_reports/
 │   ├── 01_reproducibility_master_list.md    # Every (Paper, Dataset, Task) -> FULLY / ALMOST / BLACK_BOX
@@ -34,27 +34,30 @@ paper4_repro_bench/
 │       ├── figures_paper.md                 # All extracted figures, axes, models, values
 │       └── tables_paper/                    # Verbatim RFC-4180 CSVs of every paper table
 ├── pipelines/                               # One folder per UNIQUE (Dataset, Preprocess, Split, Eval)
+│   ├── P01_uncond_ts_w24/                   # Stocks / ETTh1 / Energy / Sines / fMRI / MuJoCo (legacy + clean)
 │   ├── P02_entity_mixed_holdout/            # Rossmann / Airbnb / Berka ENTITY_HOLDOUT (repaired evaluator)
 │   ├── P03_reference_cohorts/               # CMAPSS / PTB-XL / Citi Bike / Walmart NO_HOLDOUT_POPULATION
+│   ├── P04_electricity_forecast/            # Electricity 168->24 (370 customers, strictly [0,5713) scaler)
+│   ├── P05_airquality_cond_w96/             # Beijing Air Quality W=96 (460/58/58 station-month holdout)
 │   ├── P06_contsg_synth/                    # ConTSG-Bench Synth-U & Synth-M (L=128 conditional)
 │   └── P07_marathonts_open12/               # MarathonTS 9 hourly datasets (12 open methods, T=168 -> L=5040)
 └── models/
-    ├── contsg_bench/                        # Cat A: ConTSG-Bench harness (P06)
-    ├── marathonts_open12/                   # Cat A: MarathonTS open-12 harness (P07)
-    ├── seq2synth_eval/                      # Cat A: Seq2Synth diagnostic wrapper
-    ├── tsgbench_eval/                       # Cat A: TSGBench (excluded harness)
-    ├── synthcity_ref/                       # Cat A: SynthCity (excluded harness)
-    ├── tabularargn/                         # Cat B: mostlyai-engine (Apache-2.0, flagship P02/P03 baseline)
-    ├── realtabformer/                       # Cat B: worldbank/REaLTabFormer (MIT, P02/P03 + 4 fixes)
-    ├── sdv_par/                             # Cat B: SDV PARSynthesizer (BSL 1.1, P02/P03)
-    ├── clavaddpm/                           # Cat B: ClavaDDPM (no LICENSE, P02/P03 + key_scale=0)
-    ├── rdbdiff/                             # Cat B: RDBDiff/GRDM (MIT in pyproject, P02/P03 + dim_tables=[])
-    ├── reldiff/                             # Cat B: RelDiff (MIT, P02/P03 + bypass 1x 2K+SBM)
-    ├── rgcld/                               # Cat B: RGCLD (MIT, P02/P03 Linux CUDA)
-    ├── rctgan/                              # Cat B: RCTGAN (Apache-2.0, Py3.9 legacy P02/P03)
-    ├── timeautodiff/                        # Cat B: TimeAutoDiff core (no LICENSE, 6 fixes)
-    ├── tabdit/                              # Cat B: TabDiT (eval-only repo; training BLACK_BOX_AVOID)
-    └── doppelganger/                        # Cat B: DoppelGANger (EOL TF 1.x BLACK_BOX_AVOID)
+    ├── contsg_bench/ .. synthcity_ref/      # Cat A (5 dirs)
+    ├── tabularargn/ .. doppelganger/        # Cat B (11 dirs)
+    ├── diffusion_ts/                        # Cat C: Diffusion-TS (MIT, canonical P01 template)
+    ├── flowts/                              # Cat C: FlowTS core (MIT, missing engine/, P01)
+    ├── pad_ts/                              # Cat C: PaD-TS (no LICENSE, P01)
+    ├── imagentime/                          # Cat C: ImagenTime (CC BY-NC-SA 4.0 EDM, P01)
+    ├── irregular_imagentime/                # Cat C: ImagenI2R (CC BY-NC-SA 4.0 EDM, P01/irregular)
+    ├── timegan/                             # Cat C: TimeGAN (Apache-2.0, EOL TF 1.15 -> PyTorch port, P01)
+    ├── timevae/                             # Cat C: TimeVAE (MIT, TF 2.15 + callback fix, P01)
+    ├── kovae/                               # Cat C: KoVAE (no LICENSE, P01)
+    ├── csdi/                                # Cat C: CSDI (MIT, P04/P05 + leak/max_seq_len fixes)
+    ├── tsdiff/                              # Cat C: TSDiff (Apache-2.0, P04 univariate)
+    ├── sssd/                                # Cat C: SSSD^S4 (MIT, P04 10x37 & P05 + 2-line cauchy_slow)
+    ├── time_weaver/                         # Cat C: Time Weaver-CSDI (no root LICENSE, P05)
+    ├── wavestitch/                          # Cat C: WaveStitch parallel (MIT, P05 + cauchy_slow & sqrt fix)
+    └── timedit/                             # Cat C: TimeDiT (1-PDF stub BLACK_BOX_AVOID)
 ```
 
 ## Quick Local Smoke Verification (CPU / macOS & Linux)
@@ -62,6 +65,10 @@ paper4_repro_bench/
 Each packaged pipeline includes an offline `--smoke-synthetic` fixture mode and adapter `--self-test` so you can verify data preparation, split isolation, DISB packing/decoding, and repaired canonical evaluators locally without multi-GB downloads or GPU hardware:
 
 ```bash
+# P01_uncond_ts_w24 (Stocks / ETTh1 / Energy / Sines / fMRI / MuJoCo)
+python3 pipelines/P01_uncond_ts_w24/disb_adapter.py --self-test
+python3 pipelines/P01_uncond_ts_w24/prepare_data.py --dataset energy --track clean_chronological --out-dir /tmp/p01_smoke --smoke-synthetic
+
 # P02_entity_mixed_holdout (Rossmann / Airbnb / Berka ENTITY_HOLDOUT)
 python3 pipelines/P02_entity_mixed_holdout/disb_adapter.py --self-test
 python3 pipelines/P02_entity_mixed_holdout/prepare_data.py --dataset rossmann --out-dir /tmp/p02_smoke --smoke-synthetic
@@ -69,6 +76,14 @@ python3 pipelines/P02_entity_mixed_holdout/prepare_data.py --dataset rossmann --
 # P03_reference_cohorts (CMAPSS / PTB-XL / Citi Bike / Walmart)
 python3 pipelines/P03_reference_cohorts/disb_adapter.py --self-test
 python3 pipelines/P03_reference_cohorts/prepare_data.py --dataset ptbxl --out-dir /tmp/p03_smoke --smoke-synthetic
+
+# P04_electricity_forecast (Electricity 168->24, strictly [0,5713) scaler)
+python3 pipelines/P04_electricity_forecast/disb_adapter.py --self-test
+python3 pipelines/P04_electricity_forecast/prepare_data.py --out-dir /tmp/p04_smoke --smoke-synthetic
+
+# P05_airquality_cond_w96 (Beijing Air Quality 460/58/58 station-month holdout)
+python3 pipelines/P05_airquality_cond_w96/disb_adapter.py --self-test
+python3 pipelines/P05_airquality_cond_w96/prepare_data.py --out-dir /tmp/p05_smoke --smoke-synthetic
 
 # P06_contsg_synth (Synth-U & Synth-M conditional TSG)
 python3 pipelines/P06_contsg_synth/disb_adapter.py --self-test
@@ -79,4 +94,4 @@ python3 pipelines/P07_marathonts_open12/disb_adapter.py --self-test
 python3 pipelines/P07_marathonts_open12/prepare_data.py --dataset ett --out-dir /tmp/p07_smoke --smoke-synthetic
 ```
 
-> Full training/sampling of upstream PyTorch/PyG/TensorFlow baselines on `P02`, `P03`, `P06`, and `P07` requires a Linux CUDA GPU (note that `RDBDiff` and `RelDiff` require compiled `pyg-lib`, `RGCLD` hardcodes CUDA, and native macOS execution of `MarathonTS` silently switches GBDT to `sklearn.HistGradientBoosting` dropping task `ms_h24`).
+> Full training/sampling of upstream PyTorch/PyG/TensorFlow baselines on `P01`–`P07` requires a Linux CUDA GPU (note that `RDBDiff` and `RelDiff` require compiled `pyg-lib`, `RGCLD`/`ImagenTime`/`ImagenI2R`/`KoVAE` hardcode CUDA unless patched, `TimeGAN` upstream pins EOL TF 1.15, and native macOS execution of `MarathonTS` silently switches GBDT to `sklearn.HistGradientBoosting` dropping task `ms_h24`). Pure-PyTorch conjugate-symmetric `cauchy_slow` avoids CUDA C++ S4 Cauchy builds for both `SSSD^S4` and `WaveStitch`, and omitting `pykeops` triggers pure-PyTorch `cauchy_naive` in `TSDiff`.

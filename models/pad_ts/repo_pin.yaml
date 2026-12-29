@@ -1,0 +1,18 @@
+model_id: pad_ts
+role: "Dual-channel Temporal+Cross-Dim DiT x0-DDPM with Same-Step-Sampling batch RBF-MMD penalty (P01 unconditional W=24 & Energy W=64/128/256)"
+source_paper: 21_pad_ts
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+published_tsgbench_and_baselines_tier: BLACK_BOX_AVOID
+git_url: "https://github.com/wmd3i/PaD-TS"
+branch: main
+commit_sha: "4ec60058b32d0731d729c046c36aecdb3ae0e471"
+license: "UNSPECIFIED (no LICENSE file in repo; All Rights Reserved — pin externally only, do not vendor; adapts improved-diffusion, iTransformer, DiT, Diffusion-TS, TimeGAN)"
+python_requires: ">=3.10,<3.13"
+hardware_requirements:
+  training_and_sampling: "Pure PyTorch + timm (zero custom C++/CUDA kernels); CUDA GPU recommended (patch eval_utils/MMD.py:128 .cuda() for CPU/MPS)."
+required_patches:
+  - "Remove hardcoded personal cluster paths: eval_utils/discriminative_metric.py:24 & eval_utils/predictive_metric.py:21 hardcode sys.path.append('/sciclone/home/yli102/diffusion_rebuild/improved_diffusion/eval_utils') causing immediate ModuleNotFoundError at run.py:14; eval_utils/visualization.py:58,113,172 hardcode /sciclone/home/yli102/TS/Figs/... and /Users/LiYang/Desktop/pad/... plus removed sns.distplot."
+  - "Fix hardcoded .cuda() in eval_utils/MMD.py:128 (VDS_Naive ignores module-level device) and pass device cleanly through Model.py / training.py / sampling.py."
+  - "Split PyTorch training from legacy TF1 evaluators: PaD-TS.yml forces EOL Python 3.8.18 + torch==2.2.2 + tensorflow-gpu==2.10.0 in one process because run.py:14-20 eagerly imports eval_run.py. Import pure-PyTorch Model.py + diffmodel_init.py + gaussian_diffusion_loss.py directly and drop TF1 completely."
+  - "Document circular RBF-MMD VDS/FDDS caveat: training BMMD (eval_utils/MMD.py:105) optimizes 7-bandwidth RBF MMD on lag-0 Pearson CC while evaluation FDDS (BMMD_Naive, line 59) measures 9-bandwidth RBF MMD on the identical lag-0 CC (and VDS_Naive subsamples 10,000 unseeded scalars at line 127; Energy has 48.3% zero-var windows silently replaced NaN->0 at line 24). Evaluate exclusively via canonical pipelines/P01_uncond_ts_w24/evaluate.py."
+  - "Document code-vs-paper mechanics: Model.py:186-195 uses cumulative residual sum (not Eq. 15 Fibonacci), Model.py:107-109 omits adaLN-Zero zero-init, feature2emb.pos_emb.pe holds 3k-65k dead params, training.py:66 recreates DataLoader iterator every step (with-replacement batching), EMA is dead, zero global RNG seeds exist, and metric_utils.py:15-16 reports 95% Student-t CI (1.2417*SD) instead of SD."

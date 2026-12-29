@@ -1,0 +1,132 @@
+pipeline_id: P04_electricity_forecast
+name: "Electricity NIPS Multivariate Probabilistic Forecasting (168 -> 24, K=370)"
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+
+source_papers:
+  - paper_id: 26_csdi
+    short_name: CSDI
+    arxiv_id: "2107.03502v2"
+    venue: "NeurIPS 2021"
+    repo_url: "https://github.com/ermongroup/CSDI"
+    branch: main
+    commit_sha: "7f24a436f08d98853a6b43d4f7f04e5a65ecdf27"
+    license: MIT
+  - paper_id: 27_sssd
+    short_name: SSSD
+    arxiv_id: "2208.09399v3"
+    venue: "TMLR 2022/2023"
+    repo_url: "https://github.com/AI4HealthUOL/SSSD"
+    branch: main
+    commit_sha: "4d3b7a51c54b658945c0ba0bbb26e5ee1f763bed"
+    license: MIT
+  - paper_id: 25_tsdiff
+    short_name: TSDiff
+    arxiv_id: "2307.11494v3"
+    venue: "NeurIPS 2023"
+    repo_url: "https://github.com/amazon-science/unconditional-time-series-diffusion"
+    branch: main
+    commit_sha: "3eafeffdffefd4d2f5344ac63e5627a746c331a3"
+    license: Apache-2.0
+
+dataset:
+  name: electricity_nips
+  raw_source: "UCI ElectricityLoadDiagrams20112014 via GluonTS electricity_nips"
+  raw_url: "https://archive.ics.uci.edu/ml/datasets/ElectricityLoadDiagrams20112014"
+  n_customers_K: 370
+  freq: "1H"
+  history_length_L1: 168
+  pred_length_L2: 24
+  window_length_W: 192
+  gluonts_train_length: 5833
+  test_horizon_total_length: 168
+  total_length: 6001
+  calendar_origin_iso: "2014-01-01T00:00:00"
+  calendar_origin_dow: 2
+  physical_domain: "non-negative hourly customer load (>= 0)"
+
+split_topology: CHRONOLOGICAL_SPLIT
+split_geometry:
+  train_slice: "[0, 5713)"
+  train_end: 5713
+  train_stride1_windows: 5522
+  scaler_fit_slice: "[0, 5713)"
+  val_targets_slice: "[5713, 5833)"
+  val_end: 5833
+  val_num_windows: 5
+  val_window_starts: [5545, 5569, 5593, 5617, 5641]
+  test_targets_slice: "[5833, 6001)"
+  test_end: 6001
+  test_num_windows: 7
+  test_window_starts: [5665, 5689, 5713, 5737, 5761, 5785, 5809]
+  test_calendar_dates: "2014-09-01 to 2014-09-07 (7 rolling 24h windows; 168h history + 24h forecast = W=192)"
+
+split_motivation: >
+  Strict chronological prospective forecasting split on the 370-customer
+  electricity_nips matrix (total_length=6001 = 5833 GluonTS train + 168 test).
+  Fitting all scalers strictly on [0, 5713) eliminates CSDI's validation-period
+  scaler leak ([0, 5833)) and TSDiff's validation-in-train checkpoint leak
+  (_, val_gen), while preserving exact 7-day test target alignment [5833, 6001)
+  (2014-09-01 through 2014-09-07) across multivariate and univariate baselines.
+
+upstream_bugs_repaired:
+  csdi:
+    - "Validation-period scaler leakage: dataset_forecasting.py:24-28 loads opaque Google Drive data.pkl and meanstd.pkl (no generation script) fitted over [0, 5833), leaking the 5-day validation period [5713, 5833) into normalization stats. P04 fits all scalers strictly on [0, 5713)."
+    - "Linear-attention sequence overflow: diff_models.py:20 hardcodes max_seq_len=256 inside get_linear_trans, whereas electricity evaluation passes K=370 > 256 to feature_layer (diff_models.py:149). Must set max_seq_len >= max(256, K, W)."
+    - "State-mutation crash in CSDI_Forecasting.evaluate: sample_features() mutates self.target_dim=64 (main_model.py:324), and evaluate() omits feature_id (main_model.py:413) without restoring self.target_dim_base, crashing on embed_layer(None) unless patched externally (exe_forecasting.py:60)."
+    - "Dead best_valid_loss checkpointing: utils.py:64-74 evaluates validation loss every 20 epochs and prints improvement, but never saves best weights; line 74 unconditionally overwrites model.pth with the final epoch."
+    - "Missing reproducibility controls & physical bounds: exe_forecasting.py:16 ignores --seed, line 59 omits map_location in torch.load, and impute()/evaluate() apply zero non-negativity auditing or clamping on strictly non-negative electricity loads."
+  tsdiff:
+    - "Validation-in-train leakage: bin/train_model.py:163-167 and bin/train_cond_model.py:155-159 execute '_, val_gen = train_val_splitter.split(training_data)', discarding the reduced training split and training on 100% of training_data including val_gen, contaminating EvaluateCallback checkpoint selection."
+    - "Univariate-only C=1 modeling: treats all 370 customers as independent 1D sequences with zero cross-customer covariance, systematically under-dispersing aggregate load sums and degrading crps_sum relative to joint multivariate generators."
+    - "Lookback asymmetry vs P04: published Table 1 (0.049) uses context_length=336 plus max(lags_seq)=672 (1008h effective lookback, C=11), 6x longer than P04's 168->24 contract. P04 requires reporting both strict 168->24 (use_lags=False) and paper-lags reference rows."
+    - "Double backbone pass & portability hazards: observation_guidance.py:216-224 runs score_func after p_sample (200 forward + 100 backward passes per sample); zero random seeds; pykeops hardcodes backend='GPU' (omit pykeops to use pure-PyTorch cauchy_naive)."
+  sssd:
+    - "Incomparable Table 3 Electricity protocol: SSSD Table 3 uses SAITS reverse-chronological 15-min random-missing imputation (2011/01-2011/10 test, 2011/11-2012/08 val dropped, 2012/09-2014/12 train, L=100, 10/30/50% RM), which is strictly incomparable to P04 hourly 168->24 forecasting. Replaced with clean standalone SSSDS4Imputer 10x37 chunked forecasting on P04 (explicitly logging cross-chunk covariance loss on crps_sum)."
+    - "cauchy_slow half-spectrum bug vs broken THC CUDA kernel: src/entensions/cauchy/cauchy_cuda.cu:8 (misspelled directory) includes legacy THC/THCAtomics.cuh removed in PyTorch 1.11/2.x; fallback pure-PyTorch cauchy_slow (src/imputers/S4Model.py:99-106, 686) omits the conjugate pair v.conj()/(z - w.conj()). Fixing cauchy_slow to sum both conjugate halves restores exact equivalence build-free."
+    - "D_1 training observed-scaling bug & eval gaps: src/utils/util.py:189-192 scales observed entries by sqrt(alpha_bar_t) + sqrt(1 - alpha_bar_t) in [1, sqrt(2)] during training vs 1.0 at inference; repo lacks forecasting masks, multi-sample 100-draw evaluation, CRPS/CRPS-sum, seeds, and per-sample masks."
+
+models_comparable_to_1_disb_run:
+  - "CSDI (patched)"
+  - "SSSD^S4 (standalone patched 10x37)"
+  - "TSDiff-Q (univariate strict 168->24 & paper-lags reference)"
+  - "Persistence_24h"
+  - "Persistence_168h"
+
+disb_contract:
+  encoder: "WindowAxial"
+  window_length_W: 192
+  history_length: 168
+  forecast_horizon: 24
+  static_dim_p: 0
+  dynamic_cont_dim_q: 370
+  dynamic_cat_dim: 0
+  obs_mask_m: "binary (B, 192) with m[:, :168] = 1 (observed history) and m[:, 168:] = 0 (forecast target)"
+  active_grid_mask: "all-ones (B, 192) on regular hourly grid"
+  supplied_design_D: "deterministic (B, 192, 4) cyclic calendar [sin(2*pi*hour/24), cos(2*pi*hour/24), sin(2*pi*dow/7), cos(2*pi*dow/7)] anchored at 2014-01-01T00:00:00 (Wednesday, dow=2)"
+  scaler_fit_slice: "[0, 5713)"
+  scaler_modes:
+    primary: "per-customer train-only standardizer (mean, std) fitted strictly on [0, 5713)"
+    companion: "per-customer train-only GluonTS mean_abs scale fitted strictly on [0, 5713)"
+  conditioning_mode: "direct paired conditional forecasting on [0:168] -> [168:192] (optional unconditional W=192 + Algorithm 11 SMC guidance for zero-shot comparison vs TSDiff-Q)"
+  blockwise_recoupling: "joint 370-customer axial temporal-feature bridge (or correlation-clustered load blocks if VRAM-bound, preserving cross-customer covariance for crps_sum)"
+
+canonical_evaluator:
+  script: evaluate.py
+  input_prediction_shape: "(N_test_windows, N_samples, 24, K) in raw physical load scale (default (7, 100, 24, 370))"
+  n_samples_canonical: 100
+  metrics:
+    - crps_19tick
+    - crps_9decile
+    - crps_sum_19tick
+    - crps_sum_9decile
+    - median_mae
+    - median_rmse
+    - mean_rmse
+  physical_integrity:
+    - negative_load_count
+    - negative_load_fraction
+    - min_predicted_load
+    - clamped_median_mae
+  built_in_baselines:
+    - Persistence_24h
+    - Persistence_168h

@@ -1,0 +1,24 @@
+model_id: sssd
+role: "DiffWave + bidirectional S4 conditional DDPM baseline (P04 Electricity 10x37 chunked 168->24 & P05 Beijing Air Quality direct W=96)"
+source_paper: 27_sssd
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+published_solar_pems_metr_ptbxl_tier: BLACK_BOX_AVOID
+git_url: "https://github.com/AI4HealthUOL/SSSD"
+branch: main
+commit_sha: "4d3b7a51c54b658945c0ba0bbb26e5ee1f763bed"
+license: "MIT (LICENCE:1-21)"
+python_requires: ">=3.10,<3.13"
+hardware_requirements:
+  training_and_sampling: "Pure PyTorch after 2-line conjugate-symmetric cauchy_slow fix (zero CUDA C++ build required); Linux CUDA GPU recommended (48M-50M trainable params in full 36-layer SSSDS4Imputer, T=200 steps)."
+unsupported_paper_tasks:
+  - "Solar v3 Table 4 (updated_solar.ipynb:69-70 evaluates 1 single 24h window [7153:7177] & 1 draw with duplicated channels 0:3)"
+  - "PEMS-Bay & METR-LA Table 25 (zero METR-LA code; unexecuted broken PEMS-Bay notebook; 4%/11.8% tails vs 20% GRIN baselines)"
+  - "PTB-XL 248/1000 verbatim reproduction (36h/run on A30 > 24h limit with 0 checkpoints; RePaint & LAMC absent; broken config_SSSDSA.json & config_DiffWave.json)"
+  - "SSSD-bundled src/imputers/CSDI*.py (CSDI.py:612,668 NameError 'path'; treats exact 0.0 as missing — use upstream models/csdi/ instead)"
+required_patches:
+  - "Apply 2-line conjugate-symmetric pure-PyTorch cauchy_slow fix in src/imputers/S4Model.py:99-106,686: sum both v/(z-w) and v.conj()/(z-w.conj()) so pure-PyTorch fallback matches cauchy_mult(..., symmetric=True) exactly and completely bypasses unbuildable <THC/THCAtomics.cuh> in misspelled src/entensions/cauchy/cauchy_cuda.cu:8 (removed in PyTorch >= 1.11/2.x)."
+  - "Fix D_1 training observed-entry scaling bug in src/utils/util.py:189-192: upstream computes z = audio*mask + z*(1-mask) followed by transformed_X = sqrt(alpha_bar)*audio + sqrt(1-alpha_bar)*z, corrupting observed entries by sqrt(alpha_bar)+sqrt(1-alpha_bar) in [1.0, 1.414] during training vs unscaled 1.0*cond at sampling (util.py:151)! Replace with transformed_X = audio*mask + (sqrt(alpha_bar)*audio + sqrt(1-alpha_bar)*z)*(1-mask) keeping pure noise z for MSE loss on ~mask."
+  - "Use minimal PyTorch 2.x venv (torch, numpy, scipy, einops, opt_einsum, scikit-learn) instead of 323-line raw pip-freeze src/requirements.txt; strip unused top-level 'import wandb' & 'pytorch_lightning' from S4Model.py:16,20 and parameterize device (removing hardcoded .cuda() at util.py:59,82,152,186, train.py, inference.py)."
+  - "Add deterministic seeding, shuffled DataLoader, per-sample deterministic forecasting/metadata masks (replacing train.py:121-128 & inference.py:114-116 batch-shared mask repetition), and S=100 multi-sample inference export (inference.py:128,162 runs 1-sample MSE only)."
+  - "On P04 Electricity (K=370 > SSSD's ~100-channel convergence ceiling), run SSSD's documented 10x37 consecutive channel chunking (docs/instructions/Electricity/README.md:28) and explicitly log cross-chunk independence on Sum CRPS; on P05 Air Quality (W=96, total channels < 100), run direct unchunked SSSDS4Imputer."
+  - "Document frozen HiPPO buffers: S4Layer (S4Model.py:1188) omits trainable=..., freezing log_dt, B, P, Q, w as buffers (updating C, D, output_linear, LayerNorm)."

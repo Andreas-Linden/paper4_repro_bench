@@ -2,10 +2,11 @@ schema_version: 1
 project: paper4_repro_bench
 description: Master machine-readable index of all audited papers, repositories, pipelines, and reproducibility verdicts.
 roster_total: 43
-audited_count: 16
+audited_count: 29
 completed_categories:
   - A
   - B
+  - C
 
 papers:
   - paper_id: 01_seq2synth
@@ -658,7 +659,478 @@ papers:
         verdict: BLACK_BOX_AVOID
         shared_pipeline: null
 
+  - paper_id: 17_wavestitch
+    roster_index: 17
+    category: C
+    short_name: WaveStitch
+    title: "WaveStitch: Flexible and Fast Conditional Time Series Generation with Diffusion Models"
+    authors: [Aditya Shankar, Lydia Chen, Arie van Deursen, Rihan Hai]
+    year: 2025
+    venue: "ACM SIGMOD 2026 / PACMMOD Vol. 3 No. 6"
+    arxiv_id: "2503.06231"
+    arxiv_version: "v3"
+    bibtex_key: shankar2026wavestitch
+    repo_url: "https://github.com/adis98/WaveStitch"
+    repo_branch: master
+    repo_commit_sha: "8a3ca78529555782a8dec937271fab50095e9e62"
+    license: MIT
+    tables_extracted: 10
+    figures_extracted: 7
+    audit_path: papers/17_wavestitch/audit.md
+    figures_path: papers/17_wavestitch/figures_paper.md
+    tables_dir: papers/17_wavestitch/tables_paper
+    split_topologies:
+      - TEMPORAL_OUT_OF_SAMPLE_BLOCK / ROOT_METADATA_YEAR_HOLDOUT (R/I/B masking)
+      - RANDOM_ROW_MASKING (Table 9)
+    experiments:
+      - dataset: "BQ, MT, PE, RS, AT (Tables 3-9: Parallel WaveStitch & SSSD re-impl)"
+        task: "Parallel stitched conditional synthesis & P05 adaptation (with 4-line cauchy_slow & sqrt(vari) fixes)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: P05_airquality_cond_w96
+      - dataset: "WaveStitchAR (Table 6) & bundled TSDiff/TimeWeaver/TimeAutoDiff/TimeGAN re-impls"
+        task: "Autoregressive & non-SSSD baseline comparisons in WaveStitch repo"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 18_time_weaver
+    roster_index: 18
+    category: C
+    short_name: TimeWeaver
+    title: "Time Weaver: A Conditional Time Series Generation Model"
+    authors: [Sai Shankar Narasimhan, Shubhankar Agarwal, Oguzhan Akcin, Sujay Sanghavi, Sandeep Chinchali]
+    year: 2024
+    venue: "ICML 2024 (PMLR 235)"
+    arxiv_id: "2403.02682"
+    arxiv_version: "v3"
+    bibtex_key: narasimhan2024timeweaver
+    repo_url: "https://github.com/UTAustin-SwarmLab/TimeWeaver-CPS"
+    repo_branch: main
+    repo_commit_sha: "a077f552eb303a3b0fc73bc79bffcedfa458b3c1"
+    license: "UNSPECIFIED (no root LICENSE; MIT only in vendored Time-Series-Library & TimeGAN subdirs)"
+    tables_extracted: 11
+    figures_extracted: 17
+    audit_path: papers/18_time_weaver/audit.md
+    figures_path: papers/18_time_weaver/figures_paper.md
+    tables_dir: papers/18_time_weaver/tables_paper
+    split_topologies:
+      - STATION_MONTH_HOLDOUT (Beijing Air Quality 460/58/58, W=96 stride=24)
+      - RANDOM_OVERLAPPING_WINDOW_SPLIT (Traffic 75% overlap leak)
+    experiments:
+      - dataset: "Beijing Air Quality (W=96, STATION_MONTH_HOLDOUT)"
+        task: "TW-CSDI metadata-conditioned synthesis on P05 (fix shuffle=False, remove sleep, clean evaluator)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: P05_airquality_cond_w96
+      - dataset: "Traffic (W=96: TW-CSDI, U-Net 1D, CondWaveGAN_v1)"
+        task: "Conditional synthesis & ablations (baked 75% overlap leak; avoid for DISB)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: null
+      - dataset: "Electricity, PTB-XL ECG, TW-SSSD, Pulse2Pulse, TimeGAN, TTS-GAN & ResNet-1D TSTR"
+        task: "Missing datasets, flagship SSSD backbone & classification TSTR"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 19_diffusion_ts
+    roster_index: 19
+    category: C
+    short_name: Diffusion-TS
+    title: "Diffusion-TS: Interpretable Diffusion for General Time Series Generation"
+    authors: [Xinyu Yuan, Yan Qiao]
+    year: 2024
+    venue: "ICLR 2024"
+    arxiv_id: "2403.01742"
+    arxiv_version: "v3"
+    bibtex_key: yuan2024diffusionts
+    repo_url: "https://github.com/Y-debug-sys/Diffusion-TS"
+    repo_branch: main
+    repo_commit_sha: "566307e6cf2d8095e58de4c6e3a6ae965b69b5b5"
+    license: MIT
+    tables_extracted: 11
+    figures_extracted: 19
+    audit_path: papers/19_diffusion_ts/audit.md
+    figures_path: papers/19_diffusion_ts/figures_paper.md
+    tables_dir: papers/19_diffusion_ts/tables_paper
+    split_topologies:
+      - NO_HOLDOUT_POPULATION (W=24/64/128/256 proportion=1.0)
+      - CHRONOLOGICAL_SPLIT (conditional W=48 90/10; NRTSI 80/20 MuJoCo)
+    experiments:
+      - dataset: "Sines, Stocks, ETTh1, Energy, fMRI, MuJoCo (W=24 & W=64/128/256; cond W=48 10..75% & MuJoCo W=100)"
+        task: "Unconditional (P01 canonical template) & conditional decomposition diffusion"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: P01_uncond_ts_w24
+      - dataset: "ETTh/Energy 90% missing (Fig. 6), Cold-Start (Fig. 11), Ablations (Tables 2, 9, 10) & External Baselines"
+        task: "Saturated 90% masking & unimplemented cold-start/ablation/baseline suites"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 20_flowts
+    roster_index: 20
+    category: C
+    short_name: FlowTS
+    title: "FlowTS: Time Series Generation via Rectified Flow"
+    authors: [Yang Hu, Xiao Wang, Zezhen Ding, Lirong Wu, Huatian Zhang, Stan Z. Li, Sheng Wang, Jiheng Zhang, Ziyun Li, Tianlong Chen]
+    year: 2025
+    venue: "arXiv preprint"
+    arxiv_id: "2411.07506"
+    arxiv_version: "v3"
+    bibtex_key: hu2025flowts
+    repo_url: "https://github.com/UNITES-Lab/FlowTS"
+    repo_branch: main
+    repo_commit_sha: "1ec35fb1d3d89d91a1607a9f949a515347d54c8c"
+    license: "MIT (FMTS/LICENSE with placeholder Copyright (c) 2024 XXX)"
+    tables_extracted: 4
+    figures_extracted: 8
+    audit_path: papers/20_flowts/audit.md
+    figures_path: papers/20_flowts/figures_paper.md
+    tables_dir: papers/20_flowts/tables_paper
+    split_topologies:
+      - NO_HOLDOUT_POPULATION (W=24 & ETTh1 W=64/128/256 proportion=1.0)
+      - CHRONOLOGICAL_SINGLE_WINDOW (Solar 1 test window in solar_nips.py)
+    experiments:
+      - dataset: "Sines, Stocks, ETTh1, Energy, fMRI, MuJoCo (W=24 & ETTh1 W=64/128/256)"
+        task: "Standalone rectified-flow core wrapped in clean P01 Trainer (missing engine/)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: P01_uncond_ts_w24
+      - dataset: "Solar 168->24, MuJoCo 70/80%, RoPE+Register Ablation (Table 4) & Baselines"
+        task: "Conditional forecasting/imputation & register ablation"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 21_pad_ts
+    roster_index: 21
+    category: C
+    short_name: PaD-TS
+    title: "Population Aware Diffusion for Time Series Generation"
+    authors: [Yang Li, Han Meng, Zhenyu Bi, Ingolv T. Urnes, Haipeng Chen]
+    year: 2025
+    venue: "AAAI 2025"
+    arxiv_id: "2501.00910"
+    arxiv_version: "v1"
+    bibtex_key: li2025padts
+    repo_url: "https://github.com/wmd3i/PaD-TS"
+    repo_branch: main
+    repo_commit_sha: "4ec60058b32d0731d729c046c36aecdb3ae0e471"
+    license: "UNSPECIFIED (no LICENSE file in repo)"
+    tables_extracted: 9
+    figures_extracted: 8
+    audit_path: papers/21_pad_ts/audit.md
+    figures_path: papers/21_pad_ts/figures_paper.md
+    tables_dir: papers/21_pad_ts/tables_paper
+    split_topologies:
+      - NO_HOLDOUT_POPULATION (proportion=1.0 across all real datasets)
+    experiments:
+      - dataset: "Sines, Stocks, Energy (W=24 & 64/128/256), fMRI, MuJoCo (Tables 1, 2, 6, 7, 9)"
+        task: "Population-aware diffusion on P01 (patch hardcoded /sciclone/ paths & use non-circular P01 eval)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: P01_uncond_ts_w24
+      - dataset: "TSGBench (Tables 3-5) & External Baselines"
+        task: "TSGBench metrics & baseline reproductions"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 22_imagentime
+    roster_index: 22
+    category: C
+    short_name: ImagenTime
+    title: "Utilizing Image Transforms and Diffusion Models for Generative Modeling of Short and Long Time Series"
+    authors: [Ilan Naiman, Nimrod Berman, Itai Pemper, Idan Arbiv, Gal Fadlon, Omri Azencot]
+    year: 2024
+    venue: "NeurIPS 2024"
+    arxiv_id: "2410.19538"
+    arxiv_version: "v1"
+    bibtex_key: naiman2024imagentime
+    repo_url: "https://github.com/azencot-group/ImagenTime"
+    repo_branch: main
+    repo_commit_sha: "f372626ed20a7dc60ae47aa853155a528a3e11b8"
+    license: "UNSPECIFIED root (bundled NVIDIA EDM models/networks.py is CC BY-NC-SA 4.0 Non-Commercial)"
+    tables_extracted: 22
+    figures_extracted: 7
+    audit_path: papers/22_imagentime/audit.md
+    figures_path: papers/22_imagentime/figures_paper.md
+    tables_dir: papers/22_imagentime/tables_paper
+    split_topologies:
+      - NO_HOLDOUT_POPULATION (short W=24 train_loader == test_loader)
+      - RANDOM_SERIES_80_20 (Monash long/ultra-long)
+    experiments:
+      - dataset: "Stocks, Energy, MuJoCo, Sine (W=24); Monash long/ultra-long; ETT*/Traffic/KDD-Cup cond"
+        task: "Standalone 2D-EDM image-transform diffusion core on P01 (non-commercial EDM caveat)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: P01_uncond_ts_w24
+      - dataset: "PhysioNet/USHCN sparse cond (Table 4), Folding/GAF (Table 5), WCR/Scaling (Tables 16-22), Baselines"
+        task: "Sparse irregular conditional, transform/scaling ablations & baselines"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 23_irregular_imagentime
+    roster_index: 23
+    category: C
+    short_name: Irregular_ImagenTime
+    title: "A Diffusion Model for Regular Time Series Generation from Irregular Data with Completion and Masking"
+    authors: [Gal Fadlon, Idan Arbiv, Nimrod Berman, Omri Azencot]
+    year: 2025
+    venue: "NeurIPS 2025"
+    arxiv_id: "2510.06699"
+    arxiv_version: "v1"
+    bibtex_key: fadlon2025irregular
+    repo_url: "https://github.com/azencot-group/ImagenI2R"
+    repo_branch: main
+    repo_commit_sha: "10eb8db6356c7824d50238e44e14d1d92a5105e2"
+    license: "CONFLICTING (no root LICENSE; README MIT badge vs NVIDIA CC BY-NC-SA 4.0 headers)"
+    tables_extracted: 21
+    figures_extracted: 10
+    audit_path: papers/23_irregular_imagentime/audit.md
+    figures_path: papers/23_irregular_imagentime/figures_paper.md
+    tables_dir: papers/23_irregular_imagentime/tables_paper
+    split_topologies:
+      - NO_HOLDOUT_POPULATION (train_loader == test_loader; global pre-window timestep masking)
+    experiments:
+      - dataset: "Core 8 CSVs + Sine/MuJoCo (L=24/96/768, 30/50/70% drop; Disc., FID, Corr.)"
+        task: "Standalone cleaned ImagenI2R core on P01 / irregular companion (remove oracle test-ckpt)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: P01_uncond_ts_w24
+      - dataset: "All Predictive Score rows (iterations=2 bug), KDD-Cup, Traffic, 40% block, Ablations & crashing configs"
+        task: "Shipped predictive evaluator & unshipped suites"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 24_timedit
+    roster_index: 24
+    category: C
+    short_name: TimeDiT
+    title: "TimeDiT: General-purpose Diffusion Transformers for Time Series Foundation Model"
+    authors: [Defu Cao, Wen Ye, Yizhou Zhang, Yan Liu]
+    year: 2024
+    venue: "arXiv preprint (ICML 2024 Workshop on Foundation Models in the Wild)"
+    arxiv_id: "2409.02322"
+    arxiv_version: "v2"
+    bibtex_key: cao2024timedit
+    repo_url: "https://github.com/idevede/TimeDiT"
+    repo_branch: main
+    repo_commit_sha: "f51d6fcd9938e1d60ae558f08dbd4df5c7972c49"
+    license: "UNSPECIFIED (1-file PDF stub repo; zero code, zero checkpoints, no LICENSE)"
+    tables_extracted: 22
+    figures_extracted: 11
+    audit_path: papers/24_timedit/audit.md
+    figures_path: papers/24_timedit/figures_paper.md
+    tables_dir: papers/24_timedit/tables_paper
+    split_topologies:
+      - CROSS_DATASET_ZERO_SHOT
+      - CHRONOLOGICAL_ROLLING_WINDOW
+      - IN_SAMPLE_80PCT_OVERLAP (synthetic generation App. E.3.1)
+    experiments:
+      - dataset: "All 6 experiment families (Tables 1-22, ICML Tables 21-25) & DISB reuse"
+        task: "Pretrained foundation model, forecasting, imputation, PDE, AD, synthetic"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 25_tsdiff
+    roster_index: 25
+    category: C
+    short_name: TSDiff
+    title: "Predict, Refine, Synthesize: Self-Guiding Diffusion Models for Probabilistic Time Series Forecasting"
+    authors: [Marcel Kollovieh, Abdul Fatir Ansari, Michael Bohlke-Schneider, Jasper Zschiegner, Hao Wang, Yuyang Wang]
+    year: 2023
+    venue: "NeurIPS 2023"
+    arxiv_id: "2307.11494"
+    arxiv_version: "v3"
+    bibtex_key: kollovieh2023predict
+    repo_url: "https://github.com/amazon-science/unconditional-time-series-diffusion"
+    repo_branch: main
+    repo_commit_sha: "3eafeffdffefd4d2f5344ac63e5627a746c331a3"
+    license: Apache-2.0
+    tables_extracted: 8
+    figures_extracted: 17
+    audit_path: papers/25_tsdiff/audit.md
+    figures_path: papers/25_tsdiff/figures_paper.md
+    tables_dir: papers/25_tsdiff/tables_paper
+    split_topologies:
+      - CHRONOLOGICAL_ROLLING_WINDOW (GluonTS 7x/5x/1x rolling test windows)
+      - CHRONOLOGICAL_TAIL_HOLDOUT (missing-values OffsetSplitter(-L))
+    experiments:
+      - dataset: "8 GluonTS datasets including electricity_nips (Tables 1-4: TSDiff-Q/MS, Refinement, TSTR, TSDiff-Cond excl. KDDCup)"
+        task: "Univariate self-guiding diffusion forecasting, refinement, TSTR & P04 baseline"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: P04_electricity_forecast
+      - dataset: "TSDiff-Cond on KDDCup, External Baselines (ARIMA..TimeGAN) & Table 8 Timing"
+        task: "Future-lag leakage bug & missing baseline/timing scripts"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 26_csdi
+    roster_index: 26
+    category: C
+    short_name: CSDI
+    title: "CSDI: Conditional Score-based Diffusion Models for Probabilistic Time Series Imputation"
+    authors: [Yusuke Tashiro, Jiaming Song, Yang Song, Stefano Ermon]
+    year: 2021
+    venue: "NeurIPS 2021"
+    arxiv_id: "2107.03502"
+    arxiv_version: "v2"
+    bibtex_key: tashiro2021csdi
+    repo_url: "https://github.com/ermongroup/CSDI"
+    repo_branch: main
+    repo_commit_sha: "7f24a436f08d98853a6b43d4f7f04e5a65ecdf27"
+    license: MIT
+    tables_extracted: 13
+    figures_extracted: 15
+    audit_path: papers/26_csdi/audit.md
+    figures_path: papers/26_csdi/figures_paper.md
+    tables_dir: papers/26_csdi/tables_paper
+    split_topologies:
+      - CHRONOLOGICAL_SPLIT (Electricity [0,5713) train, [5713,5833) val, [5833,6001) 7x24h test)
+      - STATION_MONTH_HOLDOUT (Beijing PM2.5 quarterly months 3,6,9,12)
+      - ENTITY_HOLDOUT (PhysioNet 2012 5-fold CV)
+    experiments:
+      - dataset: "Electricity 168->24 (P04), Beijing PM2.5 (P05), PhysioNet 2012 hourly"
+        task: "Probabilistic forecasting & imputation (with [0,5713) scaler, max_seq_len=370 & target_dim fixes)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: "P04_electricity_forecast / P05_airquality_cond_w96"
+      - dataset: "Solar, Traffic, Taxi, Wiki, PhysioNet Irregular 48x60, Tables 7-8 & 13 Non-Diffusion Baselines"
+        task: "Unimplemented datasets, irregular interpolation & ablations"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 27_sssd
+    roster_index: 27
+    category: C
+    short_name: SSSD
+    title: "Diffusion-based Time Series Imputation and Forecasting with Structured State Space Models"
+    authors: [Juan Miguel Lopez Alcaraz, Nils Strodthoff]
+    year: 2022
+    venue: "TMLR 2022/2023"
+    arxiv_id: "2208.09399"
+    arxiv_version: "v3"
+    bibtex_key: alcaraz2022diffusion
+    repo_url: "https://github.com/AI4HealthUOL/SSSD"
+    repo_branch: main
+    repo_commit_sha: "4d3b7a51c54b658945c0ba0bbb26e5ee1f763bed"
+    license: MIT
+    tables_extracted: 29
+    figures_extracted: 13
+    audit_path: papers/27_sssd/audit.md
+    figures_path: papers/27_sssd/figures_paper.md
+    tables_dir: papers/27_sssd/tables_paper
+    split_topologies:
+      - REVERSE_CHRONOLOGICAL (Electricity SAITS 10x37 imputation)
+      - CHRONOLOGICAL_SPLIT (ETTm1; Solar single test window)
+      - RANDOM_TRAJECTORY_80_20 (MuJoCo)
+      - PATIENT_STRATIFIED_10FOLD (PTB-XL)
+    experiments:
+      - dataset: "Standalone SSSDS4Imputer on P04 (10x37) & P05; MuJoCo, Electricity SAITS, ETTm1 (Tables 2, 3, 5)"
+        task: "S4 diffusion imputation & forecasting (2-line cauchy_slow + D_1 scaling fix)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: "P04_electricity_forecast / P05_airquality_cond_w96"
+      - dataset: "PTB-XL (Tables 1, 6-10, 24, 26), Solar v3 (Table 4), PEMS-Bay/METR-LA (Table 25), repo CSDI/CSDI^S4"
+        task: ">24h compute w/o ckpts, 1-window Solar, broken stubs & crashes"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 28_timegan
+    roster_index: 28
+    category: C
+    short_name: TimeGAN
+    title: "Time-series Generative Adversarial Networks"
+    authors: [Jinsung Yoon, Daniel Jarrett, Mihaela van der Schaar]
+    year: 2019
+    venue: "NeurIPS 2019"
+    arxiv_id: null
+    arxiv_version: null
+    bibtex_key: yoon2019timegan
+    repo_url: "https://github.com/jsyoon0823/TimeGAN"
+    repo_branch: master
+    repo_commit_sha: "8f6181cb9b9d2fa0c930cd902411d9ac8a308e07"
+    license: Apache-2.0
+    tables_extracted: 5
+    figures_extracted: 5
+    audit_path: papers/28_timegan/audit.md
+    figures_path: papers/28_timegan/figures_paper.md
+    tables_dir: papers/28_timegan/tables_paper
+    split_topologies:
+      - NO_HOLDOUT_POPULATION (W=24 stride-1 sliding windows; split only inside post-hoc 1-layer GRU)
+    experiments:
+      - dataset: "Stocks, Energy, Sines (W=24 unconditional)"
+        task: "Historical P01 GAN baseline (via audited PyTorch port or legacy TF 1.15 container)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: P01_uncond_ts_w24
+      - dataset: "Events (private), AR Gaussian (Table 1), Table 3 Ablations & 6 Baselines"
+        task: "Private dataset & absent code"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
+  - paper_id: 29_timevae_kovae
+    roster_index: 29
+    category: C
+    short_name: TimeVAE_KoVAE
+    title: "TimeVAE (Desai et al., 2021) & KoVAE: Generative Modeling of Regular and Irregular Time Series Data via Koopman VAEs (Naiman et al., ICLR 2024)"
+    authors: [Abhyuday Desai, Cynthia Freeman, Zuhui Wang, Ian Beaver, Ilan Naiman, N. Benjamin Erichson, Pu Ren, Michael W. Mahoney, Omri Azencot]
+    year: 2024
+    venue: "arXiv 2021 (TimeVAE) / ICLR 2024 (KoVAE)"
+    arxiv_id: "2111.08095 / 2310.02619"
+    arxiv_version: "v3 / v2"
+    bibtex_key: desai2021timevae
+    companion_bibtex_key: naiman2024kovae
+    repo_url: "https://github.com/abudesai/timeVAE"
+    repo_branch: main
+    repo_commit_sha: "9914576bd44a6facbc94a594a82dd14724969a50"
+    companion_repos:
+      syntheticdatagen: "https://github.com/abudesai/syntheticdatagen@139d63f18ce12f2fd6e8df4403837acbc574ba4c"
+      kovae: "https://github.com/azencot-group/KoVAE@bf8cc95df918fc5cf57955ab28ba1ada0b634eef"
+    license: "MIT (abudesai/timeVAE); UNSPECIFIED (no LICENSE in syntheticdatagen & KoVAE)"
+    tables_extracted: 13
+    figures_extracted: 21
+    audit_path: papers/29_timevae_kovae/audit.md
+    figures_path: papers/29_timevae_kovae/figures_paper.md
+    tables_dir: papers/29_timevae_kovae/tables_paper
+    split_topologies:
+      - NO_HOLDOUT_POPULATION (TimeVAE 100..2% suffix sweep; KoVAE regular & 30/50/70% irregular)
+      - ENTITY_HOLDOUT (KoVAE ERA5 80/20 spatial holdout, unshipped)
+    experiments:
+      - dataset: "Standalone Base TimeVAE & Regular/Irregular KoVAE on Sines, Stocks, Energy, ETTh1 (P01)"
+        task: "Standalone VAE baselines on P01 (with documented TF 2.15 / callback / utils_data2 / KL fixes)"
+        verdict: ALMOST_SURELY_REPRODUCIBLE
+        shared_pipeline: P01_uncond_ts_w24
+      - dataset: "TimeVAE Published Tables 1-3 & Interpretable Blocks; KoVAE MuJoCo/Pendulum/ERA5/Ablations/Baselines"
+        task: "Buggy evaluators, corrupted air (-200) & missing suites"
+        verdict: BLACK_BOX_AVOID
+        shared_pipeline: null
+
 pipelines:
+  - pipeline_id: P01_uncond_ts_w24
+    status: PACKAGED_CATEGORY_C
+    tier: ALMOST_SURELY_REPRODUCIBLE
+    datasets:
+      - Stocks
+      - ETTh1
+      - Energy
+      - Sines
+      - fMRI
+      - MuJoCo
+    task: "Unconditional continuous multivariate time-series generation (W=24 + long W in {64,128,256}; dual legacy_p01 & clean_chronological tracks)"
+    split_topology: "NO_HOLDOUT_POPULATION (legacy_p01) + CHRONOLOGICAL_SPLIT (clean_chronological)"
+    source_papers:
+      - 02_tsgbench
+      - 04_synthcity
+      - 07_timeautodiff
+      - 19_diffusion_ts
+      - 20_flowts
+      - 21_pad_ts
+      - 22_imagentime
+      - 23_irregular_imagentime
+      - 28_timegan
+      - 29_timevae_kovae
+    models_comparable_to_1_disb_run:
+      - Diffusion-TS
+      - FlowTS_core
+      - PaD-TS
+      - ImagenTime
+      - Irregular_ImagenTime_core
+      - TimeGAN_PyTorch_port
+      - TimeVAE
+      - KoVAE
+      - TimeAutoDiff_core
+    excluded_models:
+      - "TimeDiT (1-PDF stub repo, 0 lines of code)"
+      - "TSGBench & SynthCity evaluation harnesses (broken / stub-only)"
+    path: pipelines/P01_uncond_ts_w24
   - pipeline_id: P02_entity_mixed_holdout
     status: PACKAGED_CATEGORY_B
     tier: ALMOST_SURELY_REPRODUCIBLE
@@ -725,6 +1197,51 @@ pipelines:
       - RCTGAN (multi-table Walmart / Citi Bike)
       - TimeAutoDiff_core
     path: pipelines/P03_reference_cohorts
+
+  - pipeline_id: P04_electricity_forecast
+    status: PACKAGED_CATEGORY_C
+    tier: ALMOST_SURELY_REPRODUCIBLE
+    datasets:
+      - electricity_nips
+    task: "Multivariate probabilistic forecasting (168 -> 24, K=370 customers, 7 rolling 24h test windows; strictly [0,5713) train-only scaling)"
+    split_topology: CHRONOLOGICAL_SPLIT
+    source_papers:
+      - 25_tsdiff
+      - 26_csdi
+      - 27_sssd
+    models_comparable_to_1_disb_run:
+      - CSDI_patched
+      - SSSD_S4_standalone_10x37
+      - TSDiff_Q_univariate
+      - Persistence_24h
+      - Persistence_168h
+    excluded_models:
+      - "TimeDiT (0 code)"
+      - "Time Weaver Electricity (dropped from repo & Drive)"
+      - "SSSD Table 3 SAITS reverse-chronological imputation"
+    path: pipelines/P04_electricity_forecast
+
+  - pipeline_id: P05_airquality_cond_w96
+    status: PACKAGED_CATEGORY_C
+    tier: ALMOST_SURELY_REPRODUCIBLE
+    datasets:
+      - beijing_air_quality
+    task: "Metadata-conditioned 6-pollutant synthesis (W=96, stride=24, 460/58/58 station-month holdout, observed-only & physical-validity evaluation)"
+    split_topology: STATION_MONTH_HOLDOUT
+    source_papers:
+      - 17_wavestitch
+      - 18_time_weaver
+      - 26_csdi
+      - 27_sssd
+    models_comparable_to_1_disb_run:
+      - TimeWeaver_CSDI_patched
+      - CSDI_patched
+      - SSSD_S4_standalone
+      - WaveStitch_parallel_patched
+    excluded_models:
+      - "Time Weaver-SSSD & Pulse2Pulse (absent from repo)"
+      - "WaveStitchAR & WaveStitch repo re-impls of TSDiff/TimeWeaver/TimeAutoDiff/TimeGAN (broken)"
+    path: pipelines/P05_airquality_cond_w96
 
   - pipeline_id: P06_contsg_synth
     status: PACKAGED_CATEGORY_A

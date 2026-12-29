@@ -1,0 +1,18 @@
+model_id: tsdiff
+role: "Unconditional univariate S4-backbone DDPM with test-time observation self-guidance (P04 Electricity 168->24 strict vs paper-lags tracks)"
+source_paper: 25_tsdiff
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+tsdiff_cond_kddcup_tier: BLACK_BOX_AVOID
+git_url: "https://github.com/amazon-science/unconditional-time-series-diffusion"
+branch: main
+commit_sha: "3eafeffdffefd4d2f5344ac63e5627a746c331a3"
+license: "Apache-2.0 (LICENSE:1-175 + THIRD-PARTY-LICENSES.txt Apache-2.0 for vendored HazyResearch S4; README.md:4 badge alt-text misprints MIT)"
+python_requires: ">=3.10,<3.12"
+hardware_requirements:
+  training_and_sampling: "Pure PyTorch fallback (cauchy_naive via opt_einsum when pykeops is omitted); CUDA GPU recommended (DDPMGuidance runs 200 fwd + 100 bwd passes per trajectory x 100 samples)."
+required_patches:
+  - "Omit pykeops (pyproject.toml:14 pins pykeops==2.1.1, which hardcodes backend='GPU' at src/uncond_ts_diff/arch/s4.py:89,111,144 and crashes on CPU/macOS MPS) so s4.py:147-195 cleanly runs pure-PyTorch cauchy_naive & log_vandermonde via opt_einsum with zero custom CUDA compilation. Also omit EOL gluonts[mxnet] in core venv."
+  - "Fix validation-in-train overlap leakage in bin/train_model.py:163-167 and bin/train_cond_model.py:155-159: replace '_, val_gen = train_val_splitter.split(training_data)' (which discards the reduced train split and trains on 100% of training_data including val_gen!) with 'train_split, val_gen = train_val_splitter.split(training_data)' and transform strictly train_split."
+  - "Report TWO distinct univariate C=1 tracks on P04 Electricity (electricity_nips, 370 customers x 7 rolling 24h windows): (1) strict_168 (context_length=168, prediction_length=24, use_lags=False, C=1) for exact 168h lookback parity with CSDI/SSSD/DISB, and (2) paper_lags_336 (context_length=336, prediction_length=24, use_lags=True, C=11 = 1,008h effective lookback, scale=4) for paper reference. Explicitly log that univariate independent sampling omits cross-customer covariance (affecting P04 Sum CRPS)."
+  - "AVOID TSDiff-Cond on KDDCup (or any dataset where use_lags=True and prediction_length > min(lags_seq)): tsdiff_cond.py:123-128 leaks ground-truth scaled_future[0:24] into conditioning lag=24 during training while tsdiff_cond.py:244-246 zeroes future_target at inference, causing the 0.754 collapse in Paper Tables 1-2."
+  - "Fix hardcoded CUDA device parsing at bin/train_model.py:213-214 & train_cond_model.py:208-209 (crashes on device='cpu'), add deterministic pl.seed_everything(seed, workers=True) (0 seeds in repo), and note utils.py:358-368 ScaleAndAddMinMaxFeature target-truncation bug & refiner.py:70-72 MSE base-forecast erasure."

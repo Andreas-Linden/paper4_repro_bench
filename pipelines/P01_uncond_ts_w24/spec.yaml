@@ -1,0 +1,251 @@
+pipeline_id: P01_uncond_ts_w24
+name: "Unconditional Multivariate Continuous Time Series Generation (W=24 & Long-Term W in {64, 128, 256})"
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+source_papers:
+  - 02_tsgbench
+  - 07_timeautodiff
+  - 19_diffusion_ts
+  - 20_flowts
+  - 21_pad_ts
+  - 22_imagentime
+  - 23_irregular_imagentime
+  - 28_timegan
+  - 29_timevae_kovae
+
+datasets:
+  stocks:
+    raw_source: "TimeGAN Google GOOG daily OHLCV (stock_data.csv, 2004-08-19 to 2019-04-10, 3,685 rows; Diffusion-TS Table 11 cites 3,773)"
+    structure: continuous_series
+    default_window_len_W: 24
+    supported_window_lens: [24]
+    raw_dim: 6
+    clean_dim: 5
+    raw_cols: ["Open", "High", "Low", "Close", "Adj_Close", "Volume"]
+    clean_cols: ["Open", "High", "Low", "Close", "Volume"]
+    dropped_degenerate_cols_clean: ["Adj_Close"]
+    clean_split: "80/20 contiguous chronological block holdout (zero window overlap across boundary)"
+    harmonization_notes:
+      - "Enforce strictly ascending chronological order (explicitly disabling TimeGAN data_loading.py:98, KoVAE, and ImagenI2R blind [::-1] reversal)."
+      - "Drop duplicate column Adj_Close == Close in clean_chronological track (6 -> 5 channels)."
+  etth1:
+    raw_source: "ETDataset hourly electricity transformer temperature (ETTh1.csv, 17,420 hourly rows, dropping date column)"
+    structure: continuous_series
+    default_window_len_W: 24
+    supported_window_lens: [24, 64, 128, 256]
+    raw_dim: 7
+    clean_dim: 7
+    raw_cols: ["HUFL", "HULL", "MUFL", "MULL", "LUFL", "LULL", "OT"]
+    clean_cols: ["HUFL", "HULL", "MUFL", "MULL", "LUFL", "LULL", "OT"]
+    dropped_degenerate_cols_clean: []
+    clean_split: "80/20 contiguous chronological block holdout (zero boundary overlap for all W in {24, 64, 128, 256})"
+    harmonization_notes:
+      - "Drop timestamp column 'date' only after verifying strictly ascending hourly order."
+      - "Long-term track supports W in {64, 128, 256} (Diffusion-TS Table 3; PaD-TS/FlowTS companion)."
+  energy:
+    raw_source: "UCI Appliances Energy Prediction (energy_data.csv, 19,735 10-minute rows)"
+    structure: continuous_series
+    default_window_len_W: 24
+    supported_window_lens: [24, 64, 128, 256]
+    raw_dim: 28
+    clean_dim: 26
+    raw_cols:
+      - Appliances
+      - lights
+      - T1
+      - RH_1
+      - T2
+      - RH_2
+      - T3
+      - RH_3
+      - T4
+      - RH_4
+      - T5
+      - RH_5
+      - T6
+      - RH_6
+      - T7
+      - RH_7
+      - T8
+      - RH_8
+      - T9
+      - RH_9
+      - T_out
+      - Press_mm_hg
+      - RH_out
+      - Windspeed
+      - Visibility
+      - Tdewpoint
+      - rv1
+      - rv2
+    clean_cols:
+      - Appliances
+      - lights
+      - T1
+      - RH_1
+      - T2
+      - RH_2
+      - T3
+      - RH_3
+      - T4
+      - RH_4
+      - T5
+      - RH_5
+      - T6
+      - RH_6
+      - T7
+      - RH_7
+      - T8
+      - RH_8
+      - T9
+      - RH_9
+      - T_out
+      - Press_mm_hg
+      - RH_out
+      - Windspeed
+      - Visibility
+      - Tdewpoint
+    dropped_degenerate_cols_clean: ["rv1", "rv2"]
+    clean_split: "80/20 contiguous chronological block holdout (zero boundary overlap for all W in {24, 64, 128, 256})"
+    harmonization_notes:
+      - "Enforce strictly ascending chronological order (disabling TimeGAN/KoVAE/ImagenI2R blind [::-1] reversal)."
+      - "Drop identical i.i.d. uniform white-noise columns rv1 == rv2 in clean_chronological track (28 -> 26 channels), eliminating TimeGAN's ~0.250 pure-noise last-column predictive floor."
+      - "Long-term track supports W in {64, 128, 256} (Diffusion-TS Table 3; PaD-TS Table 2)."
+  sines:
+    raw_source: "Procedural 5-channel multivariate sinusoids (N=10,000 full / N=400 smoke sequences, W=24)"
+    structure: episodic
+    default_window_len_W: 24
+    supported_window_lens: [24]
+    raw_dim: 5
+    clean_dim: 5
+    raw_cols: ["sin_0", "sin_1", "sin_2", "sin_3", "sin_4"]
+    clean_cols: ["sin_0", "sin_1", "sin_2", "sin_3", "sin_4"]
+    dropped_degenerate_cols_clean: []
+    clean_split: "80/20 disjoint sequence holdout (8,000 train / 2,000 test; fixes Diffusion-TS sines.yaml seed=123 train/test duplication)"
+    harmonization_notes:
+      - "Independent train and test sequences with zero shared seeds."
+  fmri:
+    raw_source: "FMRIB NetSim simulation #4 (sim4.mat key 'ts', 50 independent subjects x 200 BOLD steps = 10,000 rows x 50 ROIs)"
+    structure: multi_subject
+    subjects_total: 50
+    clean_subject_split: {train_subjects: 40, test_subjects: 10}
+    default_window_len_W: 24
+    supported_window_lens: [24]
+    raw_dim: 50
+    clean_dim: 50
+    dropped_degenerate_cols_clean: []
+    clean_split: "40/10 disjoint subject holdout with strictly within-subject stride-1 windows (cross_subject_seam_count == 0)"
+    harmonization_notes:
+      - "Fixes Diffusion-TS/PaD-TS/FlowTS fMRIDataset cross-subject concatenation bug (real_datasets.py:62-68, 184) that created 49 x 23 = 1,127 corrupted seam windows (11.3% of all 9,977 W=24 windows)."
+      - "Fit MinMaxScaler strictly on the 40 training subjects in clean_chronological track."
+  mujoco:
+    raw_source: "DeepMind Control Suite Hopper / MuJoCo physics trajectories (10,000 episodes x 14 state dimensions)"
+    structure: episodic
+    default_window_len_W: 24
+    supported_window_lens: [24]
+    raw_dim: 14
+    clean_dim: 14
+    dropped_degenerate_cols_clean: []
+    clean_split: "80/20 disjoint episode holdout (8,000 train / 2,000 test; fixes Diffusion-TS mujoco.yaml seed=123 duplication)"
+    harmonization_notes:
+      - "Preserve physical causal velocity-position directionality within every episode."
+
+tracks:
+  legacy_p01:
+    split_topology: NO_HOLDOUT_POPULATION
+    description: >
+      Full overlapping stride-1 windows in strictly ascending chronological order with no holdout
+      split (proportion=1.0), retaining all raw columns (6 on stocks, 28 on energy, 50 on fmri)
+      for comparability against legacy TimeGAN/Diffusion-TS/FlowTS/PaD-TS/ImagenTime runs.
+      Explicitly DISABLES TimeGAN/KoVAE/ImagenI2R blind [::-1] time reversal and logs exact
+      cross-subject seam counts on fmri for audit transparency.
+    train_only_scaler: false
+    drop_degenerate_cols: false
+    reverse_time_bug_disabled: true
+    cross_subject_seam_policy: "legacy_concatenated_with_exact_seam_audit"
+  clean_chronological:
+    split_topology: CHRONOLOGICAL_SPLIT
+    description: >
+      Canonical leakage-free evaluation track: contiguous 80/20 chronological block holdout on
+      stocks/etth1/energy (zero window overlap across train/test boundary), 40/10 disjoint subject
+      holdout on fmri with strictly within-subject windowing (cross_subject_seam_count == 0),
+      and 80/20 disjoint episode/sequence holdout on sines/mujoco. Fits MinMaxScaler strictly on
+      the training partition and drops degenerate columns (stocks Adj_Close == Close; energy
+      white-noise rv1 == rv2).
+    train_only_scaler: true
+    drop_degenerate_cols: true
+    reverse_time_bug_disabled: true
+    cross_subject_seam_policy: "strictly_within_subject_zero_seams"
+
+repaired_upstream_bugs:
+  - id: timegan_blind_chronological_reversal
+    affected_papers: ["28_timegan", "29_timevae_kovae", "23_irregular_imagentime"]
+    upstream_location: "jsyoon0823/TimeGAN data_loading.py:98 (ori_data = ori_data[::-1])"
+    description: "stock_data.csv (2004->2019) and energy_data.csv (Jan->May) are already ascending chronological; blind [::-1] reverses both datasets backwards in time."
+    remediation: "Enforce ascending chronological order in prepare_data.py (chronological_order_verified: true) and verify directionality via reverse_time_alert in evaluate.py."
+  - id: timegan_1layer_gru_and_rv2_noise_target
+    affected_papers: ["28_timegan", "19_diffusion_ts", "20_flowts", "21_pad_ts"]
+    upstream_location: "discriminative_metrics.py:51-53 & predictive_metrics.py:49-51 (1-layer GRUCell hidden=dim/2 predicting only col dim-1)"
+    description: "Contradicts paper's claimed 2-layer LSTM (4*dim) and evaluates predictive MAE solely on the final channel (dim-1), which on energy is pure i.i.d. uniform noise rv2 (~0.250 floor)."
+    remediation: "Drop rv1/rv2 in clean_chronological and evaluate causal next-step predictive MAE across ALL continuous channels (reporting last_col_mae separately for legacy traceability)."
+  - id: display_scores_student_t_ci_mislabeled_as_sd
+    affected_papers: ["19_diffusion_ts", "20_flowts", "21_pad_ts", "29_timevae_kovae"]
+    upstream_location: "Diffusion-TS Utils/metric_utils.py:11-16; PaD-TS eval_utils/metric_utils.py:15-16"
+    description: "display_scores() computes 95% Student-t CI half-width (t_{0.975, n-1} * SD / sqrt(n), i.e., 1.2417 * SD at n=5) on single-generator evaluator repeats and prints it as mean +/- SD."
+    remediation: "evaluate.py reports true sample SD (ddof=1) across 5 stratified folds with explicit uncertainty_definition metadata."
+  - id: correlational_hardcoded_div10_and_diagonal_inclusion
+    affected_papers: ["19_diffusion_ts", "20_flowts", "21_pad_ts"]
+    upstream_location: "Diffusion-TS Utils/cross_correlation.py:52 (return loss / 10.) & torch.tril_indices(n, n) including diagonal"
+    description: "Divides summed lower-triangular correlation absolute error by hardcoded 10.0 regardless of dimension D (making D=5 incomparable to D=50) and includes the trivial diagonal."
+    remediation: "correlational_unbiased computes strictly off-diagonal Pearson correlation MAE normalized by D*(D-1)/2, plus explicit zero_variance_channel_count."
+  - id: fmri_cross_subject_window_corruption
+    affected_papers: ["19_diffusion_ts", "20_flowts", "21_pad_ts"]
+    upstream_location: "Diffusion-TS Utils/Data_utils/real_datasets.py:62-68, 184"
+    description: "Slices stride-1 windows across concatenated 50 subjects x 200 steps in sim4.mat, creating 49 x 23 = 1,127 corrupted cross-subject seam windows (11.3% of all 9,977 W=24 windows)."
+    remediation: "clean_chronological performs 40/10 disjoint subject holdout and slices strictly within each subject (cross_subject_seam_count == 0)."
+  - id: pad_ts_circular_rbf_mmd_vds_fdds
+    affected_papers: ["21_pad_ts"]
+    upstream_location: "wmd3i/PaD-TS eval_utils/MMD.py:24, 59, 105, 127"
+    description: "Optimizes 7-bandwidth RBF MMD on lag-0 CC during training and scores FDDS with 9-bandwidth RBF MMD on the identical statistic, uses unseeded 10k subsampling in VDS_Naive, and silently maps NaN correlations on constant windows (48.3% of energy.lights windows) to 0.0."
+    remediation: "evaluate.py uses non-circular deterministic distributional W1, first-diff W1, ACF-1 MAE, spectral L1 error, and explicit zero-variance channel accounting."
+  - id: imageni2r_iterations_eq_2_predictive_and_oracle_ckpt
+    affected_papers: ["23_irregular_imagentime"]
+    upstream_location: "azencot-group/ImagenI2R metrics/predictive_metrics.py:130, 133 & run_irregular.py:247-285"
+    description: "Hardcodes iterations=2 debug constant in predictive_score_metrics (evaluating an untrained 2-step random GRU), passes ori_data instead of generated_data to extract_time, and selects min disc_mean across 100 checkpoints on 100% real data."
+    remediation: "Canonical fixed-budget training and deterministic post-hoc evaluation on held-out test partitions with zero oracle checkpointing."
+
+disb_contract:
+  encoder: "WindowAxial"
+  tensor_layout: "(B, W, D) float32"
+  window_length_W: "24 (default across all 6 datasets); 64, 128, 256 (long-term etth1 & energy)"
+  continuous_dim_p: "D (stocks: 5 clean / 6 legacy; etth1: 7; energy: 26 clean / 28 legacy; sines: 5; fmri: 50; mujoco: 14)"
+  categorical_dim_q: 0
+  active_mask_m: "ones((B, W), dtype=bool) for regular P01; optional observation mask for Irregular_ImagenTime companion"
+  supplied_design_D: "normalized step position tau in [0, 1] broadcast to (B, W, 1) (unconditional prior)"
+  continuous_codec: "invertible train-only MinMax/affine codec mapping raw/scaled continuous windows to [-1, 1] or [0, 1] (round-trip error < 1e-5)"
+  blockwise_recoupling: "single joint continuous block (stocks/etth1/sines/mujoco) or domain/ROI sub-blocks (energy/fmri)"
+  conditioning_mode: "unconditional generative bridge over WindowAxial grid"
+
+canonical_evaluator:
+  script: evaluate.py
+  runtime_dependencies: ["numpy", "scipy", "scikit-learn"]
+  metric_groups:
+    - discriminative
+    - predictive_all_features
+    - correlational_unbiased
+    - distributional
+    - integrity_guards
+
+models_comparable_to_1_disb_run:
+  category_c_unconditional_tsg:
+    - "Diffusion-TS (Y-debug-sys/Diffusion-TS@566307e6)"
+    - "FlowTS (UNITES-Lab/FlowTS@1ec35fb1)"
+    - "PaD-TS (wmd3i/PaD-TS@4ec60058)"
+    - "ImagenTime (azencot-group/ImagenTime@f372626e)"
+    - "Irregular_ImagenTime (0% drop / irregular companion, azencot-group/ImagenI2R@10eb8db6, patched evaluator)"
+    - "TimeGAN (audited PyTorch port of jsyoon0823/TimeGAN@8f6181cb, [::-1] disabled)"
+    - "TimeVAE (abudesai/timeVAE@9914576b)"
+    - "KoVAE (azencot-group/KoVAE@bf8cc95d, [::-1] disabled)"
+    - "TimeAutoDiff_core (namjoonsuh/TimeAutoDiff@1017c9e7, +6 fixes, missing-LICENSE caveat)"
+  category_d_companions:
+    - "TimeBridge"
+    - "Robust_SBTS"

@@ -1,0 +1,241 @@
+pipeline_id: P05_airquality_cond_w96
+name: "Beijing Multi-Site Air Quality Conditional Synthesis (W=96)"
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+source_papers:
+  - 18_time_weaver
+  - 17_wavestitch
+  - 26_csdi
+  - 27_sssd
+
+dataset:
+  name: beijing_air_quality
+  full_name: "Beijing Multi-Site Air-Quality Data (PRSA)"
+  uci_doi: "10.24432/C5RK5G"
+  uci_url: "https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data"
+  citation: "Chen, S. (2019). Beijing Multi-Site Air-Quality Data. UCI Machine Learning Repository."
+  cadence: hourly
+  time_span: "2013-03 to 2017-02 (48 calendar months)"
+  num_stations: 12
+  stations:
+    - Aotizhongxin
+    - Changping
+    - Dingling
+    - Dongsi
+    - Guanyuan
+    - Gucheng
+    - Huairou
+    - Nongzhanguan
+    - Shunyi
+    - Tiantan
+    - Wanliu
+    - Wanshouxigong
+  station_month_blocks_total: 576
+  window_length_W: 96
+  stride: 24
+  expected_windows_full_uci:
+    total: 15228
+    train: 12166
+    val: 1537
+    test: 1525
+  target_channels_q: 6
+  target_channels:
+    - pm_25
+    - pm_10
+    - so_2
+    - no_2
+    - co
+    - o_3
+  raw_csv_target_columns:
+    - PM2.5
+    - PM10
+    - SO2
+    - NO2
+    - CO
+    - O3
+  physical_units: "ug/m^3 for all 6 raw UCI PRSA pollutants (CO occasionally rescaled to mg/m^3 in downstream reports; strictly non-negative >= 0 with PM2.5 <= PM10)"
+  conditioning_metadata_D:
+    continuous_meteo_dim: 5
+    continuous_meteo:
+      - TEMP
+      - PRES
+      - DEWP
+      - RAIN
+      - WSPM
+    discrete_attributes_count: 6
+    discrete_total_onehot_dim: 101
+    discrete_attributes:
+      station: 12
+      wd: 17
+      year: 5
+      month: 12
+      day: 31
+      hour: 24
+    discrete_attribute_order:
+      - station
+      - wd
+      - year
+      - month
+      - day
+      - hour
+    wind_direction_vocab:
+      - E
+      - ENE
+      - ESE
+      - N
+      - NE
+      - NNE
+      - NNW
+      - NW
+      - S
+      - SE
+      - SSE
+      - SSW
+      - SW
+      - W
+      - WNW
+      - WSW
+      - unknown
+
+split_topology: STATION_MONTH_HOLDOUT
+split_counts:
+  station_month_blocks_total: 576
+  train_blocks: 460
+  val_blocks: 58
+  test_blocks: 58
+split_motivation: >
+  Deterministic 460 / 58 / 58 partition over all 576 (station, year_month) blocks
+  (12 stations x 48 calendar months from 2013-03 through 2017-02) BEFORE extracting
+  sliding W=96, stride=24 hourly windows strictly within each block. This enforces
+  zero within-station window overlap across train/val/test while keeping all 12
+  stations, all 12 calendar months, and all 5 years represented in training for
+  in-distribution metadata-conditioned synthesis. Note: concurrent Beijing synoptic
+  fronts induce residual cross-station same-month correlation across sites; this
+  is documented explicitly as a cross-site conditional synthesis protocol rather
+  than prospective future-year extrapolation.
+
+preprocessing_hygiene:
+  obs_mask_preserved_before_imputation: true
+  scaler_fit_scope: "Strictly observed entries of the 460 training station-month blocks only (zero val/test statistics)"
+  missing_value_imputation: "Train-only observed per-channel median fill for model inputs after recording binary obs_mask; evaluation scores strictly on originally observed entries (obs_mask == 1)"
+  discrete_missing_policy: "Missing wind direction (wd) mapped to explicit 'unknown' category (17th class)"
+  exported_artifacts:
+    - train_x.npy
+    - train_mask.npy
+    - train_meta.npy
+    - train_station_ids.npy
+    - train_month_ids.npy
+    - val_x.npy
+    - val_mask.npy
+    - val_meta.npy
+    - val_station_ids.npy
+    - val_month_ids.npy
+    - test_x.npy
+    - test_mask.npy
+    - test_meta.npy
+    - test_station_ids.npy
+    - test_month_ids.npy
+    - scaler_stats.json
+    - manifest.json
+
+repaired_upstream_bugs:
+  time_weaver:
+    repo: "https://github.com/UTAustin-SwarmLab/TimeWeaver-CPS"
+    commit_sha: "a077f552eb303a3b0fc73bc79bffcedfa458b3c1"
+    fixes:
+      - "Replaced opaque Drive .npy + global/full-period station-mean fill with deterministic raw-UCI 460/58/58 split, explicit binary obs_mask, train-only imputation, and observed-only scoring."
+      - "Eliminated CLTSP_v3 train == val == test full-dataset leakage (dataset_utils.py:15-29, general_pl_dataloader.py:125-129) via strictly train-fitted proxy FTSD / J-FTSD feature standardization."
+      - "Documented mandatory shuffle=True fix for train_dataloader() (dataloader_utils.py:84 hardcodes shuffle=False)."
+      - "Documented mandatory removal of sleep(0.001) inside the T=200 sampling loop (synthesis_utils.py:27, constrained_synthesis_utils.py:37) and hoisting MetaDataEncoder outside the reverse loop (csdi_denoiser_v4.py:368-372)."
+      - "Replaced absent ResNet-1D TSTR classification evaluator (dropped in TimeWeaver-CPS for CPS TimesNet imputation MSE) with deterministic GBM TSTR vs TRTR on disjoint station-months."
+  wavestitch:
+    repo: "https://github.com/adis98/WaveStitch"
+    commit_sha: "8a3ca78529555782a8dec937271fab50095e9e62"
+    fixes:
+      - "Fixed full-dataset train+test StandardScaler leakage (data_utils.py:108-127, 251, 445, 666) and train+test frequency-ordered CyclicEncoder (data_utils.py:22-33, 258)."
+      - "Eliminated cross-station and cross-year 2016/2017 linear .interpolate() boundary leakage (data_utils.py:222-225)."
+      - "Eliminated silent skipna=True exemption of RAIN/constant-channel collapse (Fig. 7(b), xcorr_analysis.py:41, acd_analysis.py:54-58) via explicit collapsed_channel_count guard and non-exempt correlation penalty."
+      - "Removed diagonal-entry dilution in x-Corr (xcorr_analysis.py:41 averaged all C x C entries including |1-1|=0) by scoring strictly the 15 upper-triangular off-diagonal channel pairs."
+      - "Documented mandatory torch.sqrt fix on reverse-diffusion posterior variance vari (pipeline:152 and 6 other scripts) and conjugate-symmetric pure-PyTorch cauchy_slow patch (S4Model.py:99-106, 694)."
+  csdi:
+    repo: "https://github.com/ermongroup/CSDI"
+    commit_sha: "7f24a436f08d98853a6b43d4f7f04e5a65ecdf27"
+    fixes:
+      - "Fixed validation-month normalizer leakage (download.py:26-39 fitting pm25_meanstd.pk across all 8 non-test months including validation)."
+      - "Enforced deterministic seeding (exe_pm25.py has no --seed; PyTorch unseeded across entry scripts), best-validation checkpointing (utils.py:64-74 only prints val loss), and non-negative physical pollutant integrity auditing."
+  sssd:
+    repo: "https://github.com/AI4HealthUOL/SSSD"
+    commit_sha: "4d3b7a51c54b658945c0ba0bbb26e5ee1f763bed"
+    fixes:
+      - "Documented mandatory conjugate-symmetric pure-PyTorch cauchy_slow patch (S4Model.py:99-106, 686) avoiding the unbuildable PyTorch 2.x legacy THC CUDA extension (src/entensions/cauchy/cauchy_cuda.cu:8)."
+      - "Documented mandatory D_1 training observed-entry scaling fix (src/utils/util.py:189-192 scaling observed values by sqrt(alpha_bar_t)+sqrt(1-alpha_bar_t) instead of 1.0)."
+
+models_comparable_to_1_disb_run:
+  - name: "Time Weaver-CSDI (patched)"
+    source_paper: "18_time_weaver"
+    repo_pin: "UTAustin-SwarmLab/TimeWeaver-CPS @ a077f552"
+    required_patches: "shuffle=True, hoisted MetaDataEncoder, remove sleep(0.001), train-only scaler/imputation, deterministic seeding"
+  - name: "CSDI (patched)"
+    source_paper: "26_csdi"
+    repo_pin: "ermongroup/CSDI @ 7f24a436"
+    required_patches: "train-only scaler, explicit seeding, best-val checkpoint save, conditioning metadata input wiring"
+  - name: "SSSD^S4 (standalone patched, cauchy_slow fixed)"
+    source_paper: "27_sssd"
+    repo_pin: "AI4HealthUOL/SSSD @ 4d3b7a51"
+    required_patches: "conjugate-symmetric pure-PyTorch cauchy_slow, D_1 observed-scaling fix, device parameterization, metadata mask=1 conditioning"
+  - name: "WaveStitch (parallel, patched sqrt + cauchy_slow + clean scaler)"
+    source_paper: "17_wavestitch"
+    repo_pin: "adis98/WaveStitch @ 8a3ca785"
+    required_patches: "torch.sqrt on reverse posterior variance, conjugate-symmetric cauchy_slow, train-only StandardScaler, chronological cyclic/one-hot metadata, within-block W=96 windowing"
+
+disb_contract:
+  architecture: "WindowAxial"
+  window_length_W: 96
+  target_channels_q: 6
+  target_channel_order:
+    - pm_25
+    - pm_10
+    - so_2
+    - no_2
+    - co
+    - o_3
+  codec: "Train-only invertible non-negative log1p + standardization (or quantile) codec guaranteeing decoded >= 0.0"
+  obs_mask: "Explicit binary obs_mask (B, 96, 6) preserved for observed-only bridge loss and observed-only evaluation; active_mask (B, 96) all-ones on regular hourly grid"
+  supplied_design_D:
+    total_dim_M: 50
+    components:
+      - "5 train-only standardized continuous meteo covariates: [TEMP, PRES, DEWP, RAIN, WSPM]"
+      - "5 binary meteo observation indicators: [TEMP_obs, PRES_obs, DEWP_obs, RAIN_obs, WSPM_obs]"
+      - "6 deterministic chronological cyclic calendar features: sin/cos(month), sin/cos(day), sin/cos(hour)"
+      - "34 discrete one-hot metadata indicators: station (12) + wd (17) + year (5)"
+  blockwise_recoupling:
+    groups_by_index:
+      - [0, 1]
+      - [2, 3, 4]
+      - [5]
+    groups_by_name:
+      - ["pm_25", "pm_10"]
+      - ["so_2", "no_2", "co"]
+      - ["o_3"]
+    rationale: "Couples particulate mass ordering {pm_25, pm_10} (PM2.5 <= PM10), combustion precursor gases {so_2, no_2, co}, and photochemical ozone {o_3}."
+  conditioning_mode: "direct paired conditional bridge p_theta(x_{1:96} | D_{1:96}); reserve Algorithm 11 SMC only for optional partial-pollutant/hard-constraint tasks"
+
+canonical_evaluator:
+  script: evaluate.py
+  input_contract: "SYN_NPY of shape (N_test, 96, 6) in raw physical pollutant units"
+  metric_groups:
+    observed_only_fidelity:
+      - marginal_w1_norm
+      - first_diff_w1_norm
+      - acf1_mae
+      - offdiag_same_hour_corr_mae
+    leak_free_proxy_ftsd:
+      - proxy_ftsd
+      - proxy_j_ftsd
+    conditional_tstr:
+      - tstr_acc
+      - trtr_acc
+      - tstr_over_trtr
+    physical_integrity_guards:
+      - negative_pollutant_rate
+      - pm25_gt_pm10_violation_rate
+      - collapsed_channel_count

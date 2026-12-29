@@ -1,0 +1,23 @@
+model_id: csdi
+role: "Conditional 2D temporal+feature Transformer DDPM baseline (P04 Electricity 168->24 forecasting & P05 Beijing Air Quality W=96)"
+source_paper: 26_csdi
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+published_missing_forecast_and_irreg_tier: BLACK_BOX_AVOID
+git_url: "https://github.com/ermongroup/CSDI"
+branch: main
+commit_sha: "7f24a436f08d98853a6b43d4f7f04e5a65ecdf27"
+license: MIT
+python_requires: ">=3.10,<3.13"
+hardware_requirements:
+  training_and_sampling: "Pure PyTorch (zero custom C++/CUDA kernels); CUDA GPU strongly recommended for T=50 x 100 samples (5,000 NFE per test instance)."
+unsupported_paper_tasks:
+  - "Solar / Traffic / Taxi / Wiki forecasting (Tables 5, 6, 11, 12) — dataset_forecasting.py:12-15 & exe_forecasting.py:28-29 hardcode electricity only"
+  - "PhysioNet 2012 irregular minute-level 48x60 interpolation (Tables 4, 10) — no padding/src_key_padding_mask in diff_models.py"
+  - "2D attention ablations (Table 7), schedule NLL/ELBO (Table 8), and all 13 non-diffusion baselines"
+required_patches:
+  - "Eliminate validation-period scaler leakage: fit per-customer (mean, std) strictly on training range [0, 5713) on P04 (replacing opaque Google Drive meanstd.pkl covering [0, 5833) which leaks 5-day val [5713, 5833)), and fit strictly on training station-months / 7 training months on P05 (fixing download.py:26-39 8-month non-test pm25_meanstd.pk and dataset_physio.py:104-114 global 4000-patient scaler)."
+  - "Fix hardcoded max_seq_len=256 overflow in diff_models.py:20 (get_linear_trans): raise max_seq_len >= 370 (max(256, target_dim, seq_len)) so P04 Electricity evaluation (K=370 > 256) never overflows linear attention positional embeddings; lazily guard 'from linear_attention_transformer import LinearAttentionTransformer' (diff_models.py:5) so is_linear=False runs cleanly without legacy linear_attention_transformer."
+  - "Fix CSDI_Forecasting.evaluate() feature_id / self.target_dim state bug (main_model.py:324,356,398-417): restore self.target_dim = self.target_dim_base and pass feature_id to get_side_info(observed_tp, cond_mask, feature_id) instead of relying on external workaround exe_forecasting.py:60."
+  - "Fix dead checkpoint selection in utils.py:64-74: actually save best_model.pth whenever valid_loss < best_valid_loss (upstream only prints valid loss and unconditionally saves final-epoch weights at line 74); add map_location=device to torch.load (exe_*.py:59-61)."
+  - "Wire complete deterministic RNG seeding (random, numpy, torch, torch.cuda): exe_forecasting.py:16 declares --seed and never uses it, exe_pm25.py has no --seed flag, and exe_physio.py never seeds PyTorch."
+  - "Install omitted requests dependency (download.py:6) and note code specifics: correct DDPM sqrt(1-alpha) math in main_model.py:126,175-184 (fixing 10 paper typos), Adam(lr=1e-3, wd=1e-6), no output (1-cond_mask) mult in diff_models.py:107-109, median used for both MAE & RMSE (utils.py:143), and zero non-negativity clamping."

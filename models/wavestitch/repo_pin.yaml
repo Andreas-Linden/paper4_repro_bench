@@ -1,0 +1,24 @@
+model_id: wavestitch
+role: "Metadata-conditioned S4 DDPM with parallel pipelined strided stitching (P05 Beijing Air Quality W=96 & stitched long-horizon)"
+source_paper: 17_wavestitch
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+repo_baselines_and_wavestitchar_tier: BLACK_BOX_AVOID
+git_url: "https://github.com/adis98/WaveStitch"
+branch: master
+commit_sha: "8a3ca78529555782a8dec937271fab50095e9e62"
+license: MIT
+python_requires: ">=3.10,<3.13"
+hardware_requirements:
+  training_and_sampling: "Pure PyTorch after 4-line conjugate-symmetric cauchy_slow fix (eliminates unbundled state-spaces/s4 CUDA C++ build & pykeops backend='GPU' crash); CUDA GPU recommended (~428K trainable params, 4-layer SSSD-S4, T=200)."
+excluded_repo_components:
+  - "WaveStitchAR (synthesis_wavestitch_autoregressive_strided_preconditioning.py:97,102,145-151,159): loss differentiates raw x without model -> grad[mask_expanded] == 0 (zero self-guidance!) AND final M % s test rows remain verbatim ground truth (MSE=0)."
+  - "Repo TSDiff (synthesis_tsdiff.py:139,176-181): calls model inside torch.no_grad() -> add_term[mask_expanded] == 0 identically across all guidance scales."
+  - "Repo TimeGAN (training_timegan.py:48-59, synthesis_timegan.py:76,108-109, TimeGAN.py:159): crashes loading nonexistent checkpoint, freezes all params, omits batch_first=True in Discriminator, and skips Supervisor."
+  - "Repo TimeWeaver (synthesis_timeweaver.py:73,91,112): no architecture/training script (reuses WaveStitch model.pth) and packs non-contiguous masked daily rows into hourly 32-step windows."
+  - "Repo TimeAutoDiff (synthesis_timeautodiff.py:98-106,141,159): requires nonexistent model_sssd.pth, replaces latent transformer with real-space SSSDS4ImputerClassic + CFG 3.0 + un-noised clamping."
+required_patches:
+  - "Apply 4-line conjugate-symmetric pure-PyTorch cauchy_slow fix in TSImputers/S4Model.py:99-106,694 (concat [v, v.conj()] and [w, w.conj()] before Cauchy sum) AND omit/guard pykeops (hardcodes backend='GPU' at S4Model.py:91), restoring exact mathematical equivalence with extensions.cauchy & pykeops on CUDA/CPU/MPS without compiling unbundled state-spaces/s4."
+  - "Add missing torch.sqrt(...) around DDPM posterior variance vari in synthesis_wavestitch_pipeline_strided_preconditioning.py:152 (and all 6 other synthesis scripts): upstream multiplies N(0,1) by variance beta_t*(1-alpha_bar_{t-1})/(1-alpha_bar_t) instead of its square root, shrinking reverse noise by 7x-100x."
+  - "Fix _grad_correction vs _grad_simplecoeff filename mismatch: synthesis_wavestitch_pipeline_strided_preconditioning.py:255-266 writes *_grad_correction.csv/.txt while bigtable_analysis.py:31, acd_analysis.py:43, xcorr_analysis.py:38, and ablation_parallelism_analysis.py:77-103 read *_grad_simplecoeff.csv/.txt (FileNotFoundError)."
+  - "Enforce clean P05 train-only scaling & deterministic metadata encoding: fix data_utils.py:108-127,251 full-dataset StandardScaler leak, data_utils.py:222-225 cross-station/cross-boundary .interpolate() leak, frequency-ordered CyclicEncoder (data_utils.py:17-45), cross-entity training windows (training_wavestitch.py:52), and Table 9 training-row mask contamination (metasynth.py:37-47). Note SSSDS4Imputer natively supports P05 W=96 <= s4_lmax=100."
+  - "Evaluate exclusively via canonical pipelines/P05_airquality_cond_w96/evaluate.py: upstream xcorr_analysis.py:41 includes diagonal zeros (deflating scores by (C-1)/C up to 50%) and uses skipna=True (zero penalty for WaveStitch's RAIN NaN collapse in Fig. 7b); acd_analysis.py:6,24,54 dilutes with lag=0 and exempts zero-variance channels."

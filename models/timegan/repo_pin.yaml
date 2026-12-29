@@ -1,0 +1,21 @@
+model_id: timegan
+role: "Historical 5-network GRU GAN baseline & origin of P01 W=24 protocol (run via audited PyTorch port or legacy TF 1.15 container)"
+source_paper: 28_timegan
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+official_tf1_native_modern_env_tier: BLACK_BOX_AVOID
+published_events_and_ar_gaussian_tier: BLACK_BOX_AVOID
+git_url: "https://github.com/jsyoon0823/TimeGAN"
+paper_dead_url: "https://bitbucket.org/mvdschaar/mlforhealthlabpub/src/master/alg/timegan/ (HTTP/2 410 Gone)"
+branch: master
+commit_sha: "8f6181cb9b9d2fa0c930cd902411d9ac8a308e07"
+license: "Apache-2.0 (lowercase 'license' file header)"
+python_requires: ">=3.10,<3.13 (audited PyTorch port); ==3.7 (legacy x86_64 TensorFlow 1.15.0 container only)"
+hardware_requirements:
+  official_tf1_repo: "EOL tensorflow==1.15.0 + removed tf.contrib (Python 3.5-3.7 / CUDA 10.0 / x86_64 only; unrunnable natively on Python 3.8-3.13, CUDA 11/12, or Apple Silicon)."
+  pytorch_port_p01: "Pure PyTorch (CUDA GPU or CPU); mirrors verified timegan.py:84-307 5-network architecture & losses verbatim."
+required_patches:
+  - "Never run verbatim tensorflow==1.15.0 / tf.contrib natively on modern Python/CUDA/Apple Silicon; use either the audited 5-network PyTorch port in run_P01_uncond_ts_w24.sh or an isolated x86_64 legacy container (docker run --platform linux/amd64 tensorflow/tensorflow:1.15.0-py3)."
+  - "Remove chronological reversal bug at data_loading.py:98 (ori_data = ori_data[::-1]): BOTH bundled data/stock_data.csv (3,685x6, 2004->2019) and data/energy_data.csv (19,735x28, Jan->May) are already strictly ascending chronological! Use clean ascending splits from pipelines/P01_uncond_ts_w24/prepare_data.py."
+  - "Preserve exact verified 5-network shipped architecture (vs 4-network paper) in any PyTorch port: 3-layer unidirectional GRU embedder (latent=hidden_dim, NOT dim/2), 3-layer GRU recovery (NOT feedforward), 3-layer GRU generator taking i.i.d. Uniform(0,1) noise (NOT Wiener/Gaussian), undisclosed 5th network 2-layer GRU supervisor (timegan.py:132-146), unidirectional 3-layer GRU discriminator (NOT bidirectional), zero static-feature support, undisclosed 100*G_loss_V batch mean+std L1 moment-matching loss + gamma*G_loss_U_e + 100*sqrt(G_loss_S) (timegan.py:189-214), and 3-phase Adam (embedder pretrain -> supervisor pretrain -> joint 2:1 G:D loop gated by check_d_loss > 0.15)."
+  - "Replace EOL TF1 evaluators (1-layer int(dim/2) GRU — 2 units Sines, 3 units Stocks — predicting only last column dim-1 = white-noise rv2 on Energy, extract_time(ori_data) bug, 1-generator x 10-eval loop with zero seeds) with canonical pipelines/P01_uncond_ts_w24/evaluate.py across independent generator training seeds."
+  - "Document CLI & data caveats: hidden_dim defaults to 24 (does not auto-scale to 4*dim=112 on Energy); stock_data.csv has Close==Adj_Close (3,661 windows vs paper 3,773); energy_data.csv has 28 cols (not 29) at 10-min intervals (4h, not 24h) with rv1==rv2; utils.py:122 breaks variable-length padding."

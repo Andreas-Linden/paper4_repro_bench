@@ -1,0 +1,21 @@
+model_id: flowts
+role: "Rectified-flow ODE Transformer velocity baseline (P01 unconditional W=24 & ETTh1 W=64/128/256; requires clean Trainer wrapper)"
+source_paper: 20_flowts
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+published_repo_entrypoint_tier: BLACK_BOX_AVOID
+published_conditional_solar_mujoco_tier: BLACK_BOX_AVOID
+git_url: "https://github.com/UNITES-Lab/FlowTS"
+redirect_from: "https://github.com/unites-lab/fmts (HTTP 301)"
+branch: main
+commit_sha: "1ec35fb1d3d89d91a1607a9f949a515347d54c8c"
+license: "MIT (FMTS/LICENSE:1-21 with placeholder 'Copyright (c) 2024 XXX'; no root LICENSE)"
+python_requires: ">=3.10,<3.13"
+hardware_requirements:
+  training_and_sampling: "Pure PyTorch (zero custom C++/CUDA kernels); CUDA GPU recommended (patch hardcoded .cuda() at FMTS.py:57,66,118,125,131 and transformer.py:203,284 for CPU/MPS)."
+required_patches:
+  - "Supply external standalone PyTorch Trainer wrapper: the entire engine/ package (engine/solver.py::Trainer, engine/logger.py::Logger) is MISSING from UNITES-Lab/FlowTS@1ec35fb1, causing immediate ModuleNotFoundError in FMTS/main.py:6-7 and FMTS/solar_nips.py:8."
+  - "Document dead commented-out Attention Registers: transformer.py:181-182,258-260 hardcode regi_num=128 (never 4 for W=24) but comment out all register concat/slice calls at lines 186,220,265,267,303 (57k-197k inert weights). Residual QK-RMSNorm (lines 171-172,194-195,248-249,278-279) is unconditionally active, and RoPE is inverted vs Fig. 3 (off by default in FullAttention via hucfg_attention_rope_use=-1, unconditionally on in CrossAttention at line 284-286)."
+  - "Explicitly control undocumented hucfg_* environment flags: hucfg_t_sampling=logitnorm (defaults to uniform at FMTS.py:86-88), hucfg_num_steps (default 100 at FMTS.py:41), hucfg_attention_rope_use (-1 vs 1), hucfg_lr (run.sh:17 overrides YAML 1e-5 to 3e-4; default 1e-3), and hucfg_Kscale (required by fast_sample_infill at FMTS.py:122 or KeyError; also lacks @torch.no_grad() at line 116 and adds undisclosed clamp(-1,1) at line 134)."
+  - "Document unconditional sampler divergence: FMTS.sample() (FMTS.py:38,59-69) uses SD3 hyperbolic shift self.alpha=3 (t_shifted = (1 - 3t/(1+2t)).flip(0)), NOT Paper Algorithm 1's power schedule t^k."
+  - "Replace hardcoded .cuda() calls in FMTS.py and transformer.py with dynamic device routing, avoid FMTS/main.py:46,81 --long_len=0 trap and FMTS/Config/config.yaml:2 '..FMTS' typo, and fix Models/ts2vec/utils.py:62 dtype=np.bool."
+  - "Drop legacy TF1 evaluators (FMTS/run.py, omitted tensorflow dep, 1-layer dim/2 GRU, 95% Student-t CI df=4) and score exclusively via canonical pipelines/P01_uncond_ts_w24/evaluate.py. Never copy Paper Table 3 Solar MSE=213 (authors' own FMTS/log.txt:1 scores 331.05 on 1 single test window at N=800)."

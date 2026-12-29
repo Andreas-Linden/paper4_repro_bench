@@ -1,0 +1,25 @@
+model_id: irregular_imagentime
+role: "Irregular time-series completion-masking 2D Delay-Embedding EDM diffusion baseline (TST+BiGRU imputer + DhariwalUNet; 35 Heun NFEs)"
+source_paper: 23_irregular_imagentime
+reproducibility_tier: ALMOST_SURELY_REPRODUCIBLE
+published_predictive_evaluator_tier: BLACK_BOX_AVOID
+published_missing_tasks_tier: BLACK_BOX_AVOID
+git_url: "https://github.com/azencot-group/ImagenI2R"
+branch: main
+commit_sha: "10eb8db6356c7824d50238e44e14d1d92a5105e2"
+license: "CONFLICTING — no root LICENSE file; README.md:5 displays MIT badge while NVIDIA EDM files (models/networks.py:1-6, utils/persistence.py:1-6, utils/dnnlib/utils.py:1-6) carry CC-BY-NC-SA 4.0 Non-Commercial (pin externally only; academic non-commercial use only)"
+python_requires: ">=3.10,<3.13"
+hardware_requirements:
+  training_and_sampling: "Pure PyTorch (zero custom C++/CUDA kernels; 15.5M-360.1M params); CUDA GPU required out-of-the-box due to hardcoded .cuda() at models/img_transformations.py:170 and device=0 at metrics/context_fid.py:656."
+unsupported_paper_tasks:
+  - "KDD-Cup (Table 4, L=10,920) — 0 code, 0 configs, 0 loaders"
+  - "Traffic mixed-type categorical synthesis (Table 13) — 0 categorical embedding/decoding code"
+  - "40% continuous block missingness (Table 6) — only uniform random drop exists"
+  - "All ablations/baselines (Tables 7, 8a, 8b, 9, 14, 15, 16) — Weather is 21-col Autoformer CSV, not USHCN"
+required_patches:
+  - "NEVER use shipped metrics/predictive_metrics.py: line 133 hardcodes iterations=2 (untrained 2-step random GRU!) and line 130 passes ori_data instead of generated_data to extract_time(). Replace all shipped metrics/ (metric_iteration=1 -> NaN SDs, context_fid.py:70 np.bool & line 656 device=0) with canonical P01/irregular evaluate.py."
+  - "Document optimizer_er.zero_grad() decoupling at run_irregular.py:241: erases all diffusion gradients on TST embedder/BiGRU decoder before AE update (zero diffusion->AE gradient coupling despite Paper App. E.4); also line 219 feeds AE reconstructions x_recon (not true observed values) into diffusion, models/our.py:76 injects masked forward noise n*mask (leaving missing entries noise-free), mask=1 on zero-padding pixels, and models/our.py:64 unpad(x*mask, x.shape) is a no-op."
+  - "Fix first_epoch CLI override bug at utils/utils_args.py:68,97-99: --first_epoch default=2 silently overrides first_epoch: 30 across 26/27 YAMLs (change default=None for --first_epoch and --logging_iter; note --ts_rate at line 84 is dead code)."
+  - "Fix blind [::-1] chronological reversal at utils/utils_data.py:171 (flips already-ascending ETT/Weather/Energy/Electricity CSVs backwards in time; supply train-only splits/scaling via protocol/prepare.py instead of unversioned Google Drive CSVs and global MinMaxScaler)."
+  - "Remove continuous oracle test-metric checkpointing at run_irregular.py:247-285 (evaluates test_loader disc_mean every 10 epochs across 100 checkpoints and scores pred/fid/corr exclusively on the single synthetic draw winning minimum disc_mean)."
+  - "Patch hardcoded .cuda() at models/img_transformations.py:170 -> .to(img.device), fix discarded np.random.default_rng(args.seed) at run_irregular.py:292 (seed np.random & random explicitly), fix broken configs/seq_len_768/weather.yaml (dataset: energy -> weather) and configs/seq_len_96/electricity.yaml (img_resolution: 8 -> 16), and fix utils/utils.py:26-30 undefined restore_checkpoint if resuming."
